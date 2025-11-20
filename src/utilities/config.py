@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Config:
-    
+
     def get_base_url(self) -> str:
         """
         Obtiene la URL base de la API desde las variables de entorno.
@@ -18,9 +18,6 @@ class Config:
             raise ValueError("API_BASE_URL no está configurada en el archivo .env")
         
         return BASE_URL
-
-    def build_endpoint_url(self, endpoint: str) -> str:
-        return self.get_base_url() + endpoint
     
     def get_api_key(self) -> str:
         API_KEY = os.getenv("API_KEY", "")
@@ -28,3 +25,11 @@ class Config:
         if not API_KEY:
             raise ValueError("No se encuentra la API_KEY en el archivo .env")
         return API_KEY
+
+    def get_api_timeout(self) -> int:
+        API_TIMEOUT = os.getenv("API_TIMEOUT", "")
+
+        if not API_TIMEOUT:
+            raise ValueError("No se encuentra API_TIMEOUT en el archivo .env")
+        
+        return int(API_TIMEOUT)
