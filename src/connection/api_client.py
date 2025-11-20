@@ -25,7 +25,7 @@ class APIClient:
             request_params.update(params)
 
         try:
-            response = requests.get(self.base_url, params=request_params, timeout=self.api_timeout)
+            response = requests.get(api_url, params=request_params, timeout=self.api_timeout)
             response.raise_for_status()
             return response
         
