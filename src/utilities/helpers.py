@@ -61,7 +61,7 @@ class Helper:
             raise ValueError("Las horas no pueden ser negativas")
         return hours / 24
     
-    def add_days_to_date(self, days: float, date_input: Union[date, datetime, str] = datetime.now()) -> date:
+    def add_hours_to_date(self, hours: Union[int, float], date_input: Union[date, datetime, str] = datetime.now()) -> date:
         """
         Suma días a una fecha.
         
@@ -72,6 +72,8 @@ class Helper:
         Returns:
             Nueva fecha
         """
+        days = self.hours_to_days(hours)
+        
         if isinstance(date_input, str):
             out_date = datetime.fromisoformat(date_input).date()
         elif isinstance(date_input, datetime):
