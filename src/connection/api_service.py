@@ -2,8 +2,9 @@
 Módulo para realizar peticiones a endpoints específicos de la API.
 """
 from ..connection.api_client import APIClient
-from typing import Dict, Optional, Any
+from typing import Dict, Optional, Any, Union
 from ..utilities.helpers import Helper
+from datetime import datetime, date
 import json
 
 helper = Helper()
@@ -28,6 +29,15 @@ class APIService:
         response = self.client.get("league-list", params)
 
         return helper.parsing_json(response)
+    
+    def fetch_match_by_day(self, timezone: str = "America/Bogota", date: Union[date, datetime, str] = "") -> Dict[str, Any]:
+        params = {
+            "timezone": timezone
+        }
 
+        if date:
+            params["date"] = helper.date_formatting(date)
 
+        response = self.client.get("todays-matches", params)
 
+        return helper.parsing_json(response)
