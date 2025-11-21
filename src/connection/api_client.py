@@ -2,14 +2,13 @@
 Módulo para gestionar la conexión con la API externa.
 """
 from typing import Dict, Optional, List, Any
-from ..utilities.config import Config
+from ..utilities import config
 import requests
 
 class APIClient:
     """Cliente para conectarse a la API de FootyStats."""
     
     def __init__(self):
-        config = Config()
         self.api_key = config.get_api_key()
         self.base_url = config.get_base_url()
         self.api_timeout = config.get_api_timeout()
@@ -32,6 +31,6 @@ class APIClient:
         except requests.exceptions.RequestException as e:
             safe_url = api_url.replace(self.api_key, "***API_KEY_HIDDEN***")
             safe_message = str(e).replace(self.api_key, "***API_KEY_HIDDEN***")
-            
+
             print(f"\nError en la petición a {safe_url}: {type(e).__name__}\n")
             raise type(e)(safe_message) from None

@@ -3,12 +3,8 @@ Módulo para realizar peticiones a endpoints específicos de la API.
 """
 from ..connection.api_client import APIClient
 from typing import Dict, Optional, Any, Union
-from ..utilities.helpers import Helper
+from ..utilities import helper
 from datetime import datetime, date
-import json
-import requests
-
-helper = Helper()
 
 class APIService:
     """Servicio para realizar peticiones específicas a la API."""
@@ -49,5 +45,5 @@ class APIService:
         }
 
         response = self.client.get("match", params)
-        
+
         return helper.parsing_json(response)
