@@ -30,5 +30,8 @@ class APIClient:
             return response
         
         except requests.exceptions.RequestException as e:
-            print(f"Error en la petición a: {api_url}: {e}")
-            raise
+            safe_url = api_url.replace(self.api_key, "***API_KEY_HIDDEN***")
+            safe_message = str(e).replace(self.api_key, "***API_KEY_HIDDEN***")
+            
+            print(f"\nError en la petición a {safe_url}: {type(e).__name__}\n")
+            raise type(e)(safe_message) from None

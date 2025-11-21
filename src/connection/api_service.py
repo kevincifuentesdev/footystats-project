@@ -6,6 +6,7 @@ from typing import Dict, Optional, Any, Union
 from ..utilities.helpers import Helper
 from datetime import datetime, date
 import json
+import requests
 
 helper = Helper()
 
@@ -40,4 +41,13 @@ class APIService:
 
         response = self.client.get("todays-matches", params)
 
+        return helper.parsing_json(response)
+    
+    def fetch_match_by_id(self, match_id: int) -> Dict[str, Any]:
+        params = {
+            "match_id": match_id
+        }
+
+        response = self.client.get("match", params)
+        
         return helper.parsing_json(response)
