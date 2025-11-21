@@ -1,5 +1,6 @@
 from typing import Dict, Any, Optional, Union
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
+import time
 import pytz
 import requests
 import json
@@ -60,8 +61,31 @@ class Helper:
             raise ValueError("Las horas no pueden ser negativas")
         return hours / 24
     
-    def hours_to_timestamp(self, hours: int) -> int:
-        return hours * 3600
+    def add_days_to_date(self, days: float, date_input: Union[date, datetime, str] = datetime.now()) -> date:
+        """
+        Suma días a una fecha.
+        
+        Args:
+            date_input: Fecha base
+            days: Días a sumar (puede ser negativo para restar)
+            
+        Returns:
+            Nueva fecha
+        """
+        if isinstance(date_input, str):
+            out_date = datetime.fromisoformat(date_input).date()
+        elif isinstance(date_input, datetime):
+            out_date = date_input.date()
+        else:
+            out_date = date_input
+        
+        return out_date + timedelta(days=days)
+    
+    def get_actual_timestamp(self) -> int:
+        return int(time.time())
+    
+    def hours_to_timestamp(self, hours: float) -> int:
+        return int(hours * 3600)
     
     def timestamp_to_date(self, date_unix: int) -> str:
         date = datetime.fromtimestamp(date_unix, self.TIMEZONE)
