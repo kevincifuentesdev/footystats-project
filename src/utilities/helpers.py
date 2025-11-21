@@ -1,10 +1,11 @@
 from typing import Dict, Any, Optional, Union
-import requests
 from datetime import datetime, date
+import pytz
+import requests
 import json
 
 class Helper:
-    TIMEZONE = "America/Bogota"
+    TIMEZONE = pytz.timezone("America/Bogota")
 
     def parsing_json(self, response: requests.Response) -> Dict[str, Any]:
         """
@@ -58,3 +59,11 @@ class Helper:
         if hours < 0:
             raise ValueError("Las horas no pueden ser negativas")
         return hours / 24
+    
+    def hours_to_timestamp(self, hours: int) -> int:
+        return hours * 3600
+    
+    def timestamp_to_date(self, date_unix: int) -> str:
+        date = datetime.fromtimestamp(date_unix, self.TIMEZONE)
+
+        return date.strftime('%d-%m-%Y %H:%M:%S')
