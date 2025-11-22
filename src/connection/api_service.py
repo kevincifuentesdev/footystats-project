@@ -2,9 +2,11 @@
 Módulo para realizar peticiones a endpoints específicos de la API.
 """
 from ..connection.api_client import APIClient
-from typing import Dict, Optional, Any, Union
+from typing import Dict, Optional, Any, Union, Set, List
 from ..utilities import helper
 from datetime import datetime, date
+import asyncio
+import aiohttp
 
 class APIService:
     """Servicio para realizar peticiones específicas a la API."""
@@ -39,11 +41,66 @@ class APIService:
 
         return helper.parsing_json(response)
     
-    def fetch_match_by_id(self, match_id: int) -> Dict[str, Any]:
+    async def fetch_match_by_id(self, session, match_id: int) -> Dict[str, Any]:
+        """
+        Obtiene los detalles de un partido específico de forma asíncrona.
+        
+        Args:
+            session: Sesión de aiohttp
+            match_id: ID del partido
+            
+        Returns:
+            Diccionario con los datos del partido
+        """
         params = {
             "match_id": match_id
         }
 
-        response = self.client.get("match", params)
+        data = await self.client.async_get(session, "match", params)
 
-        return helper.parsing_json(response)
+        return data
+    
+    async def fetch_all_matches(self, matches_list: Set[int], max_concurrent: int = 5) -> List[Dict[str, Any]]:
+        """
+        Obtiene detalles de múltiples partidos de forma asíncrona.
+        
+        Args:
+            matches_list: Set de IDs de partidos
+            max_concurrent: Número máximo de peticiones simultáneas
+            
+        Returns:
+            Lista de diccionarios con datos de partidos válidos
+        """
+        sem = asyncio.Semaphore(max_concurrent)
+
+        async def fetch_with_semaphore(session: aiohttp.ClientSession, match_id: int):
+            async with sem:
+                return await self.fetch_match_by_id(session, match_id)
+        
+        connector = aiohttp.TCPConnector(
+            limit=max_concurrent,
+            ttl_dns_cache=300,
+            force_close=False,
+            enable_cleanup_closed=True
+        )
+        
+        async with aiohttp.ClientSession(connector=connector) as session:
+            tasks = [fetch_with_semaphore(session, match_id) for match_id in matches_list]
+            
+            print(f"Debug: paralela de {len(tasks)} partidos (máx. {max_concurrent} simultáneos)...")
+
+            results = await asyncio.gather(*tasks, return_exceptions=True)
+
+            valid_matches = []
+            errors = 0
+            
+            for result in results:
+                if isinstance(result, Exception):
+                    errors += 1
+                elif result is not None:
+                    valid_matches.append(result)
+            
+            if errors > 0:
+                print(f"Se encontraron {errors} errores durante la descarga")
+            
+            return valid_matches

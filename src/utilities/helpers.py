@@ -3,6 +3,7 @@ from datetime import datetime, date, timedelta
 import time
 import pytz
 import requests
+import aiohttp
 import json
 
 class Helper:
@@ -19,6 +20,18 @@ class Helper:
             Diccionario con los datos JSON
         """
         return response.json()
+    
+    async def parsing_json_async(self, response: aiohttp.ClientResponse) -> Dict[str, Any]:
+        """
+        Convierte la respuesta HTTP asíncrona a formato JSON.
+        
+        Args:
+            response: Respuesta de aiohttp
+            
+        Returns:
+            Diccionario con los datos JSON
+        """
+        return await response.json()
     
     def date_formatting(self, date_input: Union[date, datetime, str]) -> str:
         """

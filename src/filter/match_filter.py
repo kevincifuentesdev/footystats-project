@@ -1,6 +1,5 @@
-from typing import Dict, List, Optional, Any, Union, Set
+from typing import Dict, List, Any, Union, Set
 from ..utilities import helper
-from datetime import date, datetime
 
 class MatchFilter:
 
