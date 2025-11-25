@@ -39,6 +39,7 @@ env/
 
 # Logs
 *.log
+output/
 
 # OS
 .DS_Store
