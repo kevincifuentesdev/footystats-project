@@ -1,4 +1,4 @@
-from typing import Dict, Any, Optional, Union
+from typing import Dict, Any, Optional, Union, List
 from datetime import datetime, date, timedelta
 import time
 import pytz
@@ -8,6 +8,21 @@ import json
 
 class Helper:
     TIMEZONE = pytz.timezone("America/Bogota")
+
+    def map_league_seasons(self, json_data: List[Dict[str, Any]]) -> Dict[int, str]:
+        return {
+            season["id"]: league["name"]
+            for league in json_data
+            for season in league["season"]
+        }
+    
+    def get_league_name(self, league_map: Dict[int, str], competition_id: int) -> str:
+        league_name = league_map.get(competition_id, "")
+
+        if not league_name:
+            raise ValueError("No hay datos correspondientes.")
+        
+        return league_name
 
     def parsing_json(self, response: requests.Response) -> Dict[str, Any]:
         """

@@ -17,7 +17,7 @@ class APIService:
         """
         self.client = APIClient()
     
-    def fetch_league_list(self, chosen_leagues_only: bool = False, country: Optional[int] = None) -> Dict[str, Any]:
+    def fetch_league_list(self, chosen_leagues_only: bool = False, country: Optional[int] = None) -> List[Dict[str, Any]]:
         params = {
             "chosen_leagues_only": chosen_leagues_only
         }
@@ -26,8 +26,9 @@ class APIService:
             params["country"] = country # type: ignore
 
         response = self.client.get("league-list", params)
+        data = helper.parsing_json(response)["data"]
 
-        return helper.parsing_json(response)
+        return data
     
     def fetch_match_by_day(self, timezone: str = "America/Bogota", date: Union[date, datetime, str] = "") -> Dict[str, Any]:
         params = {
@@ -58,7 +59,7 @@ class APIService:
 
         data = await self.client.async_get(session, "match", params)
 
-        return data
+        return data.get("data", data)
     
     async def fetch_all_matches(self, matches_list: Set[int], max_concurrent: int = 5) -> List[Dict[str, Any]]:
         """
