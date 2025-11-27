@@ -1,4 +1,5 @@
 from ..utilities import helper
+from ..connection import api_request
 from typing import Dict, List, Optional, Union, Any
 from pathlib import Path
 from datetime import date, datetime
@@ -8,9 +9,18 @@ import json
 
 class DatasetBuilder:
     
-    def __init__(self):
-        """Inicializa el constructor de datasets."""
+    def __init__(self, league_map: Optional[Dict[int, str]] = None):
+        """Inicializa el constructor de datasets.
+        
+        Args:
+            league_map: Diccionario que mapea competition_id a nombre de liga.
+                       Si no se proporciona, se carga automáticamente.
+        """
         self.dataset_folder = None
+        if league_map is None:
+            self.league_map = helper.map_league_seasons(api_request.fetch_league_list(True))
+        else:
+            self.league_map = league_map
 
     def set_dataset_folder(self, file_path: str) -> None:
         """
@@ -70,17 +80,159 @@ class DatasetBuilder:
         print(f"Debug:  JSON crudo guardado: {file_path}")
         return file_path
     
-    def create_raw_csv(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], date: Union[date, datetime, str], flatten: bool = True) -> Path:
+    def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
+                         max_level: Optional[int] = None, 
+                         separator: str = '_') -> pd.DataFrame:
         """
-        Crea un archivo CSV con los datos de partidos.
+        Aplana estructuras JSON anidadas convirtiéndolas en un DataFrame plano.
         
         Args:
-            json_data: Datos en formato JSON/dict o lista de dicts
-            date: Fecha para el nombre del archivo
-            flatten: Si True, aplana estructuras anidadas
+            json_data: Datos JSON que pueden contener estructuras anidadas (dict o list)
+            max_level: Nivel máximo de anidación a aplanar (None = todos los niveles)
+            separator: Separador para unir nombres de columnas anidadas (default: '_')
             
         Returns:
-            Path al archivo guardado
+            DataFrame con todas las estructuras anidadas aplanadas
+        """
+        if isinstance(json_data, dict):
+            json_data = [json_data]
+        
+        df = pd.json_normalize(
+            json_data, 
+            sep=separator,
+            max_level=max_level
+        )
+        
+        print(f"Debug: JSON aplanado - {len(df)} registros, {len(df.columns)} columnas")
+        return df
+    
+    def add_league_name_column(self, df: pd.DataFrame, 
+                              drop_competition_id: bool = True) -> pd.DataFrame:
+        """Añade una columna 'league_name' basada en competition_id usando league_map.
+        
+        Args:
+            df: DataFrame que contiene la columna 'competition_id'
+            drop_competition_id: Si True, elimina la columna competition_id después de añadir league_name
+            
+        Returns:
+            DataFrame con la columna 'league_name' añadida como primera columna
+            
+        Raises:
+            ValueError: Si no existe la columna 'competition_id' en el DataFrame
+        """
+        if 'competition_id' not in df.columns:
+            raise ValueError("El DataFrame no contiene la columna 'competition_id'")
+        
+        df['league_name'] = df['competition_id'].map(self.league_map)
+        
+        unmapped_count = df['league_name'].isna().sum()
+
+        if unmapped_count > 0:
+            unmapped_ids = df[df['league_name'].isna()]['competition_id'].unique().tolist()
+            print(f"Advertencia: {unmapped_count} registros con competition_id sin mapear: {unmapped_ids}")
+            df['league_name'].fillna('Unknown League', inplace=True)
+        
+        cols = ['league_name'] + [col for col in df.columns if col != 'league_name']
+        df = df[cols]
+        
+        if drop_competition_id and 'competition_id' in df.columns:
+            df = df.drop(columns=['competition_id'])
+            print(f"Debug: Columna 'competition_id' eliminada del DataFrame")
+        
+        print(f"Debug: Columna 'league_name' añadida como primera columna")
+        return df
+    
+    def convert_timestamp_to_date(self, df: pd.DataFrame, 
+                                  timestamp_column: str = 'date_unix',
+                                  new_column_name: str = 'match_date',
+                                  drop_timestamp: bool = True) -> pd.DataFrame:
+        """Convierte una columna con timestamp Unix a fecha legible usando timezone de Colombia.
+        
+        Args:
+            df: DataFrame que contiene la columna con timestamp
+            timestamp_column: Nombre de la columna con timestamp Unix (default: 'date_unix')
+            new_column_name: Nombre para la nueva columna con fecha formateada (default: 'match_date')
+            drop_timestamp: Si True, elimina la columna timestamp original después de la conversión
+            
+        Returns:
+            DataFrame con la columna de fecha convertida
+            
+        Raises:
+            ValueError: Si no existe la columna timestamp en el DataFrame
+        """
+        if timestamp_column not in df.columns:
+            raise ValueError(f"El DataFrame no contiene la columna '{timestamp_column}'")
+        
+        df[new_column_name] = df[timestamp_column].apply(lambda x: helper.timestamp_to_date(x))
+        
+        if drop_timestamp:
+            df = df.drop(columns=[timestamp_column])
+            print(f"Debug: Columna '{timestamp_column}' eliminada del DataFrame")
+        
+        print(f"Debug: Columna '{new_column_name}' creada desde '{timestamp_column}'")
+        return df
+    
+    def extract_selected_columns(self, df: pd.DataFrame, 
+                                columns: List[str], 
+                                strict: bool = False) -> pd.DataFrame:
+        """
+        Extrae solo las columnas especificadas de un DataFrame.
+        
+        Args:
+            df: DataFrame del cual extraer columnas
+            columns: Lista de nombres de columnas a extraer
+            strict: Si True, lanza error si alguna columna no existe.
+                   Si False, solo extrae las columnas que existan (default: False)
+                   
+        Returns:
+            DataFrame con solo las columnas seleccionadas
+            
+        Raises:
+            ValueError: Si strict=True y alguna columna no existe
+        """
+        available_columns = df.columns.tolist()
+        
+        if strict:
+            missing_columns = [col for col in columns if col not in available_columns]
+            if missing_columns:
+                raise ValueError(f"Columnas no encontradas: {missing_columns}")
+            selected_columns = columns
+        else:
+            selected_columns = [col for col in columns if col in available_columns]
+            missing_columns = [col for col in columns if col not in available_columns]
+            
+            if missing_columns:
+                print(f"Advertencia: Columnas no encontradas (ignoradas): {missing_columns}")
+        
+        extracted_df = df[selected_columns].copy()
+        
+        print(f"Debug: Columnas extraídas: {len(selected_columns)} de {len(available_columns)}")
+        return extracted_df
+    
+    def create_custom_dataset(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
+                            columns: List[str],
+                            date: Union[date, datetime, str],
+                            file_suffix: str = 'custom',
+                            max_level: Optional[int] = None,
+                            strict: bool = False,
+                            add_league_name: bool = True,
+                            convert_timestamp: bool = True) -> Path:
+        """
+        Crea un dataset CSV personalizado con columnas específicas a partir de JSON.
+        Primero aplana el JSON, añade columna de liga, convierte timestamp, y luego extrae las columnas requeridas.
+        
+        Args:
+            json_data: Datos JSON (puede ser dict o lista de dicts)
+            columns: Lista de columnas a incluir en el dataset final
+            date: Fecha para el nombre del archivo
+            file_suffix: Sufijo para el nombre del archivo (default: 'custom')
+            max_level: Nivel máximo de anidación a aplanar (None = todos)
+            strict: Si True, falla si alguna columna no existe
+            add_league_name: Si True, añade columna 'league_name' y elimina 'competition_id'
+            convert_timestamp: Si True, convierte 'date_unix' a 'match_date' legible
+            
+        Returns:
+            Path al archivo CSV guardado
             
         Raises:
             ValueError: Si no se ha configurado la carpeta de datasets
@@ -88,59 +240,24 @@ class DatasetBuilder:
         if self.dataset_folder is None:
             raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
         
-        if isinstance(json_data, list):
-            if flatten:
-                raw_df = pd.json_normalize(json_data, sep='_', max_level=2)
-            else:
-                raw_df = pd.DataFrame(json_data)
-        else:
-            raw_df = pd.json_normalize(json_data, sep="_")
+        flattened_df = self.flatten_json_data(json_data, max_level=max_level)
+        
+        if add_league_name:
+            flattened_df = self.add_league_name_column(flattened_df, drop_competition_id=True)
+        
+        if convert_timestamp and 'date_unix' in flattened_df.columns:
+            flattened_df = self.convert_timestamp_to_date(flattened_df, drop_timestamp=True)
+        
+        custom_df = self.extract_selected_columns(flattened_df, columns, strict=strict)
         
         format_date = helper.date_formatting(date)
-        file_name = f"matches_in_{format_date}.csv"
+        file_name = f"matches_{file_suffix}_{format_date}.csv"
         file_path = self.dataset_folder / file_name
         
-        # UTF-8 con BOM para compatibilidad con Excel y otros programas
-        raw_df.to_csv(file_path, index=False, encoding='utf-8-sig')
+        custom_df.to_csv(file_path, index=False, encoding='utf-8-sig')
         
-        print(f"Debug: Dataset CSV guardado: {file_path}")
-        print(f"Debug: Total de registros: {len(raw_df)}")
-        print(f"Debug: Columnas: {len(raw_df.columns)}")
-        
-        return file_path
-    
-    def create_dataset_without_gpt(self, json_data: List[Dict[str, Any]], date: Union[date, datetime, str]) -> Path:
-        """
-        Crea un CSV sin las columnas gpt_en y gpt_int, manteniendo todas las demás.
-        
-        Args:
-            json_data: Lista de datos de partidos
-            date: Fecha para el nombre del archivo
-            
-        Returns:
-            Path al archivo guardado
-        """
-        if self.dataset_folder is None:
-            raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
-        
-        cleaned_data = []
-        for match in json_data:
-            match_copy = match.copy()
-            match_copy.pop('gpt_en', None)
-            match_copy.pop('gpt_int', None)
-            cleaned_data.append(match_copy)
-        
-        df = pd.json_normalize(cleaned_data, sep='_', max_level=2)
-        
-        format_date = helper.date_formatting(date)
-        file_name = f"matches_no_gpt_{format_date}.csv"
-        file_path = self.dataset_folder / file_name
-        
-        df.to_csv(file_path, index=False, encoding='utf-8-sig')
-        
-        print(f"Debug: Dataset sin GPT guardado: {file_path}")
-        print(f"Debug: Total de registros: {len(df)}")
-        print(f"Debug: Columnas: {len(df.columns)}")
-        print(f"Debug: Columnas excluidas: gpt_en, gpt_int")
+        print(f"Debug: Dataset personalizado guardado: {file_path}")
+        print(f"Debug: Total de registros: {len(custom_df)}")
+        print(f"Debug: Columnas incluidas: {list(custom_df.columns)}")
         
         return file_path
