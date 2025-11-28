@@ -172,6 +172,46 @@ class DatasetBuilder:
         print(f"Debug: Columna '{new_column_name}' creada desde '{timestamp_column}'")
         return df
     
+    def calculate_odds_probability_and_gap(self, df: pd.DataFrame, 
+                                          odds_potential_mapping: Dict[str, str]) -> pd.DataFrame:
+        """Calcula el porcentaje de probabilidad de los odds y el gap con los potentials.
+        
+        Para cada odd:
+        1. Crea columna odd_{nombre}_potential = 100 / odd
+        2. Crea columna gap_{nombre} = potential - odd_{nombre}_potential
+        
+        Args:
+            df: DataFrame con columnas de odds y potentials
+            odds_potential_mapping: Diccionario {nombre_columna_odd: nombre_columna_potential}
+                                   Ejemplo: {'odds_ft_over05': 'o05_potential'}
+            
+        Returns:
+            DataFrame con las nuevas columnas de probabilidad y gap añadidas
+        """
+        for odd_col, potential_col in odds_potential_mapping.items():
+            if odd_col not in df.columns:
+                print(f"Advertencia: Columna '{odd_col}' no encontrada, se omite")
+                continue
+            
+            if potential_col not in df.columns:
+                print(f"Advertencia: Columna '{potential_col}' no encontrada, se omite")
+                continue
+            
+            odd_type = potential_col.replace('_potential', '')
+            
+            odd_prob_col = f"odd_{odd_type}_potential"
+            gap_col = f"gap_{odd_type}"
+            
+            df[odd_prob_col] = df[odd_col].apply(
+                lambda x: round(100 / x, 4) if x != 0 else 0
+            )
+            
+            df[gap_col] = (df[potential_col] - df[odd_prob_col]).round(4)
+            
+            print(f"Debug: Creadas columnas '{odd_prob_col}' y '{gap_col}'")
+        
+        return df
+    
     def extract_selected_columns(self, df: pd.DataFrame, 
                                 columns: List[str], 
                                 strict: bool = False) -> pd.DataFrame:
@@ -216,7 +256,9 @@ class DatasetBuilder:
                             max_level: Optional[int] = None,
                             strict: bool = False,
                             add_league_name: bool = True,
-                            convert_timestamp: bool = True) -> Path:
+                            convert_timestamp: bool = True,
+                            calculate_odds_gap: bool = False,
+                            odds_potential_mapping: Optional[Dict[str, str]] = None) -> Path:
         """
         Crea un dataset CSV personalizado con columnas específicas a partir de JSON.
         Primero aplana el JSON, añade columna de liga, convierte timestamp, y luego extrae las columnas requeridas.
@@ -230,6 +272,8 @@ class DatasetBuilder:
             strict: Si True, falla si alguna columna no existe
             add_league_name: Si True, añade columna 'league_name' y elimina 'competition_id'
             convert_timestamp: Si True, convierte 'date_unix' a 'match_date' legible
+            calculate_odds_gap: Si True, calcula probabilidades de odds y gaps
+            odds_potential_mapping: Mapeo de odds a potentials para calcular gaps
             
         Returns:
             Path al archivo CSV guardado
@@ -248,13 +292,19 @@ class DatasetBuilder:
         if convert_timestamp and 'date_unix' in flattened_df.columns:
             flattened_df = self.convert_timestamp_to_date(flattened_df, drop_timestamp=True)
         
+        if calculate_odds_gap and odds_potential_mapping:
+            flattened_df = self.calculate_odds_probability_and_gap(flattened_df, odds_potential_mapping)
+        
         custom_df = self.extract_selected_columns(flattened_df, columns, strict=strict)
+        
+        numeric_columns = custom_df.select_dtypes(include=['float64', 'float32']).columns
+        custom_df[numeric_columns] = custom_df[numeric_columns].round(4)
         
         format_date = helper.date_formatting(date)
         file_name = f"matches_{file_suffix}_{format_date}.csv"
         file_path = self.dataset_folder / file_name
         
-        custom_df.to_csv(file_path, index=False, encoding='utf-8-sig')
+        custom_df.to_csv(file_path, index=False, encoding='utf-8-sig', sep=';', decimal=',')
         
         print(f"Debug: Dataset personalizado guardado: {file_path}")
         print(f"Debug: Total de registros: {len(custom_df)}")

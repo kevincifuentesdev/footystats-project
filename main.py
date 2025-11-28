@@ -67,6 +67,18 @@ async def main():
     
     json_path = builder.save_raw_json(valid_matches, USER_DATE)
     
+    odds_potential_mapping = {
+        'odds_ft_over05': 'o05_potential',
+        'odds_ft_under05': 'u05_potential',
+        'odds_ft_over15': 'o15_potential',
+        'odds_ft_under15': 'u15_potential',
+        'odds_ft_over25': 'o25_potential',
+        'odds_ft_under25': 'u25_potential',
+        'odds_ft_over35': 'o35_potential',
+        'odds_ft_under35': 'u35_potential',
+        'odds_btts_yes': 'btts_potential'
+    }
+    
     dataset_columns = [
         'league_name',
         'match_date',
@@ -83,25 +95,43 @@ async def main():
         'odds_ft_x',
         'odds_ft_2',
         'odds_ft_over05',
+        'odd_o05_potential',
         'o05_potential',
+        'gap_o05',
         'odds_ft_under05',
+        'odd_u05_potential',
         'u05_potential',
+        'gap_u05',
         'odds_ft_over15',
+        'odd_o15_potential',
         'o15_potential',
+        'gap_o15',
         'odds_ft_under15',
+        'odd_u15_potential',
         'u15_potential',
+        'gap_u15',
         'odds_ft_over25',
+        'odd_o25_potential',
         'o25_potential',
+        'gap_o25',
         'odds_ft_under25',
+        'odd_u25_potential',
         'u25_potential',
+        'gap_u25',
         'odds_ft_over35',
+        'odd_o35_potential',
         'o35_potential',
+        'gap_o35',
         'odds_ft_under35',
+        'odd_u35_potential',
         'u35_potential',
+        'gap_u35',
         'o45_potential',
         'u45_potential',
         'odds_btts_yes',
+        'odd_btts_potential',
         'btts_potential',
+        'gap_btts',
         'odds_btts_no',
         'btts_fhg_potential',
         'btts_2hg_potential',
@@ -137,7 +167,9 @@ async def main():
         date=USER_DATE,
         file_suffix='custom',
         add_league_name=True,
-        convert_timestamp=True
+        convert_timestamp=True,
+        calculate_odds_gap=True,
+        odds_potential_mapping=odds_potential_mapping
     )
     
     print("\n=== Archivos generados ===")
