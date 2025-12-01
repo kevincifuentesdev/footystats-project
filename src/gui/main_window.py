@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from datetime import datetime
+from tkcalendar import DateEntry
 import asyncio
 from ..connection import api_request
 from ..utilities import helper
@@ -75,23 +76,19 @@ class FootystatsApp:
         start_datetime_frame = ttk.Frame(start_frame)
         start_datetime_frame.pack(fill=tk.X, pady=(5, 0))
         
-        date_frame_start = ttk.Frame(start_datetime_frame)
-        date_frame_start.pack(side=tk.LEFT, padx=(0, 15))
-        
-        ttk.Label(date_frame_start, text="Día:").pack(side=tk.LEFT, padx=(0, 5))
-        self.start_day = ttk.Spinbox(date_frame_start, from_=1, to=31, width=4, format="%02.0f")
-        self.start_day.set(datetime.now().day)
-        self.start_day.pack(side=tk.LEFT, padx=(0, 5))
-        
-        ttk.Label(date_frame_start, text="Mes:").pack(side=tk.LEFT, padx=(0, 5))
-        self.start_month = ttk.Spinbox(date_frame_start, from_=1, to=12, width=4, format="%02.0f")
-        self.start_month.set(datetime.now().month)
-        self.start_month.pack(side=tk.LEFT, padx=(0, 5))
-        
-        ttk.Label(date_frame_start, text="Año:").pack(side=tk.LEFT, padx=(0, 5))
-        self.start_year = ttk.Spinbox(date_frame_start, from_=2020, to=2030, width=6)
-        self.start_year.set(datetime.now().year)
-        self.start_year.pack(side=tk.LEFT)
+        self.start_date = DateEntry(
+            start_datetime_frame,
+            width=18,
+            background='darkblue',
+            foreground='white',
+            borderwidth=2,
+            date_pattern='dd/mm/yyyy',
+            font=('Arial', 10),
+            showweeknumbers=False,
+            selectmode='day',
+            cursor='hand2'
+        )
+        self.start_date.pack(side=tk.LEFT, padx=(0, 15))
         
         hour_frame_start = ttk.Frame(start_datetime_frame)
         hour_frame_start.pack(side=tk.LEFT)
@@ -114,23 +111,19 @@ class FootystatsApp:
         end_datetime_frame = ttk.Frame(end_frame)
         end_datetime_frame.pack(fill=tk.X, pady=(5, 0))
         
-        date_frame_end = ttk.Frame(end_datetime_frame)
-        date_frame_end.pack(side=tk.LEFT, padx=(0, 15))
-        
-        ttk.Label(date_frame_end, text="Día:").pack(side=tk.LEFT, padx=(0, 5))
-        self.end_day = ttk.Spinbox(date_frame_end, from_=1, to=31, width=4, format="%02.0f")
-        self.end_day.set(datetime.now().day)
-        self.end_day.pack(side=tk.LEFT, padx=(0, 5))
-        
-        ttk.Label(date_frame_end, text="Mes:").pack(side=tk.LEFT, padx=(0, 5))
-        self.end_month = ttk.Spinbox(date_frame_end, from_=1, to=12, width=4, format="%02.0f")
-        self.end_month.set(datetime.now().month)
-        self.end_month.pack(side=tk.LEFT, padx=(0, 5))
-        
-        ttk.Label(date_frame_end, text="Año:").pack(side=tk.LEFT, padx=(0, 5))
-        self.end_year = ttk.Spinbox(date_frame_end, from_=2020, to=2030, width=6)
-        self.end_year.set(datetime.now().year)
-        self.end_year.pack(side=tk.LEFT)
+        self.end_date = DateEntry(
+            end_datetime_frame,
+            width=18,
+            background='darkblue',
+            foreground='white',
+            borderwidth=2,
+            date_pattern='dd/mm/yyyy',
+            font=('Arial', 10),
+            showweeknumbers=False,
+            selectmode='day',
+            cursor='hand2'
+        )
+        self.end_date.pack(side=tk.LEFT, padx=(0, 15))
         
         hour_frame_end = ttk.Frame(end_datetime_frame)
         hour_frame_end.pack(side=tk.LEFT)
@@ -219,21 +212,17 @@ class FootystatsApp:
     
     def get_start_datetime(self):
         """Obtiene el datetime de inicio."""
-        day = int(self.start_day.get())
-        month = int(self.start_month.get())
-        year = int(self.start_year.get())
+        date = self.start_date.get_date()
         hour = int(self.start_hour.get())
         minute = int(self.start_minute.get())
-        return datetime(year, month, day, hour, minute)
+        return datetime.combine(date, datetime.min.time()).replace(hour=hour, minute=minute)
     
     def get_end_datetime(self):
         """Obtiene el datetime de fin."""
-        day = int(self.end_day.get())
-        month = int(self.end_month.get())
-        year = int(self.end_year.get())
+        date = self.end_date.get_date()
         hour = int(self.end_hour.get())
         minute = int(self.end_minute.get())
-        return datetime(year, month, day, hour, minute)
+        return datetime.combine(date, datetime.min.time()).replace(hour=hour, minute=minute)
     
     def start_generation(self):
         """Inicia el proceso de generación del dataset."""
@@ -423,6 +412,28 @@ class FootystatsApp:
 
 def run_app():
     """Función principal para ejecutar la aplicación."""
+    import sys
+    
     root = tk.Tk()
+    root.option_add('*TearOff', False)
+    
+    def handle_exception(exc_type, exc_value, exc_traceback):
+        if issubclass(exc_type, KeyboardInterrupt):
+            sys.__excepthook__(exc_type, exc_value, exc_traceback)
+            return
+        print(f"\n{'='*60}")
+        print(f"ERROR NO MANEJADO:")
+        print(f"{'='*60}")
+        import traceback
+        traceback.print_exception(exc_type, exc_value, exc_traceback)
+        print(f"{'='*60}\n")
+        messagebox.showerror(
+            "Error Fatal",
+            f"Ocurrió un error inesperado:\n\n{exc_type.__name__}: {exc_value}"
+        )
+    
+    sys.excepthook = handle_exception
+    root.report_callback_exception = lambda *args: handle_exception(*args)
+    
     app = FootystatsApp(root)
     root.mainloop()
