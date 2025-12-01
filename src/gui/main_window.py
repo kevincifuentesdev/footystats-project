@@ -78,17 +78,28 @@ class FootystatsApp:
         
         self.start_date = DateEntry(
             start_datetime_frame,
-            width=18,
-            background='darkblue',
+            width=20,
+            background='#2196F3',
             foreground='white',
             borderwidth=2,
             date_pattern='dd/mm/yyyy',
-            font=('Arial', 10),
+            font=('Arial', 11),
             showweeknumbers=False,
             selectmode='day',
-            cursor='hand2'
+            cursor='hand2',
+            headersbackground='#1976D2',
+            headersforeground='white',
+            normalbackground='white',
+            normalforeground='black',
+            selectbackground='#4CAF50',
+            selectforeground='white',
+            weekendbackground='#f0f0f0',
+            weekendforeground='#666666',
+            othermonthforeground='#999999',
+            othermonthbackground='white'
         )
         self.start_date.pack(side=tk.LEFT, padx=(0, 15))
+        self.start_date.bind("<<DateEntrySelected>>", self.validate_date_range)
         
         hour_frame_start = ttk.Frame(start_datetime_frame)
         hour_frame_start.pack(side=tk.LEFT)
@@ -113,17 +124,28 @@ class FootystatsApp:
         
         self.end_date = DateEntry(
             end_datetime_frame,
-            width=18,
-            background='darkblue',
+            width=20,
+            background='#2196F3',
             foreground='white',
             borderwidth=2,
             date_pattern='dd/mm/yyyy',
-            font=('Arial', 10),
+            font=('Arial', 11),
             showweeknumbers=False,
             selectmode='day',
-            cursor='hand2'
+            cursor='hand2',
+            headersbackground='#1976D2',
+            headersforeground='white',
+            normalbackground='white',
+            normalforeground='black',
+            selectbackground='#4CAF50',
+            selectforeground='white',
+            weekendbackground='#f0f0f0',
+            weekendforeground='#666666',
+            othermonthforeground='#999999',
+            othermonthbackground='white'
         )
         self.end_date.pack(side=tk.LEFT, padx=(0, 15))
+        self.end_date.bind("<<DateEntrySelected>>", self.validate_date_range)
         
         hour_frame_end = ttk.Frame(end_datetime_frame)
         hour_frame_end.pack(side=tk.LEFT)
@@ -180,7 +202,6 @@ class FootystatsApp:
             style='Primary.TButton'
         )
         self.generate_button.pack(pady=(10, 0))
-    
     def select_output_folder(self):
         """Abre diálogo para seleccionar carpeta de salida."""
         folder = filedialog.askdirectory(
@@ -189,6 +210,22 @@ class FootystatsApp:
         )
         if folder:
             self.output_folder.set(folder)
+    
+    def validate_date_range(self, event=None):
+        """Valida que la fecha de fin no sea menor que la fecha de inicio."""
+        try:
+            start_dt = self.get_start_datetime()
+            end_dt = self.get_end_datetime()
+            
+            if end_dt < start_dt:
+                messagebox.showwarning(
+                    "Rango de fechas inválido",
+                    "La fecha de fin no puede ser anterior a la fecha de inicio.\n\nPor favor, ajuste las fechas."
+                )
+                self.end_date.set_date(start_dt.date())
+                
+        except Exception:
+            pass
     
     def validate_inputs(self):
         """Valida que todos los campos estén completos."""
