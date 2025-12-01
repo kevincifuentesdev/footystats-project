@@ -14,7 +14,7 @@ class FootystatsApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Footystats Dataset")
-        self.root.geometry("600x400")
+        self.root.geometry("800x550")
         self.root.resizable(False, False)
         
         self.output_folder = tk.StringVar()
