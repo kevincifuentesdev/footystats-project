@@ -96,10 +96,16 @@ class FootystatsApp:
             weekendbackground='#f0f0f0',
             weekendforeground='#666666',
             othermonthforeground='#999999',
-            othermonthbackground='white'
+            othermonthbackground='white',
+            disabledselectbackground='#cccccc',
+            disabledselectforeground='#666666',
+            year=datetime.now().year,
+            month=datetime.now().month,
+            day=datetime.now().day
         )
         self.start_date.pack(side=tk.LEFT, padx=(0, 15))
         self.start_date.bind("<<DateEntrySelected>>", self.validate_date_range)
+        self.start_date._top_cal.bind('<Motion>', lambda e: self.start_date._top_cal.configure(cursor='hand2'))
         
         hour_frame_start = ttk.Frame(start_datetime_frame)
         hour_frame_start.pack(side=tk.LEFT)
@@ -142,10 +148,16 @@ class FootystatsApp:
             weekendbackground='#f0f0f0',
             weekendforeground='#666666',
             othermonthforeground='#999999',
-            othermonthbackground='white'
+            othermonthbackground='white',
+            disabledselectbackground='#cccccc',
+            disabledselectforeground='#666666',
+            year=datetime.now().year,
+            month=datetime.now().month,
+            day=datetime.now().day
         )
         self.end_date.pack(side=tk.LEFT, padx=(0, 15))
         self.end_date.bind("<<DateEntrySelected>>", self.validate_date_range)
+        self.end_date._top_cal.bind('<Motion>', lambda e: self.end_date._top_cal.configure(cursor='hand2'))
         
         hour_frame_end = ttk.Frame(end_datetime_frame)
         hour_frame_end.pack(side=tk.LEFT)
