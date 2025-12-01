@@ -105,3 +105,63 @@ class APIService:
                 print(f"Se encontraron {errors} errores durante la descarga")
             
             return valid_matches
+    
+    async def fetch_matches_by_date_range(self, start_datetime: datetime, end_datetime: datetime, 
+                                         max_concurrent: int = 25, 
+                                         status_callback=None) -> List[Dict[str, Any]]:
+        """Obtiene partidos en un rango de fechas y horas.
+        
+        Args:
+            start_datetime: Fecha y hora de inicio
+            end_datetime: Fecha y hora de fin
+            max_concurrent: Máximo de peticiones simultáneas
+            status_callback: Función callback para actualizar estado (opcional)
+            
+        Returns:
+            Lista de partidos válidos en el rango especificado
+        """
+        from ..filter import MatchFilter
+        
+        start_timestamp = helper.datetime_to_timestamp(start_datetime)
+        end_timestamp = helper.datetime_to_timestamp(end_datetime)
+        
+        if status_callback:
+            status_callback(f"Calculando rango de fechas...")
+        
+        date_range = helper.get_date_range(start_datetime, end_datetime)
+        
+        if status_callback:
+            status_callback(f"Consultando {len(date_range)} días...")
+        
+        match_filter = MatchFilter(start_timestamp=start_timestamp, end_timestamp=end_timestamp)
+        
+        all_match_ids = set()
+        
+        for idx, query_date in enumerate(date_range, 1):
+            if status_callback:
+                status_callback(f"Obteniendo partidos del día {idx}/{len(date_range)}: {query_date}")
+            
+            try:
+                match_by_day_response = self.fetch_match_by_day(date=query_date)
+                day_matches = match_filter.process(match_by_day_response)
+                all_match_ids.update(day_matches)
+                print(f"Debug: Día {query_date}: {len(day_matches)} partidos en rango")
+            except Exception as e:
+                print(f"Advertencia: Error obteniendo partidos del {query_date}: {e}")
+                continue
+        
+        if status_callback:
+            status_callback(f"Descargando {len(all_match_ids)} partidos...")
+        
+        print(f"Debug: Total de partidos encontrados en rango: {len(all_match_ids)}")
+        
+        valid_matches = await self.fetch_all_matches(all_match_ids, max_concurrent=max_concurrent)
+        
+        filtered_matches = [
+            match for match in valid_matches
+            if 'date_unix' in match and start_timestamp <= match['date_unix'] <= end_timestamp
+        ]
+        
+        print(f"Debug: Partidos después de filtrado final: {len(filtered_matches)}")
+        
+        return filtered_matches

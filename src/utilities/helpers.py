@@ -121,3 +121,39 @@ class Helper:
         date = datetime.fromtimestamp(date_unix, self.TIMEZONE)
 
         return date.strftime('%d-%m-%Y %H:%M:%S')
+    
+    def datetime_to_timestamp(self, dt: datetime) -> int:
+        """Convierte un datetime a timestamp Unix.
+        
+        Args:
+            dt: Datetime a convertir
+            
+        Returns:
+            Timestamp Unix (int)
+        """
+        if dt.tzinfo is None:
+            dt = self.TIMEZONE.localize(dt)
+        return int(dt.timestamp())
+    
+    def get_date_range(self, start_dt: datetime, end_dt: datetime) -> List[date]:
+        """Obtiene una lista de fechas entre dos datetimes.
+        
+        Args:
+            start_dt: Datetime de inicio
+            end_dt: Datetime de fin
+            
+        Returns:
+            Lista de fechas únicas en el rango
+        """
+        if start_dt > end_dt:
+            raise ValueError("La fecha de inicio debe ser anterior a la fecha de fin")
+        
+        dates = []
+        current = start_dt.date()
+        end_date = end_dt.date()
+        
+        while current <= end_date:
+            dates.append(current)
+            current += timedelta(days=1)
+        
+        return dates

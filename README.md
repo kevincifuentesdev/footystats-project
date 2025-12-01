@@ -199,7 +199,7 @@ El dataset incluye:
 
 ## Estructura del Proyecto
 
-```
+```bash
 footystats_project/
 ├── main.py                 # Archivo principal de ejecución
 ├── pyproject.toml         # Configuración de Poetry y dependencias
@@ -295,6 +295,7 @@ API_TIMEOUT=30
 ```
 
 **Importante:**
+
 - Reemplaza `tu_api_key_aqui` con tu clave API real de Footystats
 - No compartas tu archivo `.env` con nadie (ya está incluido en `.gitignore`)
 - Si no tienes una API key, debes obtenerla desde [Footystats](https://footystats.org/)
