@@ -189,7 +189,8 @@ class FootystatsApp:
             folder_select_frame,
             text="Seleccionar Carpeta",
             command=self.select_output_folder,
-            style='Secondary.TButton'
+            style='Secondary.TButton',
+            cursor='hand2'
         ).pack(side=tk.LEFT)
         
         self.progress_frame = ttk.Frame(main_frame)
@@ -211,9 +212,11 @@ class FootystatsApp:
             main_frame,
             text="Generar Dataset",
             command=self.start_generation,
-            style='Primary.TButton'
+            style='Primary.TButton',
+            cursor='hand2'
         )
         self.generate_button.pack(pady=(10, 0))
+        
     def select_output_folder(self):
         """Abre diálogo para seleccionar carpeta de salida."""
         folder = filedialog.askdirectory(
@@ -421,7 +424,7 @@ class FootystatsApp:
         """Muestra diálogo de éxito."""
         dialog = tk.Toplevel(self.root)
         dialog.title("Proceso Completado")
-        dialog.geometry("550x300")
+        dialog.geometry("600x400")
         dialog.resizable(False, False)
         dialog.transient(self.root)
         dialog.grab_set()
