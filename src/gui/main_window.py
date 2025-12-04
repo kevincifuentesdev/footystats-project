@@ -337,7 +337,16 @@ class FootystatsApp:
                 'odds_ft_under25': 'u25_potential',
                 'odds_ft_over35': 'o35_potential',
                 'odds_ft_under35': 'u35_potential',
-                'odds_btts_yes': 'btts_potential'
+                'odds_ft_over45': 'o45_potential',
+                'odds_ft_under45': 'u45_potential',
+                'odds_2nd_half_over05': 'o05_2H_potential',
+                'odds_2nd_half_over15': 'o15_2H_potential',
+                'odds_corners_over_85': 'corners_o85_potential',
+                'odds_corners_over_95': 'corners_o95_potential',
+                'odds_corners_over_105': 'corners_o105_potential',
+                'odds_btts_yes': 'btts_potential',
+                'odds_btts_1st_half_yes': 'btts_fhg_potential',
+                'odds_btts_2nd_half_yes': 'btts_2hg_potential'
             }
             
             dataset_columns = [
@@ -353,17 +362,24 @@ class FootystatsApp:
                 'odds_ft_under25', 'odd_u25_potential', 'u25_potential', 'gap_u25',
                 'odds_ft_over35', 'odd_o35_potential', 'o35_potential', 'gap_o35',
                 'odds_ft_under35', 'odd_u35_potential', 'u35_potential', 'gap_u35',
-                'o45_potential', 'u45_potential',
+                'odds_ft_over45', 'odd_o45_potential', 'o45_potential', 'gap_o45',
+                'odds_ft_under45', 'odd_u45_potential', 'u45_potential', 'gap_u45',
                 'odds_btts_yes', 'odd_btts_potential', 'btts_potential', 'gap_btts',
-                'odds_btts_no', 'btts_fhg_potential', 'btts_2hg_potential',
+                'odds_btts_no',
+                'odds_btts_1st_half_yes', 'odd_btts_fhg_potential', 'btts_fhg_potential', 'gap_btts_fhg',
+                'odds_btts_2nd_half_yes', 'odd_btts_2hg_potential', 'btts_2hg_potential', 'gap_btts_2hg',
                 'odds_team_a_cs_yes', 'odds_team_a_cs_no', 'odds_team_b_cs_yes', 'odds_team_b_cs_no',
                 'odds_doublechance_1x', 'odds_doublechance_12', 'odds_doublechance_x2',
                 'odds_1st_half_result_1', 'odds_1st_half_result_x', 'odds_1st_half_result_2',
-                'odds_2nd_half_result_1', 'o15_2H_potential', 'odds_2nd_half_result_x',
-                'o05_2H_potential', 'odds_2nd_half_result_2',
+                'odds_2nd_half_result_1', 'odds_2nd_half_result_x', 'odds_2nd_half_result_2',
+                'odds_2nd_half_over05', 'odd_o05_2H_potential', 'o05_2H_potential', 'gap_o05_2H',
+                'odds_2nd_half_over15', 'odd_o15_2H_potential', 'o15_2H_potential', 'gap_o15_2H',
                 'odds_dnb_1', 'odds_dnb_2',
-                'corners_potential', 'corners_o85_potential', 'corners_o95_potential',
-                'corners_o105_potential', 'offsides_potential', 'cards_potential', 'avg_potential'
+                'corners_potential',
+                'odds_corners_over_85', 'odd_corners_o85_potential', 'corners_o85_potential', 'gap_corners_o85',
+                'odds_corners_over_95', 'odd_corners_o95_potential', 'corners_o95_potential', 'gap_corners_o95',
+                'odds_corners_over_105', 'odd_corners_o105_potential', 'corners_o105_potential', 'gap_corners_o105',
+                'offsides_potential', 'cards_potential', 'avg_potential'
             ]
             
             csv_path = builder.create_custom_dataset(
