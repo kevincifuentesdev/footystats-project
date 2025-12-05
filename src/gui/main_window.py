@@ -329,7 +329,10 @@ class FootystatsApp:
             
             USER_DATE = start_dt.date()
             
-            json_path = builder.save_raw_json(valid_matches, USER_DATE)
+            json_path = builder.save_raw_json(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
+            
+            self.update_status("Generando archivo de trends...")
+            trends_path = builder.save_trends_txt(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
             
             odds_potential_mapping = {
                 'odds_ft_over05': 'o05_potential',
@@ -393,11 +396,12 @@ class FootystatsApp:
                 json_data=valid_matches,
                 columns=dataset_columns,
                 date=USER_DATE,
-                file_suffix='custom',
                 add_league_name=True,
                 convert_timestamp=True,
                 calculate_odds_gap=True,
-                odds_potential_mapping=odds_potential_mapping
+                odds_potential_mapping=odds_potential_mapping,
+                start_date=start_dt.date(),
+                end_date=end_dt.date()
             )
             
             self.show_success_dialog(json_path, csv_path, len(valid_matches), start_dt, end_dt)
@@ -459,9 +463,14 @@ class FootystatsApp:
         )
         range_label.pack(pady=(0, 10))
         
+        if start_dt.date() == end_dt.date():
+            trends_filename = f"matches_trends_{start_dt.date()}.txt"
+        else:
+            trends_filename = f"matches_trends_{start_dt.date()}_{end_dt.date()}.txt"
+        
         details_label = ttk.Label(
             frame,
-            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• JSON: {json_path.name}\n• CSV: {csv_path.name}",
+            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• JSON: {json_path.name}\n• CSV: {csv_path.name}\n• Trends: {trends_filename}",
             font=('Arial', 10),
             justify=tk.CENTER
         )

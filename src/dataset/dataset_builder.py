@@ -53,13 +53,15 @@ class DatasetBuilder:
         except Exception as e:
             raise ValueError(f"Error al configurar la ruta del dataset: {e}")
     
-    def save_raw_json(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], date: Union[date, datetime, str]) -> Path:
+    def save_raw_json(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], date: Union[date, datetime, str], start_date: Optional[Union[date, datetime, str]] = None, end_date: Optional[Union[date, datetime, str]] = None) -> Path:
         """
         Guarda los datos JSON crudos en un archivo.
         
         Args:
             json_data: Datos en formato JSON/dict o lista de dicts
-            date: Fecha para el nombre del archivo
+            date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
+            start_date: Fecha de inicio del rango (opcional)
+            end_date: Fecha de fin del rango (opcional)
             
         Returns:
             Path al archivo guardado
@@ -70,14 +72,92 @@ class DatasetBuilder:
         if self.dataset_folder is None:
             raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
         
-        format_date = helper.date_formatting(date)
-        file_name = f"matches_raw_{format_date}.json"
+        if start_date and end_date:
+            format_start = helper.date_formatting(start_date)
+            format_end = helper.date_formatting(end_date)
+            file_name = f"matches_raw_{format_start}_{format_end}.json"
+        else:
+            format_date = helper.date_formatting(date)
+            file_name = f"matches_raw_{format_date}.json"
         file_path = self.dataset_folder / file_name
         
         with open(file_path, 'w', encoding='utf-8') as f:
             json.dump(json_data, f, indent=2, ensure_ascii=False)
         
         print(f"Debug:  JSON crudo guardado: {file_path}")
+        return file_path
+    
+    def save_trends_txt(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
+                       date: Union[date, datetime, str],
+                       start_date: Optional[Union[date, datetime, str]] = None,
+                       end_date: Optional[Union[date, datetime, str]] = None) -> Path:
+        """
+        Guarda la información de trends en un archivo de texto.
+        
+        Args:
+            json_data: Datos JSON con información de partidos (lista de dicts)
+            date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
+            start_date: Fecha de inicio del rango (opcional)
+            end_date: Fecha de fin del rango (opcional)
+            
+        Returns:
+            Path al archivo de texto guardado
+            
+        Raises:
+            ValueError: Si no se ha configurado la carpeta de datasets
+        """
+        if self.dataset_folder is None:
+            raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
+        
+        if isinstance(json_data, dict):
+            json_data = [json_data]
+        
+        if start_date and end_date:
+            format_start = helper.date_formatting(start_date)
+            format_end = helper.date_formatting(end_date)
+            if format_start == format_end:
+                file_name = f"matches_trends_{format_start}.txt"
+            else:
+                file_name = f"matches_trends_{format_start}_{format_end}.txt"
+        else:
+            format_date = helper.date_formatting(date)
+            file_name = f"matches_trends_{format_date}.txt"
+        
+        file_path = self.dataset_folder / file_name
+        
+        with open(file_path, 'w', encoding='utf-8') as f:
+            for match in json_data:
+                if 'trends' not in match or not match['trends']:
+                    continue
+                
+                trends = match['trends']
+                
+                home_name = match.get('home_name', 'Home Team')
+                away_name = match.get('away_name', 'Away Team')
+                
+                f.write("=" * 80 + "\n")
+                f.write(f"Match: {home_name} vs {away_name}\n")
+                f.write("=" * 80 + "\n\n")
+                
+                if 'home' in trends and trends['home']:
+                    f.write(f"HOME ({home_name})\n")
+                    f.write("-" * 80 + "\n")
+                    for trend_item in trends['home']:
+                        if isinstance(trend_item, list) and len(trend_item) >= 2:
+                            trend_type = trend_item[0].upper()
+                            f.write(f"[{trend_type}] {trend_item[1]}\n")
+                    f.write("\n")
+                
+                if 'away' in trends and trends['away']:
+                    f.write(f"AWAY ({away_name})\n")
+                    f.write("-" * 80 + "\n")
+                    for trend_item in trends['away']:
+                        if isinstance(trend_item, list) and len(trend_item) >= 2:
+                            trend_type = trend_item[0].upper()
+                            f.write(f"[{trend_type}] {trend_item[1]}\n")
+                    f.write("\n\n")
+        
+        print(f"Debug: Archivo de trends guardado: {file_path}")
         return file_path
     
     def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
@@ -252,13 +332,14 @@ class DatasetBuilder:
     def create_custom_dataset(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                             columns: List[str],
                             date: Union[date, datetime, str],
-                            file_suffix: str = 'custom',
                             max_level: Optional[int] = None,
                             strict: bool = False,
                             add_league_name: bool = True,
                             convert_timestamp: bool = True,
                             calculate_odds_gap: bool = False,
-                            odds_potential_mapping: Optional[Dict[str, str]] = None) -> Path:
+                            odds_potential_mapping: Optional[Dict[str, str]] = None,
+                            start_date: Optional[Union[date, datetime, str]] = None,
+                            end_date: Optional[Union[date, datetime, str]] = None) -> Path:
         """
         Crea un dataset CSV personalizado con columnas específicas a partir de JSON.
         Primero aplana el JSON, añade columna de liga, convierte timestamp, y luego extrae las columnas requeridas.
@@ -266,14 +347,15 @@ class DatasetBuilder:
         Args:
             json_data: Datos JSON (puede ser dict o lista de dicts)
             columns: Lista de columnas a incluir en el dataset final
-            date: Fecha para el nombre del archivo
-            file_suffix: Sufijo para el nombre del archivo (default: 'custom')
+            date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
             max_level: Nivel máximo de anidación a aplanar (None = todos)
             strict: Si True, falla si alguna columna no existe
             add_league_name: Si True, añade columna 'league_name' y elimina 'competition_id'
             convert_timestamp: Si True, convierte 'date_unix' a 'match_date' legible
             calculate_odds_gap: Si True, calcula probabilidades de odds y gaps
             odds_potential_mapping: Mapeo de odds a potentials para calcular gaps
+            start_date: Fecha de inicio del rango (opcional)
+            end_date: Fecha de fin del rango (opcional)
             
         Returns:
             Path al archivo CSV guardado
@@ -300,8 +382,16 @@ class DatasetBuilder:
         numeric_columns = custom_df.select_dtypes(include=['float64', 'float32']).columns
         custom_df[numeric_columns] = custom_df[numeric_columns].round(4)
         
-        format_date = helper.date_formatting(date)
-        file_name = f"matches_{file_suffix}_{format_date}.csv"
+        if start_date and end_date:
+            format_start = helper.date_formatting(start_date)
+            format_end = helper.date_formatting(end_date)
+            if format_start == format_end:
+                file_name = f"matches_for_{format_start}.csv"
+            else:
+                file_name = f"matches_between_{format_start}_{format_end}.csv"
+        else:
+            format_date = helper.date_formatting(date)
+            file_name = f"matches_for_{format_date}.csv"
         file_path = self.dataset_folder / file_name
         
         custom_df.to_csv(file_path, index=False, encoding='utf-8-sig', sep=';', decimal=',')
