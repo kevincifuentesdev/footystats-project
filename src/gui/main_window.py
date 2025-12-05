@@ -329,8 +329,6 @@ class FootystatsApp:
             
             USER_DATE = start_dt.date()
             
-            json_path = builder.save_raw_json(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
-            
             self.update_status("Generando archivo de trends...")
             trends_path = builder.save_trends_txt(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
             
@@ -404,7 +402,7 @@ class FootystatsApp:
                 end_date=end_dt.date()
             )
             
-            self.show_success_dialog(json_path, csv_path, len(valid_matches), start_dt, end_dt)
+            self.show_success_dialog(csv_path, len(valid_matches), start_dt, end_dt)
             
         except Exception as e:
             self.show_error_dialog(str(e))
@@ -424,7 +422,7 @@ class FootystatsApp:
         self.generate_button.config(state='normal')
         self.is_processing = False
     
-    def show_success_dialog(self, json_path, csv_path, total_matches, start_dt, end_dt):
+    def show_success_dialog(self, csv_path, total_matches, start_dt, end_dt):
         """Muestra diálogo de éxito."""
         dialog = tk.Toplevel(self.root)
         dialog.title("Proceso Completado")
@@ -470,7 +468,7 @@ class FootystatsApp:
         
         details_label = ttk.Label(
             frame,
-            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• JSON: {json_path.name}\n• CSV: {csv_path.name}\n• Trends: {trends_filename}",
+            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• CSV: {csv_path.name}\n• Trends: {trends_filename}",
             font=('Arial', 10),
             justify=tk.CENTER
         )
