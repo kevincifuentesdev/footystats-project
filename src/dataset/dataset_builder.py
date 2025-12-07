@@ -112,16 +112,8 @@ class DatasetBuilder:
         if isinstance(json_data, dict):
             json_data = [json_data]
         
-        if start_date and end_date:
-            format_start = helper.date_formatting(start_date)
-            format_end = helper.date_formatting(end_date)
-            if format_start == format_end:
-                file_name = f"matches_trends_{format_start}.txt"
-            else:
-                file_name = f"matches_trends_{format_start}_{format_end}.txt"
-        else:
-            format_date = helper.date_formatting(date)
-            file_name = f"matches_trends_{format_date}.txt"
+        format_date = helper.date_formatting(date)
+        file_name = f"matches_trends_{format_date}.txt"
         
         file_path = self.dataset_folder / file_name
         
@@ -332,6 +324,7 @@ class DatasetBuilder:
     def create_custom_dataset(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                             columns: List[str],
                             date: Union[date, datetime, str],
+                            file_suffix: str = 'custom',
                             max_level: Optional[int] = None,
                             strict: bool = False,
                             add_league_name: bool = True,
@@ -348,6 +341,7 @@ class DatasetBuilder:
             json_data: Datos JSON (puede ser dict o lista de dicts)
             columns: Lista de columnas a incluir en el dataset final
             date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
+            file_suffix: Sufijo para el nombre del archivo (default: 'custom')
             max_level: Nivel máximo de anidación a aplanar (None = todos)
             strict: Si True, falla si alguna columna no existe
             add_league_name: Si True, añade columna 'league_name' y elimina 'competition_id'
@@ -382,16 +376,8 @@ class DatasetBuilder:
         numeric_columns = custom_df.select_dtypes(include=['float64', 'float32']).columns
         custom_df[numeric_columns] = custom_df[numeric_columns].round(4)
         
-        if start_date and end_date:
-            format_start = helper.date_formatting(start_date)
-            format_end = helper.date_formatting(end_date)
-            if format_start == format_end:
-                file_name = f"matches_for_{format_start}.csv"
-            else:
-                file_name = f"matches_between_{format_start}_{format_end}.csv"
-        else:
-            format_date = helper.date_formatting(date)
-            file_name = f"matches_for_{format_date}.csv"
+        format_date = helper.date_formatting(date)
+        file_name = f"matches_{file_suffix}_{format_date}.csv"
         file_path = self.dataset_folder / file_name
         
         custom_df.to_csv(file_path, index=False, encoding='utf-8-sig', sep=';', decimal=',')

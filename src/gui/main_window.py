@@ -356,7 +356,7 @@ class FootystatsApp:
             }
             
             dataset_columns = [
-                'league_name', 'match_date', 'home_name', 'away_name', 'season',
+                'league_name', 'match_date', 'status', 'home_name', 'away_name', 'season',
                 'home_ppg', 'away_ppg', 'pre_match_home_ppg', 'pre_match_away_ppg',
                 'pre_match_teamA_overall_ppg', 'pre_match_teamB_overall_ppg',
                 'odds_ft_1', 'odds_ft_x', 'odds_ft_2',
@@ -461,10 +461,7 @@ class FootystatsApp:
         )
         range_label.pack(pady=(0, 10))
         
-        if start_dt.date() == end_dt.date():
-            trends_filename = f"matches_trends_{start_dt.date()}.txt"
-        else:
-            trends_filename = f"matches_trends_{start_dt.date()}_{end_dt.date()}.txt"
+        trends_filename = f"matches_trends_{start_dt.date()}.txt"
         
         details_label = ttk.Label(
             frame,
