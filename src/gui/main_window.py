@@ -356,7 +356,7 @@ class FootystatsApp:
             }
             
             dataset_columns = [
-                'league_name', 'match_date', 'status', 'home_name', 'away_name', 'season',
+                'league_name', 'id', 'match_date', 'status', 'home_name', 'away_name', 'season',
                 'home_ppg', 'away_ppg', 'pre_match_home_ppg', 'pre_match_away_ppg',
                 'pre_match_teamA_overall_ppg', 'pre_match_teamB_overall_ppg',
                 'odds_ft_1', 'odds_ft_x', 'odds_ft_2',
