@@ -1,0 +1,403 @@
+"""
+Módulo para verificar y auditar partidos basados en mercados y gaps.
+"""
+
+import pandas as pd
+import asyncio
+import aiohttp
+from pathlib import Path
+from datetime import datetime
+from typing import List, Dict, Optional, Callable
+from ..connection import api_request
+
+
+class MatchVerifier:
+    """
+    Clase para verificar partidos y generar datasets de auditoría.
+    """
+    
+    AVAILABLE_MARKETS = {
+        'o05': 'gap_o05',
+        'u05': 'gap_u05',
+        'o15': 'gap_o15',
+        'u15': 'gap_u15',
+        'o25': 'gap_o25',
+        'u25': 'gap_u25',
+        'o35': 'gap_o35',
+        'u35': 'gap_u35',
+        'o45': 'gap_o45',
+        'u45': 'gap_u45',
+        'btts': 'gap_btts',
+        'btts_fhg': 'gap_btts_fhg',
+        'btts_2hg': 'gap_btts_2hg',
+        'o05HT': 'gap_o05HT',
+        'o15HT': 'gap_o15HT',
+        'o05_2H': 'gap_o05_2H',
+        'o15_2H': 'gap_o15_2H',
+        'corners_o85': 'gap_corners_o85',
+        'corners_o95': 'gap_corners_o95',
+        'corners_o105': 'gap_corners_o105'
+    }
+    
+    def __init__(self, csv_path: str):
+        """
+        Inicializa el verificador de partidos.
+        
+        Args:
+            csv_path: Ruta al archivo CSV con el dataset de partidos
+        """
+        self.csv_path = Path(csv_path)
+        self.df = None
+        self.output_folder = None
+        
+    def load_dataset(self) -> bool:
+        """
+        Carga el dataset desde el archivo CSV.
+        
+        Returns:
+            True si se cargó exitosamente, False en caso contrario
+        """
+        try:
+            self.df = pd.read_csv(self.csv_path, sep=';', decimal=',')
+            return True
+        except Exception as e:
+            print(f"Error al cargar el dataset: {e}")
+            return False
+    
+    def set_output_folder(self, folder_path: str):
+        """
+        Establece la carpeta donde se guardará el archivo de verificación.
+        
+        Args:
+            folder_path: Ruta a la carpeta de salida
+        """
+        self.output_folder = Path(folder_path)
+        self.output_folder.mkdir(parents=True, exist_ok=True)
+    
+    def get_available_markets(self) -> List[str]:
+        """
+        Retorna la lista de mercados disponibles que tienen columnas GAP en el dataset.
+        
+        Returns:
+            Lista de nombres de mercados disponibles
+        """
+        if self.df is None:
+            return []
+        
+        available = []
+        for market_name, gap_column in self.AVAILABLE_MARKETS.items():
+            if gap_column in self.df.columns:
+                available.append(market_name)
+        
+        return available
+    
+    def filter_by_gap(self, markets: List[str], min_gap: float) -> pd.DataFrame:
+        """
+        Filtra los partidos que cumplan con el gap mínimo en los mercados seleccionados.
+        
+        Args:
+            markets: Lista de mercados a verificar
+            min_gap: Gap mínimo requerido
+            
+        Returns:
+            DataFrame con los partidos filtrados
+        """
+        if self.df is None:
+            raise ValueError("Dataset no cargado. Llame a load_dataset() primero.")
+        
+        filtered_df = self.df.copy()
+        
+        conditions = []
+        
+        for market in markets:
+            gap_column = self.AVAILABLE_MARKETS.get(market)
+            if gap_column and gap_column in filtered_df.columns:
+                conditions.append(filtered_df[gap_column] >= min_gap)
+        
+        if conditions:
+            combined_condition = conditions[0]
+            for condition in conditions[1:]:
+                combined_condition = combined_condition | condition
+            
+            filtered_df = filtered_df[combined_condition]
+        
+        return filtered_df
+    
+    async def verify_match_status(
+        self, 
+        match_ids: List[int],
+        status_callback: Optional[Callable[[str], None]] = None,
+        max_concurrent: int = 25
+    ) -> Dict[int, dict]:
+        """
+        Verifica el estado de los partidos mediante peticiones asíncronas.
+        
+        Args:
+            match_ids: Lista de IDs de partidos a verificar
+            status_callback: Función callback para actualizar el estado
+            max_concurrent: Número máximo de peticiones simultáneas
+            
+        Returns:
+            Diccionario con {match_id: match_data} solo para partidos completados
+        """
+        completed_matches = {}
+        
+        if status_callback:
+            status_callback(f"Verificando estado de {len(match_ids)} partidos...")
+        
+        sem = asyncio.Semaphore(max_concurrent)
+        
+        async def fetch_with_semaphore(session: aiohttp.ClientSession, match_id: int):
+            async with sem:
+                try:
+                    match_data = await api_request.fetch_match_by_id(session, match_id)
+                    return match_id, match_data
+                except Exception as e:
+                    print(f"Error al verificar partido {match_id}: {e}")
+                    return match_id, None
+        
+        connector = aiohttp.TCPConnector(
+            limit=max_concurrent,
+            ttl_dns_cache=300,
+            force_close=False,
+            enable_cleanup_closed=True
+        )
+        
+        async with aiohttp.ClientSession(connector=connector) as session:
+            tasks = [fetch_with_semaphore(session, match_id) for match_id in match_ids]
+            results = await asyncio.gather(*tasks, return_exceptions=True)
+            
+            for i, result in enumerate(results):
+                if isinstance(result, BaseException):
+                    continue
+                
+                match_id, match_data = result
+                
+                if match_data and match_data.get('status') == 'complete':
+                    completed_matches[match_id] = match_data
+                
+                if status_callback and (i + 1) % 10 == 0:
+                    status_callback(f"Verificados {i + 1}/{len(match_ids)} partidos...")
+        
+        if status_callback:
+            status_callback(f"Verificación completada: {len(completed_matches)} partidos completos encontrados")
+        
+        return completed_matches
+    
+    def calculate_market_indicator(
+        self, 
+        match_data: dict, 
+        market: str
+    ) -> Optional[bool]:
+        """
+        Calcula si el mercado fue exitoso o no basado en los resultados del partido.
+        
+        Args:
+            match_data: Datos del partido desde la API
+            market: Nombre del mercado a verificar
+            
+        Returns:
+            True si el mercado fue exitoso, False si no, None si no se puede determinar
+        """
+        
+        try:
+            if market.startswith('o') or market.startswith('u'):
+                return self._check_goals_market(match_data, market)
+            elif market.startswith('btts'):
+                return self._check_btts_market(match_data, market)
+            elif market.startswith('corners'):
+                return self._check_corners_market(match_data, market)
+            
+        except Exception as e:
+            print(f"Error al calcular indicador para mercado {market}: {e}")
+        
+        return None
+    
+    def _check_goals_market(self, match_data: dict, market: str) -> Optional[bool]:
+        """Verifica mercados de goles (over/under)."""
+        if 'HT' in market:
+            goals = match_data.get('ht_goals_team_a', 0) + match_data.get('ht_goals_team_b', 0)
+        elif '2H' in market:
+            goals = match_data.get('goals_2hg_team_a', 0) + match_data.get('goals_2hg_team_b', 0)
+        else:
+            goals = match_data.get('homeGoalCount', 0) + match_data.get('awayGoalCount', 0)
+        
+        if 'o05' in market.lower():
+            limit = 0.5
+            is_over = True
+        elif 'u05' in market.lower():
+            limit = 0.5
+            is_over = False
+        elif 'o15' in market.lower():
+            limit = 1.5
+            is_over = True
+        elif 'u15' in market.lower():
+            limit = 1.5
+            is_over = False
+        elif 'o25' in market.lower():
+            limit = 2.5
+            is_over = True
+        elif 'u25' in market.lower():
+            limit = 2.5
+            is_over = False
+        elif 'o35' in market.lower():
+            limit = 3.5
+            is_over = True
+        elif 'u35' in market.lower():
+            limit = 3.5
+            is_over = False
+        elif 'o45' in market.lower():
+            limit = 4.5
+            is_over = True
+        elif 'u45' in market.lower():
+            limit = 4.5
+            is_over = False
+        else:
+            return None
+        
+        if is_over:
+            return goals > limit
+        else:
+            return goals < limit
+    
+    def _check_btts_market(self, match_data: dict, market: str) -> Optional[bool]:
+        """Verifica mercados de ambos equipos anotan."""
+        if 'fhg' in market:
+            home_goals = match_data.get('ht_goals_team_a', 0)
+            away_goals = match_data.get('ht_goals_team_b', 0)
+        elif '2hg' in market:
+            home_goals = match_data.get('goals_2hg_team_a', 0)
+            away_goals = match_data.get('goals_2hg_team_b', 0)
+        else:
+            home_goals = match_data.get('homeGoalCount', 0)
+            away_goals = match_data.get('awayGoalCount', 0)
+        
+        return home_goals > 0 and away_goals > 0
+    
+    def _check_corners_market(self, match_data: dict, market: str) -> Optional[bool]:
+        """Verifica mercados de corners."""
+        total_corners = match_data.get('totalCornerCount', -1)
+        
+        if total_corners == -1:
+            return None
+        
+        if 'o85' in market:
+            return total_corners > 8.5
+        elif 'o95' in market:
+            return total_corners > 9.5
+        elif 'o105' in market:
+            return total_corners > 10.5
+        
+        return None
+    
+    def generate_verification_dataset(
+        self,
+        filtered_df: pd.DataFrame,
+        completed_matches: Dict[int, dict],
+        markets: List[str],
+        date: Optional[datetime] = None
+    ) -> Path:
+        """
+        Genera el dataset de verificación con los resultados.
+        
+        Args:
+            filtered_df: DataFrame con los partidos filtrados
+            completed_matches: Diccionario con los datos de partidos completados
+            markets: Lista de mercados verificados
+            date: Fecha para el nombre del archivo (por defecto hoy)
+            
+        Returns:
+            Path al archivo generado
+        """
+        if date is None:
+            date = datetime.now()
+        
+        rows = []
+        
+        for match_id, match_data in completed_matches.items():
+            match_row = filtered_df[filtered_df['id'] == match_id]
+            
+            if match_row.empty:
+                continue
+            
+            match_row = match_row.iloc[0]
+            
+            for market in markets:
+                gap_column = self.AVAILABLE_MARKETS.get(market)
+                
+                if gap_column in filtered_df.columns:
+                    gap_value = match_row.get(gap_column)
+                    
+                    if pd.notna(gap_value) and gap_value > 0:
+                        indicator = self.calculate_market_indicator(match_data, market)
+                        
+                        row = {
+                            'league_name': match_row.get('league_name', 'N/A'),
+                            'match_date': match_row.get('match_date', 'N/A'),
+                            'home_name': match_row.get('home_name', 'N/A'),
+                            'away_name': match_row.get('away_name', 'N/A'),
+                            'market': market,
+                            'market_gap': gap_value,
+                            'indicator': 'Yes' if indicator else 'No' if indicator is not None else 'N/A'
+                        }
+                        
+                        rows.append(row)
+        
+        verification_df = pd.DataFrame(rows)
+        
+        filename = f"match_verified_{date.strftime('%Y-%m-%d')}.csv"
+        if self.output_folder is None:
+            raise ValueError("Output folder not set. Call set_output_folder() first.")
+        output_path = self.output_folder / filename
+        verification_df.to_csv(output_path, index=False)
+        
+        return output_path
+    
+    async def run_verification(
+        self,
+        markets: List[str],
+        min_gap: float,
+        status_callback: Optional[Callable[[str], None]] = None
+    ) -> Path:
+        """
+        Ejecuta el proceso completo de verificación.
+        
+        Args:
+            markets: Lista de mercados a verificar
+            min_gap: Gap mínimo requerido
+            status_callback: Función callback para actualizar el estado
+            
+        Returns:
+            Path al archivo de verificación generado
+        """
+        if status_callback:
+            status_callback("Filtrando partidos por gap mínimo...")
+        
+        filtered_df = self.filter_by_gap(markets, min_gap)
+        
+        if filtered_df.empty:
+            raise ValueError(f"No se encontraron partidos con gap >= {min_gap}")
+        
+        if status_callback:
+            status_callback(f"Encontrados {len(filtered_df)} partidos. Verificando estado...")
+        
+        match_ids = filtered_df['id'].tolist()
+        
+        completed_matches = await self.verify_match_status(match_ids, status_callback)
+        
+        if not completed_matches:
+            raise ValueError("No se encontraron partidos completados")
+        
+        if status_callback:
+            status_callback("Generando dataset de verificación...")
+        
+        output_path = self.generate_verification_dataset(
+            filtered_df,
+            completed_matches,
+            markets
+        )
+        
+        if status_callback:
+            status_callback(f"Verificación completada. Archivo guardado: {output_path.name}")
+        
+        return output_path

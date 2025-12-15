@@ -7,6 +7,7 @@ from ..connection import api_request
 from ..utilities import helper
 from ..filter import MatchFilter
 from ..dataset import DatasetBuilder
+from .verification_window import VerificationWindow
 import time
 
 
@@ -216,6 +217,16 @@ class FootystatsApp:
             cursor='hand2'
         )
         self.generate_button.pack(pady=(10, 0))
+        
+        # Botón para abrir verificación de partidos
+        self.verify_button = ttk.Button(
+            main_frame,
+            text="Verificar Partidos",
+            command=self.open_verification_window,
+            style='Secondary.TButton',
+            cursor='hand2'
+        )
+        self.verify_button.pack(pady=(10, 0))
         
     def select_output_folder(self):
         """Abre diálogo para seleccionar carpeta de salida."""
@@ -485,6 +496,10 @@ class FootystatsApp:
             "Error",
             f"Ocurrió un error durante el proceso:\n\n{error_message}"
         ))
+    
+    def open_verification_window(self):
+        """Abre la ventana de verificación de partidos."""
+        VerificationWindow(self.root)
 
 
 def run_app():

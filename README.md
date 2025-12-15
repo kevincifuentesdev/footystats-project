@@ -322,6 +322,63 @@ dataset_columns = [
 ]
 ```
 
+## 🆕 Módulo de Verificación de Partidos
+
+### Descripción
+
+Nueva funcionalidad que permite **auditar y verificar los resultados** de partidos basándose en mercados específicos y gaps de probabilidad. Esta herramienta te ayuda a validar si tus predicciones fueron acertadas.
+
+### Características Principales
+
+✅ **Carga de Datasets**: Importa archivos CSV generados previamente  
+✅ **Filtrado por Gap**: Define un gap mínimo para filtrar partidos  
+✅ **Selección de Mercados**: Elige qué mercados verificar (Over/Under, BTTS, Corners, etc.)  
+✅ **Verificación Asíncrona**: Consulta el estado real de los partidos en la API  
+✅ **Generación de Auditoría**: Crea un archivo CSV con los resultados  
+
+### Mercados Soportados
+
+| Tipo | Mercados Disponibles |
+|------|---------------------|
+| **Goles Full Time** | o05, u05, o15, u15, o25, u25, o35, u35, o45, u45 |
+| **Primer Tiempo** | o05HT, o15HT |
+| **Segundo Tiempo** | o05_2H, o15_2H |
+| **Ambos Anotan** | btts, btts_fhg, btts_2hg |
+| **Corners** | corners_o85, corners_o95, corners_o105 |
+
+### Cómo Usar desde la GUI
+
+1. **Ejecuta el programa** y haz clic en el botón **"Verificar Partidos"**
+
+2. **Selecciona el Dataset CSV** previamente generado
+
+3. **Carga los Mercados** disponibles en el dataset
+
+4. **Configura la Verificación**:
+   - Define el **Gap Mínimo** (ejemplo: 5.0)
+   - Selecciona los **Mercados** a verificar
+
+5. **Selecciona la Carpeta** de salida para los resultados
+
+6. **Inicia la Verificación** y espera los resultados
+
+7. **Resultado**: Se genera el archivo `match_verified_YYYY-MM-DD.csv` con:
+   - Liga, fecha y equipos
+   - Mercado verificado
+   - Gap del mercado
+   - Indicador: "Yes" si acertaste, "No" si fallaste
+
+### Ejemplo de Salida
+
+```csv
+league_name,match_date,home_name,away_name,market,market_gap,indicator
+Premier League,2024-01-15 20:00,Arsenal,Chelsea,o25,6.5,Yes
+La Liga,2024-01-15 18:30,Barcelona,Real Madrid,btts,4.2,No
+Serie A,2024-01-16 19:45,Juventus,Milan,o15HT,3.8,Yes
+```
+
+---
+
 ## Solución de Problemas
 
 ### Error: "poetry: command not found"
