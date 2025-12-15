@@ -295,6 +295,7 @@ class MatchVerifier:
         filtered_df: pd.DataFrame,
         completed_matches: Dict[int, dict],
         markets: List[str],
+        min_gap: float,
         date: Optional[datetime] = None
     ) -> Path:
         """
@@ -304,6 +305,7 @@ class MatchVerifier:
             filtered_df: DataFrame con los partidos filtrados
             completed_matches: Diccionario con los datos de partidos completados
             markets: Lista de mercados verificados
+            min_gap: Gap mínimo requerido para incluir el mercado
             date: Fecha para el nombre del archivo (por defecto hoy)
             
         Returns:
@@ -328,7 +330,7 @@ class MatchVerifier:
                 if gap_column in filtered_df.columns:
                     gap_value = match_row.get(gap_column)
                     
-                    if pd.notna(gap_value) and gap_value > 0:
+                    if pd.notna(gap_value) and gap_value >= min_gap:
                         indicator = self.calculate_market_indicator(match_data, market)
                         
                         row = {
@@ -394,7 +396,8 @@ class MatchVerifier:
         output_path = self.generate_verification_dataset(
             filtered_df,
             completed_matches,
-            markets
+            markets,
+            min_gap
         )
         
         if status_callback:

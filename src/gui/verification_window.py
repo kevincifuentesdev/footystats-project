@@ -70,13 +70,21 @@ class VerificationWindow:
         scrollbar = ttk.Scrollbar(self.window, orient="vertical", command=canvas_container.yview)
         main_frame = ttk.Frame(canvas_container, padding="20")
         
-        main_frame.bind(
-            "<Configure>",
-            lambda e: canvas_container.configure(scrollregion=canvas_container.bbox("all"))
-        )
+        def on_frame_configure(event):
+            canvas_container.configure(scrollregion=canvas_container.bbox("all"))
+            canvas_width = canvas_container.winfo_width()
+            frame_width = event.width
+            x_position = max((canvas_width - frame_width) // 2, 0)
+            canvas_container.coords(frame_window, x_position, 0)
         
-        canvas_container.create_window((0, 0), window=main_frame, anchor="nw")
+        main_frame.bind("<Configure>", on_frame_configure)
+        
+        frame_window = canvas_container.create_window((0, 0), window=main_frame, anchor="nw")
         canvas_container.configure(yscrollcommand=scrollbar.set)
+        
+        canvas_container.bind("<Configure>", lambda e: on_frame_configure(
+            type('Event', (), {'width': main_frame.winfo_width()})()
+        ))
         
         canvas_container.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
