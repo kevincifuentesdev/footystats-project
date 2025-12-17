@@ -39,6 +39,29 @@ class MatchVerifier:
         'corners_o105': 'gap_corners_o105'
     }
     
+    MARKET_ODD_COLUMNS = {
+        'o05': 'odd_o05_potential',
+        'u05': 'odd_u05_potential',
+        'o15': 'odd_o15_potential',
+        'u15': 'odd_u15_potential',
+        'o25': 'odd_o25_potential',
+        'u25': 'odd_u25_potential',
+        'o35': 'odd_o35_potential',
+        'u35': 'odd_u35_potential',
+        'o45': 'odd_o45_potential',
+        'u45': 'odd_u45_potential',
+        'btts': 'odd_btts_potential',
+        'btts_fhg': 'odd_btts_fhg_potential',
+        'btts_2hg': 'odd_btts_2hg_potential',
+        'o05HT': 'odd_o05HT_potential',
+        'o15HT': 'odd_o15HT_potential',
+        'o05_2H': 'odd_o05_2H_potential',
+        'o15_2H': 'odd_o15_2H_potential',
+        'corners_o85': 'odd_corners_o85_potential',
+        'corners_o95': 'odd_corners_o95_potential',
+        'corners_o105': 'odd_corners_o105_potential'
+    }
+    
     def __init__(self, csv_path: str):
         """
         Inicializa el verificador de partidos.
@@ -111,8 +134,15 @@ class MatchVerifier:
         
         for market in markets:
             gap_column = self.AVAILABLE_MARKETS.get(market)
+            odd_column = self.MARKET_ODD_COLUMNS.get(market)
+            
             if gap_column and gap_column in filtered_df.columns:
-                conditions.append(filtered_df[gap_column] >= min_gap)
+                condition = filtered_df[gap_column] >= min_gap
+                
+                if odd_column and odd_column in filtered_df.columns:
+                    condition = condition & (filtered_df[odd_column] > 0)
+                
+                conditions.append(condition)
         
         if conditions:
             combined_condition = conditions[0]
@@ -326,11 +356,15 @@ class MatchVerifier:
             
             for market in markets:
                 gap_column = self.AVAILABLE_MARKETS.get(market)
+                odd_column = self.MARKET_ODD_COLUMNS.get(market)
                 
                 if gap_column in filtered_df.columns:
                     gap_value = match_row.get(gap_column)
+                    odd_value = match_row.get(odd_column) if odd_column else None
                     
                     if pd.notna(gap_value) and gap_value >= min_gap:
+                        if odd_column and (pd.isna(odd_value) or odd_value <= 0):
+                            continue
                         indicator = self.calculate_market_indicator(match_data, market)
                         
                         row = {
@@ -347,11 +381,11 @@ class MatchVerifier:
         
         verification_df = pd.DataFrame(rows)
         
-        filename = f"match_verified_{date.strftime('%Y-%m-%d')}.csv"
+        filename = f"match_verified_{date.strftime('%Y-%m-%d')}.xlsx"
         if self.output_folder is None:
             raise ValueError("Output folder not set. Call set_output_folder() first.")
         output_path = self.output_folder / filename
-        verification_df.to_csv(output_path, index=False)
+        verification_df.to_excel(output_path, index=False, engine='openpyxl')
         
         return output_path
     

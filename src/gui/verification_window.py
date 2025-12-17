@@ -33,7 +33,6 @@ class VerificationWindow:
         self.verifier = None
         self.is_processing = False
         
-        # Variables para los checkboxes de mercados
         self.market_vars = {}
         
         self.setup_styles()
