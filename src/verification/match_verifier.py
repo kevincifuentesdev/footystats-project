@@ -62,6 +62,29 @@ class MatchVerifier:
         'corners_o105': 'odd_corners_o105_potential'
     }
     
+    MARKET_ODDS = {
+        'o05': 'odds_ft_over05',
+        'u05': 'odds_ft_under05',
+        'o15': 'odds_ft_over15',
+        'u15': 'odds_ft_under15',
+        'o25': 'odds_ft_over25',
+        'u25': 'odds_ft_under25',
+        'o35': 'odds_ft_over35',
+        'u35': 'odds_ft_under35',
+        'o45': 'odds_ft_over45',
+        'u45': 'odds_ft_under45',
+        'btts': 'odds_btts_yes',
+        'btts_fhg': 'odds_btts_1st_half_yes',
+        'btts_2hg': 'odds_btts_2nd_half_yes',
+        'o05HT': 'odds_1st_half_over05',
+        'o15HT': 'odds_1st_half_over15',
+        'o05_2H': 'odds_2nd_half_over05',
+        'o15_2H': 'odds_2nd_half_over15',
+        'corners_o85': 'odds_corners_over_85',
+        'corners_o95': 'odds_corners_over_95',
+        'corners_o105': 'odds_corners_over_105'
+    }
+    
     def __init__(self, csv_path: str):
         """
         Inicializa el verificador de partidos.
@@ -248,7 +271,9 @@ class MatchVerifier:
         elif '2H' in market:
             goals = match_data.get('goals_2hg_team_a', 0) + match_data.get('goals_2hg_team_b', 0)
         else:
-            goals = match_data.get('homeGoalCount', 0) + match_data.get('awayGoalCount', 0)
+            ht_goals = match_data.get('ht_goals_team_a', 0) + match_data.get('ht_goals_team_b', 0)
+            sh_goals = match_data.get('goals_2hg_team_a', 0) + match_data.get('goals_2hg_team_b', 0)
+            goals = ht_goals + sh_goals
         
         if 'o05' in market.lower():
             limit = 0.5
@@ -297,8 +322,12 @@ class MatchVerifier:
             home_goals = match_data.get('goals_2hg_team_a', 0)
             away_goals = match_data.get('goals_2hg_team_b', 0)
         else:
-            home_goals = match_data.get('homeGoalCount', 0)
-            away_goals = match_data.get('awayGoalCount', 0)
+            home_goals_ht = match_data.get('ht_goals_team_a', 0)
+            home_goals_sh = match_data.get('goals_2hg_team_a', 0)
+            away_goals_ht = match_data.get('ht_goals_team_b', 0)
+            away_goals_sh = match_data.get('goals_2hg_team_b', 0)
+            home_goals = home_goals_ht + home_goals_sh
+            away_goals = away_goals_ht + away_goals_sh
         
         return home_goals > 0 and away_goals > 0
     
@@ -362,6 +391,7 @@ class MatchVerifier:
             for market in markets:
                 gap_column = self.AVAILABLE_MARKETS.get(market)
                 odd_column = self.MARKET_ODD_COLUMNS.get(market)
+                odds_column = self.MARKET_ODDS.get(market)
                 
                 if not gap_column or gap_column not in filtered_df_indexed.columns:
                     continue
@@ -385,6 +415,18 @@ class MatchVerifier:
                         odd_value = float(odd_value)  # type: ignore
                         if odd_value <= 0:
                             continue
+                    
+                    market_odd = None
+                    if odds_column and odds_column in filtered_df_indexed.columns:
+                        try:
+                            market_odd = filtered_df_indexed.at[match_id, odds_column]  # type: ignore
+                            if not pd.isna(market_odd):
+                                market_odd = float(market_odd)  # type: ignore
+                            else:
+                                market_odd = None
+                        except (KeyError, ValueError, TypeError):
+                            market_odd = None
+                    
                 except (KeyError, ValueError, TypeError):
                     continue
                 
@@ -397,6 +439,7 @@ class MatchVerifier:
                     'home_name': home_name,
                     'away_name': away_name,
                     'market': market,
+                    'odd': market_odd if market_odd is not None else 'N/A',
                     'market_gap': gap_value,
                     'indicator': 'Yes' if indicator else 'No' if indicator is not None else 'N/A'
                 })
