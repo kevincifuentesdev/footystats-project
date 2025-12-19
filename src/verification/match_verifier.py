@@ -356,10 +356,13 @@ class MatchVerifier:
     
     def _check_corners_market(self, match_data: dict, market: str) -> Optional[bool]:
         """Verifica mercados de corners."""
-        total_corners = match_data.get('totalCornerCount', -1)
+        corner_fh = match_data.get('corner_fh_count', -1)
+        corner_2h = match_data.get('corner_2h_count', -1)
         
-        if total_corners == -1:
+        if corner_fh == -1 or corner_2h == -1:
             return None
+        
+        total_corners = corner_fh + corner_2h
         
         if 'o85' in market:
             return total_corners > 8.5
