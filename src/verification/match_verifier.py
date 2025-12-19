@@ -389,13 +389,23 @@ class MatchVerifier:
             completed_matches: Diccionario con los datos de partidos completados
             markets: Lista de mercados verificados
             min_gap: Gap mínimo requerido para incluir el mercado
-            date: Fecha para el nombre del archivo (por defecto hoy)
+            date: Fecha para el nombre del archivo (por defecto extrae de la columna match_date)
             
         Returns:
             Path al archivo generado
         """
         if date is None:
-            date = datetime.now()
+            if 'match_date' in filtered_df.columns and not filtered_df.empty:
+                first_date_str = str(filtered_df['match_date'].iloc[0])
+                try:
+                    date = pd.to_datetime(first_date_str, format='%d-%m-%Y %H:%M:%S')
+                except:
+                    try:
+                        date = pd.to_datetime(first_date_str)
+                    except:
+                        date = datetime.now()
+            else:
+                date = datetime.now()
         
         filtered_df_indexed = filtered_df.set_index('id', drop=False)
         
