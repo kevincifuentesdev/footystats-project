@@ -15,8 +15,15 @@ class FootystatsApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Footystats Dataset")
-        self.root.geometry("800x550")
-        self.root.resizable(False, False)
+        self.root.resizable(True, True)
+        
+        try:
+            self.root.state('zoomed')
+        except:
+            try:
+                self.root.attributes('-zoomed', True)
+            except:
+                self.root.geometry(f"{self.root.winfo_screenwidth()}x{self.root.winfo_screenheight()}+0+0")
         
         self.output_folder = tk.StringVar()
         self.is_processing = False

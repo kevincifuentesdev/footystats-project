@@ -128,19 +128,17 @@ class MatchVerifier:
         if self.df is None:
             raise ValueError("Dataset no cargado. Llame a load_dataset() primero.")
         
-        filtered_df = self.df.copy()
-        
         conditions = []
         
         for market in markets:
             gap_column = self.AVAILABLE_MARKETS.get(market)
             odd_column = self.MARKET_ODD_COLUMNS.get(market)
             
-            if gap_column and gap_column in filtered_df.columns:
-                condition = filtered_df[gap_column] >= min_gap
+            if gap_column and gap_column in self.df.columns:
+                condition = self.df[gap_column] >= min_gap
                 
-                if odd_column and odd_column in filtered_df.columns:
-                    condition = condition & (filtered_df[odd_column] > 0)
+                if odd_column and odd_column in self.df.columns:
+                    condition = condition & (self.df[odd_column] > 0)
                 
                 conditions.append(condition)
         
@@ -149,9 +147,9 @@ class MatchVerifier:
             for condition in conditions[1:]:
                 combined_condition = combined_condition | condition
             
-            filtered_df = filtered_df[combined_condition]
+            return self.df[combined_condition]
         
-        return filtered_df
+        return self.df.iloc[0:0]
     
     async def verify_match_status(
         self, 
@@ -344,40 +342,64 @@ class MatchVerifier:
         if date is None:
             date = datetime.now()
         
+        filtered_df_indexed = filtered_df.set_index('id', drop=False)
+        
         rows = []
         
         for match_id, match_data in completed_matches.items():
-            match_row = filtered_df[filtered_df['id'] == match_id]
-            
-            if match_row.empty:
+            if match_id not in filtered_df_indexed.index:
                 continue
             
-            match_row = match_row.iloc[0]
+            try:
+                league_name = str(filtered_df_indexed.at[match_id, 'league_name'])
+                country = league_name.split()[0] if league_name != 'N/A' and ' ' in league_name else 'N/A'
+                match_date = str(filtered_df_indexed.at[match_id, 'match_date'])
+                home_name = str(filtered_df_indexed.at[match_id, 'home_name'])
+                away_name = str(filtered_df_indexed.at[match_id, 'away_name'])
+            except (KeyError, AttributeError):
+                continue
             
             for market in markets:
                 gap_column = self.AVAILABLE_MARKETS.get(market)
                 odd_column = self.MARKET_ODD_COLUMNS.get(market)
                 
-                if gap_column in filtered_df.columns:
-                    gap_value = match_row.get(gap_column)
-                    odd_value = match_row.get(odd_column) if odd_column else None
+                if not gap_column or gap_column not in filtered_df_indexed.columns:
+                    continue
+                
+                try:
+                    gap_value = filtered_df_indexed.at[match_id, gap_column]  # type: ignore
                     
-                    if pd.notna(gap_value) and gap_value >= min_gap:
-                        if odd_column and (pd.isna(odd_value) or odd_value <= 0):
+                    if pd.isna(gap_value):
+                        continue
+                    
+                    gap_value = float(gap_value)  # type: ignore
+                    
+                    if gap_value < min_gap:
+                        continue
+                    
+                    if odd_column and odd_column in filtered_df_indexed.columns:
+                        odd_value = filtered_df_indexed.at[match_id, odd_column]  # type: ignore
+                        if pd.isna(odd_value):
                             continue
-                        indicator = self.calculate_market_indicator(match_data, market)
                         
-                        row = {
-                            'league_name': match_row.get('league_name', 'N/A'),
-                            'match_date': match_row.get('match_date', 'N/A'),
-                            'home_name': match_row.get('home_name', 'N/A'),
-                            'away_name': match_row.get('away_name', 'N/A'),
-                            'market': market,
-                            'market_gap': gap_value,
-                            'indicator': 'Yes' if indicator else 'No' if indicator is not None else 'N/A'
-                        }
-                        
-                        rows.append(row)
+                        odd_value = float(odd_value)  # type: ignore
+                        if odd_value <= 0:
+                            continue
+                except (KeyError, ValueError, TypeError):
+                    continue
+                
+                indicator = self.calculate_market_indicator(match_data, market)
+                
+                rows.append({
+                    'country': country,
+                    'league_name': league_name,
+                    'match_date': match_date,
+                    'home_name': home_name,
+                    'away_name': away_name,
+                    'market': market,
+                    'market_gap': gap_value,
+                    'indicator': 'Yes' if indicator else 'No' if indicator is not None else 'N/A'
+                })
         
         verification_df = pd.DataFrame(rows)
         

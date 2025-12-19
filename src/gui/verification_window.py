@@ -23,13 +23,20 @@ class VerificationWindow:
         """
         self.window = tk.Toplevel(parent)
         self.window.title("Verificación de Partidos")
-        self.window.geometry("850x550")
-        self.window.resizable(False, False)
+        self.window.resizable(True, True)
         self.window.transient(parent)
+        
+        try:
+            self.window.state('zoomed')
+        except:
+            try:
+                self.window.attributes('-zoomed', True)
+            except:
+                self.window.geometry(f"{self.window.winfo_screenwidth()}x{self.window.winfo_screenheight()}+0+0")
         
         self.csv_file = tk.StringVar()
         self.output_folder = tk.StringVar()
-        self.min_gap = tk.DoubleVar(value=0.0)
+        self.min_gap = tk.DoubleVar(value=10.0)
         self.verifier = None
         self.is_processing = False
         
