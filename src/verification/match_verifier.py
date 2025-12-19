@@ -85,6 +85,29 @@ class MatchVerifier:
         'corners_o105': 'odds_corners_over_105'
     }
     
+    MARKET_POTENTIAL_COLUMNS = {
+        'o05': 'o05_potential',
+        'u05': 'u05_potential',
+        'o15': 'o15_potential',
+        'u15': 'u15_potential',
+        'o25': 'o25_potential',
+        'u25': 'u25_potential',
+        'o35': 'o35_potential',
+        'u35': 'u35_potential',
+        'o45': 'o45_potential',
+        'u45': 'u45_potential',
+        'btts': 'btts_potential',
+        'btts_fhg': 'btts_fhg_potential',
+        'btts_2hg': 'btts_2hg_potential',
+        'o05HT': 'o05HT_potential',
+        'o15HT': 'o15HT_potential',
+        'o05_2H': 'o05_2H_potential',
+        'o15_2H': 'o15_2H_potential',
+        'corners_o85': 'corners_o85_potential',
+        'corners_o95': 'corners_o95_potential',
+        'corners_o105': 'corners_o105_potential'
+    }
+    
     def __init__(self, csv_path: str):
         """
         Inicializa el verificador de partidos.
@@ -392,6 +415,7 @@ class MatchVerifier:
                 gap_column = self.AVAILABLE_MARKETS.get(market)
                 odd_column = self.MARKET_ODD_COLUMNS.get(market)
                 odds_column = self.MARKET_ODDS.get(market)
+                potential_column = self.MARKET_POTENTIAL_COLUMNS.get(market)
                 
                 if not gap_column or gap_column not in filtered_df_indexed.columns:
                     continue
@@ -427,6 +451,17 @@ class MatchVerifier:
                         except (KeyError, ValueError, TypeError):
                             market_odd = None
                     
+                    market_potential = None
+                    if potential_column and potential_column in filtered_df_indexed.columns:
+                        try:
+                            market_potential = filtered_df_indexed.at[match_id, potential_column]  # type: ignore
+                            if not pd.isna(market_potential):
+                                market_potential = float(market_potential)  # type: ignore
+                            else:
+                                market_potential = None
+                        except (KeyError, ValueError, TypeError):
+                            market_potential = None
+                    
                 except (KeyError, ValueError, TypeError):
                     continue
                 
@@ -440,6 +475,7 @@ class MatchVerifier:
                     'away_name': away_name,
                     'market': market,
                     'odd': market_odd if market_odd is not None else 'N/A',
+                    'potential': market_potential if market_potential is not None else 'N/A',
                     'market_gap': gap_value,
                     'indicator': 'Yes' if indicator else 'No' if indicator is not None else 'N/A'
                 })
