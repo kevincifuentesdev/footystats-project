@@ -334,7 +334,7 @@ class DatasetBuilder:
                             start_date: Optional[Union[date, datetime, str]] = None,
                             end_date: Optional[Union[date, datetime, str]] = None) -> Path:
         """
-        Crea un dataset CSV personalizado con columnas específicas a partir de JSON.
+        Crea un dataset XLSX personalizado con columnas específicas a partir de JSON.
         Primero aplana el JSON, añade columna de liga, convierte timestamp, y luego extrae las columnas requeridas.
         
         Args:
@@ -352,7 +352,7 @@ class DatasetBuilder:
             end_date: Fecha de fin del rango (opcional)
             
         Returns:
-            Path al archivo CSV guardado
+            Path al archivo XLSX guardado
             
         Raises:
             ValueError: Si no se ha configurado la carpeta de datasets
@@ -377,10 +377,10 @@ class DatasetBuilder:
         custom_df[numeric_columns] = custom_df[numeric_columns].round(4)
         
         format_date = helper.date_formatting(date)
-        file_name = f"matches_{file_suffix}_{format_date}.csv"
+        file_name = f"matches_{file_suffix}_{format_date}.xlsx"
         file_path = self.dataset_folder / file_name
         
-        custom_df.to_csv(file_path, index=False, encoding='utf-8-sig', sep=';', decimal=',')
+        custom_df.to_excel(file_path, index=False, engine='openpyxl')
         
         print(f"Debug: Dataset personalizado guardado: {file_path}")
         print(f"Debug: Total de registros: {len(custom_df)}")
