@@ -113,7 +113,7 @@ class MatchVerifier:
         Inicializa el verificador de partidos.
         
         Args:
-            csv_path: Ruta al archivo CSV con el dataset de partidos
+            csv_path: Ruta al archivo XLSX con el dataset de partidos
         """
         self.csv_path = Path(csv_path)
         self.df = None
@@ -121,13 +121,13 @@ class MatchVerifier:
         
     def load_dataset(self) -> bool:
         """
-        Carga el dataset desde el archivo CSV.
+        Carga el dataset desde el archivo XLSX.
         
         Returns:
             True si se cargó exitosamente, False en caso contrario
         """
         try:
-            self.df = pd.read_csv(self.csv_path, sep=';', decimal=',')
+            self.df = pd.read_excel(self.csv_path, engine='openpyxl')
             return True
         except Exception as e:
             print(f"Error al cargar el dataset: {e}")

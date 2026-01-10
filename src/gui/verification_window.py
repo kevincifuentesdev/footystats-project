@@ -102,7 +102,7 @@ class VerificationWindow:
         )
         title_label.pack(pady=(0, 20))
         
-        csv_frame = ttk.LabelFrame(main_frame, text="Archivo CSV del Dataset", padding="15")
+        csv_frame = ttk.LabelFrame(main_frame, text="Archivo del Dataset", padding="15")
         csv_frame.pack(fill=tk.X, pady=(0, 15))
         
         csv_select_frame = ttk.Frame(csv_frame)
@@ -117,7 +117,7 @@ class VerificationWindow:
         
         ttk.Button(
             csv_select_frame,
-            text="Seleccionar CSV",
+            text="Seleccionar Archivo",
             command=self.select_csv_file,
             style='Secondary.TButton',
             cursor='hand2'
@@ -125,7 +125,7 @@ class VerificationWindow:
         
         ttk.Button(
             main_frame,
-            text="Cargar Mercados desde CSV",
+            text="Cargar Mercados desde Archivo",
             command=self.load_markets,
             style='Secondary.TButton',
             cursor='hand2'
@@ -205,10 +205,10 @@ class VerificationWindow:
         self.verify_button.pack(pady=(10, 0))
     
     def select_csv_file(self):
-        """Abre diálogo para seleccionar archivo CSV."""
+        """Abre diálogo para seleccionar archivo XLSX."""
         filename = filedialog.askopenfilename(
-            title="Seleccione el archivo CSV del dataset",
-            filetypes=[("CSV files", "*.csv"), ("All files", "*.*")],
+            title="Seleccione el archivo del dataset",
+            filetypes=[("Excel files", "*.xlsx"), ("All files", "*.*")],
             initialdir="~"
         )
         if filename:
@@ -224,9 +224,9 @@ class VerificationWindow:
             self.output_folder.set(folder)
     
     def load_markets(self):
-        """Carga los mercados disponibles desde el CSV."""
+        """Carga los mercados disponibles desde el archivo."""
         if not self.csv_file.get():
-            messagebox.showerror("Error", "Debe seleccionar un archivo CSV primero")
+            messagebox.showerror("Error", "Debe seleccionar un archivo primero")
             return
         
         try:
@@ -273,7 +273,7 @@ class VerificationWindow:
     def validate_inputs(self):
         """Valida que todos los campos estén completos."""
         if not self.csv_file.get():
-            messagebox.showerror("Error", "Debe seleccionar un archivo CSV")
+            messagebox.showerror("Error", "Debe seleccionar un archivo")
             return False
         
         if not self.output_folder.get():
