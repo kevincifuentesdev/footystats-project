@@ -526,7 +526,7 @@ class FootystatsApp:
     def open_graphics_wizard(self):
         """Abre el wizard de generación de gráficas."""
         try:
-            run_wizard()
+            run_wizard(parent=self.root)
         except Exception as e:
             messagebox.showerror(
                 "Error",

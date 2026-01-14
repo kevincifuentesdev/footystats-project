@@ -417,18 +417,22 @@ def plot_table_for_market(
     col_labels = ["Liga", "Partido", "Hora GMT-5", "GAP", "Modelo", "Casa", "Cuota"]
     col_widths, maxlens = compute_column_widths(col_labels, rows, pad_chars=1)
 
+    num_rows = len(rows)
+    
     if platform == "Instagram":
         fig_width = 1080 / 200
         fig_height = 607 / 200
-        font_size = 6.5
-        title_size = 9
-        row_scale = 1.15
+        font_size = 5.8 if num_rows > 8 else 6.2
+        title_size = 7.5 if num_rows <= 8 else 6.5 if num_rows <= 15 else 6 if num_rows <= 20 else 5.5
+        row_scale = 0.92 if num_rows <= 8 else 0.82 if num_rows <= 15 else 0.75 if num_rows <= 20 else 0.68
+        title_pad = 3
     else:
         fig_width = 1600 / 200
         fig_height = 900 / 200
         font_size = 8
-        title_size = 12
-        row_scale = 1.35
+        title_size = 11 if num_rows <= 8 else 9.5 if num_rows <= 15 else 8.5 if num_rows <= 20 else 7.5
+        row_scale = 1.2 if num_rows <= 8 else 1.1 if num_rows <= 15 else 0.95 if num_rows <= 20 else 0.85
+        title_pad = 12 if num_rows <= 8 else 10 if num_rows <= 15 else 8 if num_rows <= 20 else 6
 
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
     fig.patch.set_facecolor(FIG_BG)
@@ -437,10 +441,11 @@ def plot_table_for_market(
     ax.set_title(
         market_name,
         fontsize=title_size,
-        pad=10,
+        pad=title_pad,
         fontweight="bold",
         color=TITLE_FG,
-        bbox=dict(facecolor=TITLE_BG, edgecolor=TITLE_EDGE, boxstyle="round,pad=0.4"),
+        bbox=dict(facecolor=TITLE_BG, edgecolor=TITLE_EDGE, boxstyle="round,pad=0.2"),
+        y=1.0 if platform == "Instagram" else 0.99
     )
 
     table = ax.table(
@@ -501,7 +506,7 @@ def plot_table_for_market(
                     current_height = cell.get_height()
                     cell.set_height(current_height * lines * 0.85)
 
-    fig.tight_layout(pad=0.5)
+    fig.tight_layout(pad=0.8)
 
     safe_market = safe_name(market_name)
     platform_dir = out_dir / platform
@@ -553,7 +558,7 @@ class UiResult:
     options: RunOptions
 
 
-def run_wizard() -> Optional[UiResult]:
+def run_wizard(parent=None) -> Optional[UiResult]:
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
 
@@ -568,7 +573,12 @@ def run_wizard() -> Optional[UiResult]:
         "preview_ready": False,
     }
 
-    root = tk.Tk()
+    if parent:
+        root = tk.Toplevel(parent)
+        root.transient(parent)
+    else:
+        root = tk.Tk()
+    
     root.title("🦆 LudoMcPato | Wizard de Gráficos (Tablas Consolidadas)")
 
     screen_w = root.winfo_screenwidth()
@@ -652,30 +662,40 @@ def run_wizard() -> Optional[UiResult]:
         font=("Segoe UI", 11),
     ).pack(anchor="w", pady=(0, 10))
 
-    row = ttk.Frame(f1)
-    row.pack(fill="x", pady=(8, 10))
+    ttk.Label(f1, text="Archivo seleccionado:", font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=(8, 4))
+    
+    lbl_xlsx = ttk.Entry(f1, state='readonly', font=("Segoe UI", 10))
+    lbl_xlsx.pack(fill="x", pady=(0, 10))
 
-    xlsx_var = tk.StringVar(value="(aún no seleccionado)")
-    ttk.Label(row, text="Archivo:", font=("Segoe UI", 11, "bold")).pack(side="left")
-    lbl_xlsx = ttk.Label(row, textvariable=xlsx_var, font=("Segoe UI", 11))
-    lbl_xlsx.pack(side="left", padx=10)
+    def update_xlsx_display(path_str: str):
+        lbl_xlsx.configure(state='normal')
+        lbl_xlsx.delete(0, tk.END)
+        lbl_xlsx.insert(0, path_str)
+        lbl_xlsx.configure(state='readonly')
+        root.update_idletasks()
+
+    update_xlsx_display("(aún no seleccionado)")
 
     def pick_xlsx():
         p = filedialog.askopenfilename(
+            parent=root,
             title="Selecciona tu Excel (matches_custom_*.xlsx)",
             filetypes=[("Excel", "*.xlsx"), ("Todos", "*.*")],
+            initialdir="~"
         )
+        root.lift()
+        root.focus_force()
         if p:
             state["xlsx_path"] = Path(p)
-            xlsx_var.set(str(state["xlsx_path"]))
+            update_xlsx_display(str(state["xlsx_path"]))
 
     def use_latest_xlsx():
         candidates = sorted(Path.cwd().glob("matches_custom_*.xlsx"), key=lambda p: p.stat().st_mtime, reverse=True)
         if not candidates:
-            messagebox.showerror("No encontrado", "No encontré matches_custom_*.xlsx en la carpeta actual.")
+            messagebox.showerror("No encontrado", "No encontré matches_custom_*.xlsx en la carpeta actual.", parent=root)
             return
         state["xlsx_path"] = candidates[0]
-        xlsx_var.set(str(state["xlsx_path"]))
+        update_xlsx_display(str(state["xlsx_path"]))
 
     btns = ttk.Frame(f1)
     btns.pack(anchor="w", pady=(10, 0))
@@ -693,21 +713,34 @@ def run_wizard() -> Optional[UiResult]:
         font=("Segoe UI", 11),
     ).pack(anchor="w", pady=(0, 10))
 
-    out_var = tk.StringVar(value="(aún no seleccionada)")
-    row2 = ttk.Frame(f2)
-    row2.pack(fill="x", pady=(8, 10))
-    ttk.Label(row2, text="Carpeta:", font=("Segoe UI", 11, "bold")).pack(side="left")
-    ttk.Label(row2, textvariable=out_var, font=("Segoe UI", 11)).pack(side="left", padx=10)
+    ttk.Label(f2, text="Carpeta seleccionada:", font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=(8, 4))
+    lbl_out = ttk.Entry(f2, state='readonly', font=("Segoe UI", 10))
+    lbl_out.pack(fill="x", pady=(0, 10))
+
+    def update_out_display(path_str: str):
+        lbl_out.configure(state='normal')
+        lbl_out.delete(0, tk.END)
+        lbl_out.insert(0, path_str)
+        lbl_out.configure(state='readonly')
+        root.update_idletasks()
+
+    update_out_display("(aún no seleccionada)")
 
     def pick_out():
-        p = filedialog.askdirectory(title="Selecciona carpeta de salida")
+        p = filedialog.askdirectory(
+            parent=root,
+            title="Selecciona carpeta de salida",
+            initialdir="~"
+        )
+        root.lift()
+        root.focus_force()
         if p:
             state["out_dir"] = Path(p)
-            out_var.set(str(state["out_dir"]))
+            update_out_display(str(state["out_dir"]))
 
     def use_default_out():
         state["out_dir"] = Path.cwd() / "tablas_consolidadas"
-        out_var.set(str(state["out_dir"]))
+        update_out_display(str(state["out_dir"]))
 
     btns2 = ttk.Frame(f2)
     btns2.pack(anchor="w", pady=(10, 0))
@@ -777,7 +810,7 @@ def run_wizard() -> Optional[UiResult]:
 
         vars_list: List[Tuple[str, tk.BooleanVar]] = []
         for mname in markets.keys():
-            v = tk.BooleanVar(value=True)
+            v = tk.BooleanVar(value=False)
             ttk.Checkbutton(inner, text=mname, variable=v).pack(anchor="w", pady=4)
             vars_list.append((mname, v))
 
@@ -804,11 +837,13 @@ def run_wizard() -> Optional[UiResult]:
         for g in group_vars:
             for _, v in group_vars[g]:
                 v.set(True)
+        root.update_idletasks()
 
     def global_none():
         for g in group_vars:
             for _, v in group_vars[g]:
                 v.set(False)
+        root.update_idletasks()
 
     ttk.Button(global_btns, text="Seleccionar TODO", command=global_all).pack(side="left", padx=6)
     ttk.Button(global_btns, text="DESELECCIONAR TODO", command=global_none).pack(side="left", padx=6)
@@ -1057,7 +1092,7 @@ def run_wizard() -> Optional[UiResult]:
         if i == 1:
             if state["out_dir"] is None:
                 state["out_dir"] = Path.cwd() / "tablas_consolidadas"
-                out_var.set(str(state["out_dir"]))
+                update_out_display(str(state["out_dir"]))
         if i == 2:
             pass
         return True
@@ -1077,7 +1112,7 @@ def run_wizard() -> Optional[UiResult]:
                 return
             if not state["out_dir"]:
                 state["out_dir"] = Path.cwd() / "tablas_consolidadas"
-                out_var.set(str(state["out_dir"]))
+                update_out_display(str(state["out_dir"]))
 
             start_generation()
             return
@@ -1175,7 +1210,7 @@ def run_wizard() -> Optional[UiResult]:
         t.start()
 
     state["out_dir"] = Path.cwd() / "tablas_consolidadas"
-    out_var.set(str(state["out_dir"]))
+    update_out_display(str(state["out_dir"]))
 
     show_step(0)
     root.mainloop()
