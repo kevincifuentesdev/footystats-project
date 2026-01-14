@@ -47,3 +47,6 @@ Thumbs.db
 
 # Poetry
 poetry.lock
+
+.github/
+mcp_bridge/

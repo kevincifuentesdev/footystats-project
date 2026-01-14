@@ -3,6 +3,12 @@ from tkinter import ttk, filedialog, messagebox
 from datetime import datetime
 from tkcalendar import DateEntry
 import asyncio
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+from .graphic_window import run_wizard
+
 from ..connection import api_request
 from ..utilities import helper
 from ..filter import MatchFilter
@@ -234,6 +240,15 @@ class FootystatsApp:
             cursor='hand2'
         )
         self.verify_button.pack(pady=(10, 0))
+        
+        self.graphics_button = ttk.Button(
+            main_frame,
+            text="Generar Gráficas",
+            command=self.open_graphics_wizard,
+            style='Secondary.TButton',
+            cursor='hand2'
+        )
+        self.graphics_button.pack(pady=(10, 0))
         
     def select_output_folder(self):
         """Abre diálogo para seleccionar carpeta de salida."""
@@ -507,6 +522,16 @@ class FootystatsApp:
     def open_verification_window(self):
         """Abre la ventana de verificación de partidos."""
         VerificationWindow(self.root)
+    
+    def open_graphics_wizard(self):
+        """Abre el wizard de generación de gráficas."""
+        try:
+            run_wizard()
+        except Exception as e:
+            messagebox.showerror(
+                "Error",
+                f"No se pudo abrir el generador de gráficas:\n\n{str(e)}"
+            )
 
 
 def run_app():
