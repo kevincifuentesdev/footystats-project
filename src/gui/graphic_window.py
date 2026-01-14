@@ -1126,6 +1126,9 @@ def run_wizard() -> Optional[UiResult]:
                     log_write(f"📄 Usando Excel en memoria (cache): {xlsx_path.name}")
                 date_str = infer_date_str(xlsx_path)
 
+                parent_dir = out_dir / f"graficos_partidos_{date_str}"
+                parent_dir.mkdir(parents=True, exist_ok=True)
+
                 total_tasks = sum(len(v) for v in selected.values())
                 if total_tasks <= 0:
                     total_tasks = 1
@@ -1134,7 +1137,7 @@ def run_wizard() -> Optional[UiResult]:
                 done = 0
 
                 for group_name, market_names in selected.items():
-                    group_dir = out_dir / safe_name(group_name)
+                    group_dir = parent_dir / safe_name(group_name)
                     group_dir.mkdir(parents=True, exist_ok=True)
 
                     for market_name in market_names:
@@ -1158,7 +1161,7 @@ def run_wizard() -> Optional[UiResult]:
                             log_write(f"✅ {market_name}: {' | '.join(status_parts)}")
 
                 log_write("")
-                log_write(f"🎉 Listo. Carpeta final: {out_dir}")
+                log_write(f"🎉 Listo. Carpeta final: {parent_dir}")
                 log_write("Tip: si ves muchos ⚠️, revisa que el Excel tenga las columnas del mercado.")
 
             except Exception as e:
@@ -1240,8 +1243,11 @@ def main_cli():
     df = load_matches(xlsx_path)
     date_str = infer_date_str(xlsx_path)
 
+    parent_dir = out_dir / f"graficos_partidos_{date_str}"
+    parent_dir.mkdir(parents=True, exist_ok=True)
+
     for group_name, market_names in selected.items():
-        group_dir = out_dir / safe_name(group_name)
+        group_dir = parent_dir / safe_name(group_name)
         group_dir.mkdir(parents=True, exist_ok=True)
         for market_name in market_names:
             cfg = MARKET_GROUPS[group_name][market_name]
@@ -1259,7 +1265,7 @@ def main_cli():
             else:
                 print(f"[WARN] {market_name}: omitido (sin datos/columnas)")
 
-    print(f"\n✅ LISTO. Gráficos generados en: {out_dir}\n")
+    print(f"\n✅ LISTO. Gráficos generados en: {parent_dir}\n")
 
 
 def main():
