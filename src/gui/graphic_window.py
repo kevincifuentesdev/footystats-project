@@ -583,10 +583,11 @@ def run_wizard(parent=None) -> Optional[UiResult]:
 
     screen_w = root.winfo_screenwidth()
     screen_h = root.winfo_screenheight()
-    win_w = min(1000, int(screen_w * 0.85))
-    win_h = min(650, int(screen_h * 0.85))
+    # Use nearly full screen but leave room for taskbar
+    win_w = int(screen_w * 0.95)
+    win_h = int(screen_h * 0.9)
     pos_x = (screen_w - win_w) // 2
-    pos_y = (screen_h - win_h) // 2
+    pos_y = 0
     root.geometry(f"{win_w}x{win_h}+{pos_x}+{pos_y}")
     root.minsize(800, 500)
 
