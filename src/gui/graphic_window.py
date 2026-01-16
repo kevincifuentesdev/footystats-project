@@ -50,7 +50,7 @@ ROW_TEXT = "white"
 GAP_BG = "#c5a028"
 GAP_TEXT = "#1a472a"
 
-BORDER = "#c5a028"
+BORDER = "#C0C0C0"
 FIG_BG = "#e8f5e9"
 
 
