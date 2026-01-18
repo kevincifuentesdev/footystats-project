@@ -290,13 +290,25 @@ class MatchVerifier:
     def _check_goals_market(self, match_data: dict, market: str) -> Optional[bool]:
         """Verifica mercados de goles (over/under)."""
         if 'HT' in market:
-            goals = match_data.get('ht_goals_team_a', 0) + match_data.get('ht_goals_team_b', 0)
+            ht_a = match_data.get('ht_goals_team_a')
+            ht_b = match_data.get('ht_goals_team_b')
+            if ht_a is None or ht_b is None:
+                return None
+            goals = ht_a + ht_b
         elif '2H' in market:
-            goals = match_data.get('goals_2hg_team_a', 0) + match_data.get('goals_2hg_team_b', 0)
+            sh_a = match_data.get('goals_2hg_team_a')
+            sh_b = match_data.get('goals_2hg_team_b')
+            if sh_a is None or sh_b is None:
+                return None
+            goals = sh_a + sh_b
         else:
-            ht_goals = match_data.get('ht_goals_team_a', 0) + match_data.get('ht_goals_team_b', 0)
-            sh_goals = match_data.get('goals_2hg_team_a', 0) + match_data.get('goals_2hg_team_b', 0)
-            goals = ht_goals + sh_goals
+            ht_a = match_data.get('ht_goals_team_a')
+            ht_b = match_data.get('ht_goals_team_b')
+            sh_a = match_data.get('goals_2hg_team_a')
+            sh_b = match_data.get('goals_2hg_team_b')
+            if ht_a is None or ht_b is None or sh_a is None or sh_b is None:
+                return None
+            goals = ht_a + ht_b + sh_a + sh_b
         
         if 'o05' in market.lower():
             limit = 0.5
@@ -339,16 +351,22 @@ class MatchVerifier:
     def _check_btts_market(self, match_data: dict, market: str) -> Optional[bool]:
         """Verifica mercados de ambos equipos anotan."""
         if 'fhg' in market:
-            home_goals = match_data.get('ht_goals_team_a', 0)
-            away_goals = match_data.get('ht_goals_team_b', 0)
+            home_goals = match_data.get('ht_goals_team_a')
+            away_goals = match_data.get('ht_goals_team_b')
+            if home_goals is None or away_goals is None:
+                return None
         elif '2hg' in market:
-            home_goals = match_data.get('goals_2hg_team_a', 0)
-            away_goals = match_data.get('goals_2hg_team_b', 0)
+            home_goals = match_data.get('goals_2hg_team_a')
+            away_goals = match_data.get('goals_2hg_team_b')
+            if home_goals is None or away_goals is None:
+                return None
         else:
-            home_goals_ht = match_data.get('ht_goals_team_a', 0)
-            home_goals_sh = match_data.get('goals_2hg_team_a', 0)
-            away_goals_ht = match_data.get('ht_goals_team_b', 0)
-            away_goals_sh = match_data.get('goals_2hg_team_b', 0)
+            home_goals_ht = match_data.get('ht_goals_team_a')
+            home_goals_sh = match_data.get('goals_2hg_team_a')
+            away_goals_ht = match_data.get('ht_goals_team_b')
+            away_goals_sh = match_data.get('goals_2hg_team_b')
+            if home_goals_ht is None or home_goals_sh is None or away_goals_ht is None or away_goals_sh is None:
+                return None
             home_goals = home_goals_ht + home_goals_sh
             away_goals = away_goals_ht + away_goals_sh
         
