@@ -422,17 +422,61 @@ def plot_table_for_market(
     if platform == "Instagram":
         fig_width = 1080 / 200
         fig_height = 607 / 200
-        font_size = 5.8 if num_rows > 8 else 6.2
-        title_size = 7.5 if num_rows <= 8 else 6.5 if num_rows <= 15 else 6 if num_rows <= 20 else 5.5
-        row_scale = 0.92 if num_rows <= 8 else 0.82 if num_rows <= 15 else 0.75 if num_rows <= 20 else 0.68
-        title_pad = 3
+        
+        if num_rows <= 8:
+            font_size = 6.2
+            title_size = 7.5
+            row_scale = 0.92
+            title_pad = 3
+        elif num_rows <= 15:
+            font_size = 5.5
+            title_size = 6.5
+            row_scale = 0.78
+            title_pad = 2.5
+        elif num_rows <= 20:
+            font_size = 5.0
+            title_size = 6.0
+            row_scale = 0.68
+            title_pad = 2
+        elif num_rows <= 25:
+            font_size = 4.6
+            title_size = 5.5
+            row_scale = 0.60
+            title_pad = 1.5
+        else:
+            font_size = 4.2
+            title_size = 5.0
+            row_scale = 0.54
+            title_pad = 1.2
     else:
         fig_width = 1600 / 200
         fig_height = 900 / 200
-        font_size = 8
-        title_size = 11 if num_rows <= 8 else 9.5 if num_rows <= 15 else 8.5 if num_rows <= 20 else 7.5
-        row_scale = 1.2 if num_rows <= 8 else 1.1 if num_rows <= 15 else 0.95 if num_rows <= 20 else 0.85
-        title_pad = 12 if num_rows <= 8 else 10 if num_rows <= 15 else 8 if num_rows <= 20 else 6
+        
+        if num_rows <= 8:
+            font_size = 8.5
+            title_size = 11
+            row_scale = 1.2
+            title_pad = 12
+        elif num_rows <= 15:
+            font_size = 7.5
+            title_size = 9.5
+            row_scale = 1.0
+            title_pad = 10
+        elif num_rows <= 20:
+            font_size = 6.8
+            title_size = 8.5
+            row_scale = 0.88
+            title_pad = 8
+        elif num_rows <= 25:
+            font_size = 6.2
+            title_size = 7.8
+            row_scale = 0.78
+            title_pad = 6
+        else:
+            font_size = 5.8
+            title_size = 7.2
+            row_scale = 0.70
+            title_pad = 5
 
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
     fig.patch.set_facecolor(FIG_BG)
