@@ -126,8 +126,13 @@ class DatasetBuilder:
                 
                 home_name = match.get('home_name', 'Home Team')
                 away_name = match.get('away_name', 'Away Team')
+                competition_id = match.get('competition_id')
+                country = match.get('country', 'Unknown Country')
+                
+                league_name = self.league_map.get(competition_id, 'Unknown League') if competition_id else 'Unknown League'
                 
                 f.write("=" * 80 + "\n")
+                f.write(f"Country: {country} | League: {league_name}\n")
                 f.write(f"Match: {home_name} vs {away_name}\n")
                 f.write("=" * 80 + "\n\n")
                 
