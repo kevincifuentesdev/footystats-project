@@ -16,6 +16,29 @@ class Helper:
             for season in league["season"]
         }
     
+    def map_league_seasons_with_country(self, json_data: List[Dict[str, Any]]) -> tuple[Dict[int, str], Dict[int, str]]:
+        """Mapea competition_id a nombre de liga y país.
+        
+        Args:
+            json_data: Datos JSON de la API league-list
+            
+        Returns:
+            Tupla con (league_map, country_map) donde:
+            - league_map: {competition_id: league_name}
+            - country_map: {competition_id: country}
+        """
+        league_map = {}
+        country_map = {}
+        
+        for league in json_data:
+            league_country = league.get("country", "Unknown Country")
+            for season in league["season"]:
+                season_id = season["id"]
+                league_map[season_id] = league["name"]
+                country_map[season_id] = league_country
+        
+        return league_map, country_map
+    
     def get_league_name(self, league_map: Dict[int, str], competition_id: int) -> str:
         league_name = league_map.get(competition_id, "")
 

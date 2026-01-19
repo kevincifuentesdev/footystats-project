@@ -9,18 +9,22 @@ import json
 
 class DatasetBuilder:
     
-    def __init__(self, league_map: Optional[Dict[int, str]] = None):
+    def __init__(self, league_map: Optional[Dict[int, str]] = None, country_map: Optional[Dict[int, str]] = None):
         """Inicializa el constructor de datasets.
         
         Args:
             league_map: Diccionario que mapea competition_id a nombre de liga.
                        Si no se proporciona, se carga automáticamente.
+            country_map: Diccionario que mapea competition_id a país.
+                        Si no se proporciona, se carga automáticamente.
         """
         self.dataset_folder = None
-        if league_map is None:
-            self.league_map = helper.map_league_seasons(api_request.fetch_league_list(True))
+        if league_map is None or country_map is None:
+            league_data = api_request.fetch_league_list(True)
+            self.league_map, self.country_map = helper.map_league_seasons_with_country(league_data)
         else:
             self.league_map = league_map
+            self.country_map = country_map
 
     def set_dataset_folder(self, file_path: str) -> None:
         """
@@ -127,9 +131,9 @@ class DatasetBuilder:
                 home_name = match.get('home_name', 'Home Team')
                 away_name = match.get('away_name', 'Away Team')
                 competition_id = match.get('competition_id')
-                country = match.get('country', 'Unknown Country')
                 
                 league_name = self.league_map.get(competition_id, 'Unknown League') if competition_id else 'Unknown League'
+                country = self.country_map.get(competition_id, 'Unknown Country') if competition_id else 'Unknown Country'
                 
                 f.write("=" * 80 + "\n")
                 f.write(f"Country: {country} | League: {league_name}\n")
