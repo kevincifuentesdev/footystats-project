@@ -25,10 +25,12 @@ class APIService:
         if country:
             params["country"] = country # type: ignore
 
-        response = self.client.get("league-list", params)
-        data = helper.parsing_json(response)["data"]
-
-        return data
+        try:
+            response = self.client.get("league-list", params)
+            data = helper.parsing_json(response)["data"]
+            return data
+        except (ValueError, KeyError) as e:
+            raise ValueError(f"Error obteniendo lista de ligas: {str(e)}") from e
     
     def fetch_match_by_day(self, timezone: str = "America/Bogota", date: Union[date, datetime, str] = "") -> Dict[str, Any]:
         params = {
@@ -38,9 +40,13 @@ class APIService:
         if date:
             params["date"] = helper.date_formatting(date)
 
-        response = self.client.get("todays-matches", params)
-
-        return helper.parsing_json(response)
+        try:
+            response = self.client.get("todays-matches", params)
+            return helper.parsing_json(response)
+        except ValueError as e:
+            # Provide better context for empty/invalid responses
+            date_str = helper.date_formatting(date) if date else "today"
+            raise ValueError(f"Error obteniendo partidos para {date_str}: {str(e)}") from e
     
     async def fetch_match_by_id(self, session, match_id: int) -> Dict[str, Any]:
         """

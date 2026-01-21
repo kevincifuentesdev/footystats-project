@@ -57,7 +57,16 @@ class Helper:
         Returns:
             Diccionario con los datos JSON
         """
-        return response.json()
+        try:
+            if not response.text or response.text.strip() == "":
+                raise ValueError(f"Respuesta vacía del servidor para {response.url}")
+            return response.json()
+        except json.JSONDecodeError as e:
+            raise ValueError(
+                f"Error al decodificar JSON. "
+                f"La API retornó: '{response.text[:200]}...' "
+                f"(Status: {response.status_code})"
+            ) from e
     
     async def parsing_json_async(self, response: aiohttp.ClientResponse) -> Dict[str, Any]:
         """
@@ -69,7 +78,17 @@ class Helper:
         Returns:
             Diccionario con los datos JSON
         """
-        return await response.json()
+        try:
+            text = await response.text()
+            if not text or text.strip() == "":
+                raise ValueError(f"Respuesta vacía del servidor para {response.url}")
+            return json.loads(text)
+        except json.JSONDecodeError as e:
+            raise ValueError(
+                f"Error al decodificar JSON. "
+                f"La API retornó: '{text[:200]}...' "
+                f"(Status: {response.status})"
+            ) from e
     
     def date_formatting(self, date_input: Union[date, datetime, str]) -> str:
         """
