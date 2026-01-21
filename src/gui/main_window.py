@@ -344,7 +344,7 @@ class FootystatsApp:
                 api_request.fetch_matches_by_date_range(
                     start_datetime=start_dt,
                     end_datetime=end_dt,
-                    max_concurrent=25,
+                    max_concurrent=8,  # Optimizado para Hobby plan (1800/hour)
                     status_callback=self.update_status
                 )
             )

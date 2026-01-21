@@ -27,6 +27,15 @@ class APIClient:
 
         try:
             response = requests.get(api_url, params=request_params, timeout=self.api_timeout)
+            
+            # Check for rate limiting
+            if response.status_code == 429:
+                raise requests.exceptions.HTTPError(
+                    "Rate limit exceeded. Hobby plan: 1800/hour (60-90/min). "
+                    "Try reducing max_concurrent or adding delays.",
+                    response=response
+                )
+            
             response.raise_for_status()
             return response
         
@@ -50,11 +59,22 @@ class APIClient:
         try:
             timeout = aiohttp.ClientTimeout(total=20, connect=5)
             async with session.get(api_url, params=request_params, timeout=timeout) as response:
+                # Check for rate limiting
+                if response.status == 429:
+                    raise aiohttp.ClientResponseError(
+                        request_info=response.request_info,
+                        history=response.history,
+                        status=429,
+                        message="Rate limit exceeded. Hobby plan: 1800/hour (60-90/min). Try reducing max_concurrent.",
+                        headers=response.headers
+                    )
+                
                 response.raise_for_status()
                 data = await helper.parsing_json_async(response)
                 return data
         except aiohttp.ClientResponseError as e:
             safe_url = api_url.replace(self.api_key, "***API_KEY_HIDDEN***")
+            error_msg = f"Status {e.status}: {e.message}" if hasattr(e, 'message') else str(e)
 
-            print(f"\nError en la petición a {safe_url}: {type(e).__name__}\n")
+            print(f"\nError en la petición a {safe_url}: {error_msg}\n")
             raise
