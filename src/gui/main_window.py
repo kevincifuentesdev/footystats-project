@@ -12,7 +12,7 @@ from .graphic_window import run_wizard
 from ..connection import api_request
 from ..utilities import helper
 from ..filter import MatchFilter
-from ..dataset import DatasetBuilder
+from ..dataset import DatasetBuilder, RushbetEnricher
 from .verification_window import VerificationWindow
 import time
 
@@ -348,6 +348,12 @@ class FootystatsApp:
                     status_callback=self.update_status
                 )
             )
+            
+            self.update_status("Enriqueciendo con cuotas de Rushbet...")
+            enricher = RushbetEnricher()
+            valid_matches = loop.run_until_complete(
+                enricher.enrich_matches_async(valid_matches)
+            )
             loop.close()
             
             self.update_status("Configurando builder...")
@@ -393,18 +399,18 @@ class FootystatsApp:
                 'home_ppg', 'away_ppg', 'pre_match_home_ppg', 'pre_match_away_ppg',
                 'pre_match_teamA_overall_ppg', 'pre_match_teamB_overall_ppg',
                 'odds_ft_1', 'odds_ft_x', 'odds_ft_2',
-                'odds_ft_over05', 'odd_o05_potential', 'o05_potential', 'gap_o05',
-                'odds_ft_under05', 'odd_u05_potential', 'u05_potential', 'gap_u05',
-                'odds_ft_over15', 'odd_o15_potential', 'o15_potential', 'gap_o15',
-                'odds_ft_under15', 'odd_u15_potential', 'u15_potential', 'gap_u15',
-                'odds_ft_over25', 'odd_o25_potential', 'o25_potential', 'gap_o25',
-                'odds_ft_under25', 'odd_u25_potential', 'u25_potential', 'gap_u25',
-                'odds_ft_over35', 'odd_o35_potential', 'o35_potential', 'gap_o35',
-                'odds_ft_under35', 'odd_u35_potential', 'u35_potential', 'gap_u35',
-                'odds_ft_over45', 'odd_o45_potential', 'o45_potential', 'gap_o45',
-                'odds_ft_under45', 'odd_u45_potential', 'u45_potential', 'gap_u45',
-                'odds_btts_yes', 'odd_btts_potential', 'btts_potential', 'gap_btts',
-                'odds_btts_no',
+                'odds_ft_over05', 'odd_o05_potential', 'o05_potential', 'o05_RB', 'gap_o05',
+                'odds_ft_under05', 'odd_u05_potential', 'u05_potential', 'u05_RB', 'gap_u05',
+                'odds_ft_over15', 'odd_o15_potential', 'o15_potential', 'o15_RB', 'gap_o15',
+                'odds_ft_under15', 'odd_u15_potential', 'u15_potential', 'u15_RB', 'gap_u15',
+                'odds_ft_over25', 'odd_o25_potential', 'o25_potential', 'o25_RB', 'gap_o25',
+                'odds_ft_under25', 'odd_u25_potential', 'u25_potential', 'u25_RB', 'gap_u25',
+                'odds_ft_over35', 'odd_o35_potential', 'o35_potential', 'o35_RB', 'gap_o35',
+                'odds_ft_under35', 'odd_u35_potential', 'u35_potential', 'u35_RB', 'gap_u35',
+                'odds_ft_over45', 'odd_o45_potential', 'o45_potential', 'o45_RB', 'gap_o45',
+                'odds_ft_under45', 'odd_u45_potential', 'u45_potential', 'u45_RB', 'gap_u45',
+                'odds_btts_yes', 'odd_btts_potential', 'btts_potential', 'btts_yes_RB', 'gap_btts',
+                'odds_btts_no', 'btts_no_RB',
                 'odds_btts_1st_half_yes', 'odd_btts_fhg_potential', 'btts_fhg_potential', 'gap_btts_fhg',
                 'odds_btts_2nd_half_yes', 'odd_btts_2hg_potential', 'btts_2hg_potential', 'gap_btts_2hg',
                 'odds_team_a_cs_yes', 'odds_team_a_cs_no', 'odds_team_b_cs_yes', 'odds_team_b_cs_no',
