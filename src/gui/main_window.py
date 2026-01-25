@@ -500,11 +500,9 @@ class FootystatsApp:
         )
         range_label.pack(pady=(0, 10))
         
-        trends_filename = f"matches_trends_{start_dt.date()}.txt"
-        
         details_label = ttk.Label(
             frame,
-            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• CSV: {csv_path.name}\n• Trends: {trends_filename}",
+            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• Dataset: {csv_path.name}\n• Trends: Carpeta 'Trends' con archivos por liga",
             font=('Arial', 10),
             justify=tk.CENTER
         )

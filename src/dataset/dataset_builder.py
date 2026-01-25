@@ -96,7 +96,7 @@ class DatasetBuilder:
                        start_date: Optional[Union[date, datetime, str]] = None,
                        end_date: Optional[Union[date, datetime, str]] = None) -> Path:
         """
-        Guarda la información de trends en un archivo de texto.
+        Guarda la información de trends en archivos de texto separados por liga.
         
         Args:
             json_data: Datos JSON con información de partidos (lista de dicts)
@@ -105,7 +105,7 @@ class DatasetBuilder:
             end_date: Fecha de fin del rango (opcional)
             
         Returns:
-            Path al archivo de texto guardado
+            Path al directorio Trends donde se guardaron los archivos
             
         Raises:
             ValueError: Si no se ha configurado la carpeta de datasets
@@ -116,50 +116,73 @@ class DatasetBuilder:
         if isinstance(json_data, dict):
             json_data = [json_data]
         
+        trends_folder = self.dataset_folder / "Trends"
+        trends_folder.mkdir(parents=True, exist_ok=True)
+        
         format_date = helper.date_formatting(date)
-        file_name = f"matches_trends_{format_date}.txt"
         
-        file_path = self.dataset_folder / file_name
+        matches_by_league: Dict[int, List[Dict[str, Any]]] = {}
+        for match in json_data:
+            if 'trends' not in match or not match['trends']:
+                continue
+            
+            competition_id = match.get('competition_id')
+            if competition_id is None:
+                continue
+            
+            if competition_id not in matches_by_league:
+                matches_by_league[competition_id] = []
+            matches_by_league[competition_id].append(match)
         
-        with open(file_path, 'w', encoding='utf-8') as f:
-            for match in json_data:
-                if 'trends' not in match or not match['trends']:
-                    continue
-                
-                trends = match['trends']
-                
-                home_name = match.get('home_name', 'Home Team')
-                away_name = match.get('away_name', 'Away Team')
-                competition_id = match.get('competition_id')
-                
-                league_name = self.league_map.get(competition_id, 'Unknown League') if competition_id else 'Unknown League'
-                country = self.country_map.get(competition_id, 'Unknown Country') if competition_id else 'Unknown Country'
-                
+        created_files = []
+        for competition_id, matches in matches_by_league.items():
+            league_name = self.league_map.get(competition_id, 'Unknown League')
+            country = self.country_map.get(competition_id, 'Unknown Country')
+            
+            safe_country = country.replace('/', '_').replace(' ', '_')
+            safe_league = league_name.replace('/', '_').replace(' ', '_')
+            
+            file_name = f"{safe_country}_{safe_league}_matches_trends_{format_date}.txt"
+            file_path = trends_folder / file_name
+            
+            with open(file_path, 'w', encoding='utf-8') as f:
                 f.write("=" * 80 + "\n")
                 f.write(f"Country: {country} | League: {league_name}\n")
-                f.write(f"Match: {home_name} vs {away_name}\n")
+                f.write(f"Date: {format_date}\n")
                 f.write("=" * 80 + "\n\n")
                 
-                if 'home' in trends and trends['home']:
-                    f.write(f"HOME ({home_name})\n")
+                for match in matches:
+                    trends = match['trends']
+                    home_name = match.get('home_name', 'Home Team')
+                    away_name = match.get('away_name', 'Away Team')
+                    
                     f.write("-" * 80 + "\n")
-                    for trend_item in trends['home']:
-                        if isinstance(trend_item, list) and len(trend_item) >= 2:
-                            trend_type = trend_item[0].upper()
-                            f.write(f"[{trend_type}] {trend_item[1]}\n")
-                    f.write("\n")
-                
-                if 'away' in trends and trends['away']:
-                    f.write(f"AWAY ({away_name})\n")
-                    f.write("-" * 80 + "\n")
-                    for trend_item in trends['away']:
-                        if isinstance(trend_item, list) and len(trend_item) >= 2:
-                            trend_type = trend_item[0].upper()
-                            f.write(f"[{trend_type}] {trend_item[1]}\n")
-                    f.write("\n\n")
+                    f.write(f"Match: {home_name} vs {away_name}\n")
+                    f.write("-" * 80 + "\n\n")
+                    
+                    if 'home' in trends and trends['home']:
+                        f.write(f"HOME ({home_name})\n")
+                        f.write("~" * 40 + "\n")
+                        for trend_item in trends['home']:
+                            if isinstance(trend_item, list) and len(trend_item) >= 2:
+                                trend_type = trend_item[0].upper()
+                                f.write(f"[{trend_type}] {trend_item[1]}\n")
+                        f.write("\n")
+                    
+                    if 'away' in trends and trends['away']:
+                        f.write(f"AWAY ({away_name})\n")
+                        f.write("~" * 40 + "\n")
+                        for trend_item in trends['away']:
+                            if isinstance(trend_item, list) and len(trend_item) >= 2:
+                                trend_type = trend_item[0].upper()
+                                f.write(f"[{trend_type}] {trend_item[1]}\n")
+                        f.write("\n\n")
+            
+            created_files.append(file_name)
+            print(f"Debug: Archivo de trends guardado: {file_path}")
         
-        print(f"Debug: Archivo de trends guardado: {file_path}")
-        return file_path
+        print(f"Debug: Total de {len(created_files)} archivos de trends creados en: {trends_folder}")
+        return trends_folder
     
     def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                          max_level: Optional[int] = None, 
