@@ -211,6 +211,14 @@ class RushbetEnricher:
             "u45_RB": None,
             "btts_yes_RB": None,
             "btts_no_RB": None,
+            "corners_o85_RB": None,
+            "corners_u85_RB": None,
+            "corners_o95_RB": None,
+            "corners_u95_RB": None,
+            "o05HT_RB": None,
+            "u05HT_RB": None,
+            "o05_2H_RB": None,
+            "u05_2H_RB": None,
         }
 
         over_under_05 = match.get_over_under_odds(0.5)
@@ -242,6 +250,29 @@ class RushbetEnricher:
         if btts:
             odds["btts_yes_RB"] = btts.get("yes")
             odds["btts_no_RB"] = btts.get("no")
+
+        # Corners over/under
+        corners_ou_85 = match.get_corners_over_under_odds(8.5)
+        if corners_ou_85:
+            odds["corners_o85_RB"] = corners_ou_85.get("over")
+            odds["corners_u85_RB"] = corners_ou_85.get("under")
+
+        corners_ou_95 = match.get_corners_over_under_odds(9.5)
+        if corners_ou_95:
+            odds["corners_o95_RB"] = corners_ou_95.get("over")
+            odds["corners_u95_RB"] = corners_ou_95.get("under")
+
+        # 1st Half (HT) over/under 0.5
+        ht_ou_05 = match.get_over_under_1st_half_odds(0.5)
+        if ht_ou_05:
+            odds["o05HT_RB"] = ht_ou_05.get("over")
+            odds["u05HT_RB"] = ht_ou_05.get("under")
+
+        # 2nd Half over/under 0.5
+        half2_ou_05 = match.get_over_under_2nd_half_odds(0.5)
+        if half2_ou_05:
+            odds["o05_2H_RB"] = half2_ou_05.get("over")
+            odds["u05_2H_RB"] = half2_ou_05.get("under")
 
         return odds
 
@@ -575,6 +606,14 @@ class RushbetEnricher:
                     "u45_RB": None,
                     "btts_yes_RB": None,
                     "btts_no_RB": None,
+                    "corners_o85_RB": None,
+                    "corners_u85_RB": None,
+                    "corners_o95_RB": None,
+                    "corners_u95_RB": None,
+                    "o05HT_RB": None,
+                    "u05HT_RB": None,
+                    "o05_2H_RB": None,
+                    "u05_2H_RB": None,
                 }
                 enriched_match.update(default_odds)
 

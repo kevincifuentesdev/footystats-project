@@ -114,6 +114,28 @@ class RushbetBetOffer:
             and self.lifetime == "FULL_TIME"
         )
 
+    def is_total_goals_1st_half(self) -> bool:
+        """Verifica si es una apuesta de total de goles en la primera parte."""
+        return (
+            self.is_over_under()
+            and self.criterion_english_label == "Total Goals - 1st Half"
+        )
+
+    def is_total_goals_2nd_half(self) -> bool:
+        """Verifica si es una apuesta de total de goles en la segunda parte."""
+        return (
+            self.is_over_under()
+            and self.criterion_english_label == "Total Goals - 2nd Half"
+        )
+
+    def is_total_corners(self) -> bool:
+        """Verifica si es una apuesta de total de corners."""
+        return (
+            self.is_over_under()
+            and self.criterion_english_label == "Total Corners"
+            and self.lifetime == "FULL_TIME"
+        )
+
     def is_btts(self) -> bool:
         """Verifica si es una apuesta de ambos equipos marcan (BTTS)."""
         return self.criterion_english_label == "Both Teams To Score"
@@ -233,6 +255,51 @@ class RushbetMatch:
         """Obtiene las cuotas de más/menos goles para una línea específica."""
         for bo in self.bet_offers:
             if bo.is_total_goals():
+                line_value = bo.get_line_value()
+                if line_value == line:
+                    result: Dict[str, float] = {}
+                    for outcome in bo.outcomes:
+                        if outcome.outcome_type == "OT_OVER":
+                            result["over"] = outcome.decimal_odds
+                        elif outcome.outcome_type == "OT_UNDER":
+                            result["under"] = outcome.decimal_odds
+                    return result if result else None
+        return None
+
+    def get_over_under_1st_half_odds(self, line: float = 0.5) -> Optional[Dict[str, float]]:
+        """Obtiene las cuotas de más/menos goles de la primera parte para una línea específica."""
+        for bo in self.bet_offers:
+            if bo.is_total_goals_1st_half():
+                line_value = bo.get_line_value()
+                if line_value == line:
+                    result: Dict[str, float] = {}
+                    for outcome in bo.outcomes:
+                        if outcome.outcome_type == "OT_OVER":
+                            result["over"] = outcome.decimal_odds
+                        elif outcome.outcome_type == "OT_UNDER":
+                            result["under"] = outcome.decimal_odds
+                    return result if result else None
+        return None
+
+    def get_over_under_2nd_half_odds(self, line: float = 0.5) -> Optional[Dict[str, float]]:
+        """Obtiene las cuotas de más/menos goles de la segunda parte para una línea específica."""
+        for bo in self.bet_offers:
+            if bo.is_total_goals_2nd_half():
+                line_value = bo.get_line_value()
+                if line_value == line:
+                    result: Dict[str, float] = {}
+                    for outcome in bo.outcomes:
+                        if outcome.outcome_type == "OT_OVER":
+                            result["over"] = outcome.decimal_odds
+                        elif outcome.outcome_type == "OT_UNDER":
+                            result["under"] = outcome.decimal_odds
+                    return result if result else None
+        return None
+
+    def get_corners_over_under_odds(self, line: float = 8.5) -> Optional[Dict[str, float]]:
+        """Obtiene las cuotas de más/menos corners para una línea específica."""
+        for bo in self.bet_offers:
+            if bo.is_total_corners():
                 line_value = bo.get_line_value()
                 if line_value == line:
                     result: Dict[str, float] = {}
