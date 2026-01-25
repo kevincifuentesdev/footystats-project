@@ -363,7 +363,7 @@ class RushbetEnricher:
             
             load_dotenv()
             
-            api_key = os.getenv("FOOTYSTATS_API_KEY")
+            api_key = os.getenv("API_KEY")
             if not api_key:
                 print("⚠️  FOOTYSTATS_API_KEY no encontrada en .env")
                 print("    Para habilitar verificación automática, agrega FOOTYSTATS_API_KEY a tu archivo .env")
