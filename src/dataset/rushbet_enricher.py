@@ -44,6 +44,7 @@ class RushbetEnricher:
         # Portugal
         "primeira_liga": "portugal",
         "liga_2": "portugal",
+        "portugal_u23_championship": "portugal",
         # Scotland
         "scottish_premiership": "scotland",
         "championship": "scotland",
@@ -187,13 +188,14 @@ class RushbetEnricher:
         return best_match
 
     def extract_rushbet_odds_for_match(
-        self, match: RushbetMatch
+        self, match: RushbetMatch, verbose: bool = False
     ) -> Dict[str, Optional[float]]:
         """
         Extrae todas las cuotas relevantes de un partido de Rushbet.
 
         Args:
             match: Partido de Rushbet
+            verbose: Si True, imprime advertencias de mercados faltantes
 
         Returns:
             Diccionario con todas las cuotas
@@ -314,6 +316,7 @@ class RushbetEnricher:
                 "eerste_divisie",
                 "primeira_liga",
                 "liga_2",
+                "portugal_u23_championship",
                 "scottish_premiership",
                 "championship",
                 "jupiler_pro_league",
@@ -449,6 +452,7 @@ class RushbetEnricher:
             "Netherlands Eerste Divisie": "eerste_divisie",
             "Portugal Primeira Liga": "primeira_liga",
             "Portugal Segunda Liga": "liga_2",
+            "Portugal U23 Championship": "portugal_u23_championship",
             "Scotland Premiership": "scottish_premiership",
             "Scotland Championship": "championship",
             "Belgium Pro League": "jupiler_pro_league",
@@ -666,3 +670,57 @@ class RushbetEnricher:
         print(f"Partidos enriquecidos con cuotas de Rushbet: {matches_with_odds}/{len(enriched)}")
 
         return enriched
+    def debug_match_coverage(
+        self,
+        footystats_matches: List[Dict[str, Any]],
+        rushbet_matches_by_date: Dict[date, List[RushbetMatch]],
+    ) -> None:
+        """
+        Imprime información de debug sobre la cobertura de partidos.
+        
+        Args:
+            footystats_matches: Partidos de FootyStats
+            rushbet_matches_by_date: Partidos de Rushbet por fecha
+        """
+        print("\n" + "=" * 80)
+        print("🔍 DEBUG: COBERTURA DE PARTIDOS RUSHBET")
+        print("=" * 80)
+        
+        unmatched = []
+        matched = []
+        
+        for fs_match in footystats_matches:
+            fs_home = fs_match.get("home_name", "")
+            fs_away = fs_match.get("away_name", "")
+            fs_league = fs_match.get("competition_name", "N/A")
+            
+            match_timestamp = fs_match.get("date_unix")
+            if not match_timestamp:
+                continue
+                
+            match_dt = datetime.fromtimestamp(match_timestamp)
+            match_date = match_dt.date()
+            
+            rushbet_matches = rushbet_matches_by_date.get(match_date, [])
+            if not rushbet_matches:
+                unmatched.append((fs_home, fs_away, fs_league, "No hay partidos de Rushbet en esa fecha"))
+                continue
+            
+            rb_match = self.find_best_match(fs_home, fs_away, rushbet_matches)
+            
+            if rb_match:
+                matched.append((fs_home, fs_away, fs_league))
+            else:
+                unmatched.append((fs_home, fs_away, fs_league, "Partido no encontrado en Rushbet"))
+        
+        print(f"\n✅ Partidos coincidentes: {len(matched)}/{len(footystats_matches)}")
+        print(f"❌ Partidos sin coincidencia: {len(unmatched)}/{len(footystats_matches)}")
+        
+        if unmatched:
+            print("\n⚠️  PARTIDOS SIN COBERTURA DE RUSHBET:")
+            for i, (home, away, league, reason) in enumerate(unmatched, 1):
+                print(f"   {i}. {home} vs {away}")
+                print(f"      Liga: {league}")
+                print(f"      Razón: {reason}")
+        
+        print("\n" + "=" * 80 + "\n")
