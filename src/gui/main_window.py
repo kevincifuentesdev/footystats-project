@@ -426,7 +426,7 @@ class FootystatsApp:
                 'odds_corners_over_85', 'odd_corners_o85_potential', 'corners_o85_potential', 'corners_o85_RB', 'corners_u85_RB', 'gap_corners_o85',
                 'odds_corners_over_95', 'odd_corners_o95_potential', 'corners_o95_potential', 'corners_o95_RB', 'corners_u95_RB', 'gap_corners_o95',
                 'odds_corners_over_105', 'odd_corners_o105_potential', 'corners_o105_potential', 'gap_corners_o105',
-                'offsides_potential', 'cards_potential', 'avg_potential'
+                'offsides_potential', 'cards_potential', 'xG'
             ]
             
             csv_path = builder.create_custom_dataset(
