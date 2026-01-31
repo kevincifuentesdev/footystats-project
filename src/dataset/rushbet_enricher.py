@@ -44,7 +44,7 @@ class RushbetEnricher:
         # Portugal
         "primeira_liga": "portugal",
         "liga_2": "portugal",
-        "portugal_u23_championship": "portugal",
+        "liga_revelacao_u23": "portugal",
         # Scotland
         "scottish_premiership": "scotland",
         "championship": "scotland",
@@ -316,7 +316,7 @@ class RushbetEnricher:
                 "eerste_divisie",
                 "primeira_liga",
                 "liga_2",
-                "portugal_u23_championship",
+                "liga_revelacao_u23",
                 "scottish_premiership",
                 "championship",
                 "jupiler_pro_league",
@@ -452,7 +452,7 @@ class RushbetEnricher:
             "Netherlands Eerste Divisie": "eerste_divisie",
             "Portugal Primeira Liga": "primeira_liga",
             "Portugal Segunda Liga": "liga_2",
-            "Portugal U23 Championship": "portugal_u23_championship",
+            "Portugal Liga Revelacao U23": "liga_revelacao_u23",
             "Scotland Premiership": "scottish_premiership",
             "Scotland Championship": "championship",
             "Belgium Pro League": "jupiler_pro_league",
