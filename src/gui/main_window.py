@@ -429,6 +429,10 @@ class FootystatsApp:
                 'offsides_potential', 'cards_potential', 'xG'
             ]
             
+            column_rename_mapping = {
+                'avg_potential': 'xG'
+            }
+            
             csv_path = builder.create_custom_dataset(
                 json_data=valid_matches,
                 columns=dataset_columns,
@@ -437,6 +441,7 @@ class FootystatsApp:
                 convert_timestamp=True,
                 calculate_odds_gap=True,
                 odds_potential_mapping=odds_potential_mapping,
+                column_rename_mapping=column_rename_mapping,
                 start_date=start_dt.date(),
                 end_date=end_dt.date()
             )

@@ -403,6 +403,7 @@ class DatasetBuilder:
                             convert_timestamp: bool = True,
                             calculate_odds_gap: bool = False,
                             odds_potential_mapping: Optional[Dict[str, str]] = None,
+                            column_rename_mapping: Optional[Dict[str, str]] = None,
                             start_date: Optional[Union[date, datetime, str]] = None,
                             end_date: Optional[Union[date, datetime, str]] = None) -> Path:
         """
@@ -420,6 +421,7 @@ class DatasetBuilder:
             convert_timestamp: Si True, convierte 'date_unix' a 'match_date' legible
             calculate_odds_gap: Si True, calcula probabilidades de odds y gaps
             odds_potential_mapping: Mapeo de odds a potentials para calcular gaps
+            column_rename_mapping: Diccionario para renombrar columnas {nombre_original: nombre_nuevo}
             start_date: Fecha de inicio del rango (opcional)
             end_date: Fecha de fin del rango (opcional)
             
@@ -442,6 +444,12 @@ class DatasetBuilder:
         
         if calculate_odds_gap and odds_potential_mapping:
             flattened_df = self.calculate_odds_probability_and_gap(flattened_df, odds_potential_mapping)
+        
+        if column_rename_mapping:
+            rename_dict = {old: new for old, new in column_rename_mapping.items() if old in flattened_df.columns}
+            if rename_dict:
+                flattened_df = flattened_df.rename(columns=rename_dict)
+                print(f"Debug: Columnas renombradas: {rename_dict}")
         
         custom_df = self.extract_selected_columns(flattened_df, columns, strict=strict)
         
