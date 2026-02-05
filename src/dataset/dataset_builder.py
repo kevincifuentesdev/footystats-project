@@ -248,7 +248,7 @@ class DatasetBuilder:
         if isinstance(json_data, dict):
             json_data = [json_data]
         
-        gpt_folder = self.dataset_folder / "gpt_out"
+        gpt_folder = self.dataset_folder / "summary"
         gpt_folder.mkdir(parents=True, exist_ok=True)
         
         format_date = helper.date_formatting(date)
@@ -274,7 +274,7 @@ class DatasetBuilder:
             safe_country = country.replace('/', '_').replace(' ', '_')
             safe_league = league_name.replace('/', '_').replace(' ', '_')
             
-            file_name = f"gpt_out_{safe_country}_{safe_league}_{format_date}.txt"
+            file_name = f"summary_{safe_country}_{safe_league}_{format_date}.txt"
             file_path = gpt_folder / file_name
             
             with open(file_path, 'w', encoding='utf-8') as f:
