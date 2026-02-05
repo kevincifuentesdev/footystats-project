@@ -224,6 +224,106 @@ class DatasetBuilder:
         print(f"Debug: Total de {len(created_files)} archivos de trends por liga creados en: {trends_folder}")
         return trends_folder
     
+    def save_gpt_output(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
+                       date: Union[date, datetime, str],
+                       start_date: Optional[Union[date, datetime, str]] = None,
+                       end_date: Optional[Union[date, datetime, str]] = None) -> Path:
+        """Guarda la información de GPT (gpt_int['es']) en archivos de texto separados por liga.
+        
+        Args:
+            json_data: Datos JSON con información de partidos (lista de dicts)
+            date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
+            start_date: Fecha de inicio del rango (opcional)
+            end_date: Fecha de fin del rango (opcional)
+            
+        Returns:
+            Path al directorio gpt_out donde se guardaron los archivos
+            
+        Raises:
+            ValueError: Si no se ha configurado la carpeta de datasets
+        """
+        if self.dataset_folder is None:
+            raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
+        
+        if isinstance(json_data, dict):
+            json_data = [json_data]
+        
+        gpt_folder = self.dataset_folder / "gpt_out"
+        gpt_folder.mkdir(parents=True, exist_ok=True)
+        
+        format_date = helper.date_formatting(date)
+        
+        matches_by_league: Dict[int, List[Dict[str, Any]]] = {}
+        for match in json_data:
+            if 'gpt_int' not in match or not match['gpt_int'] or 'es' not in match['gpt_int']:
+                continue
+            
+            competition_id = match.get('competition_id')
+            if competition_id is None:
+                continue
+            
+            if competition_id not in matches_by_league:
+                matches_by_league[competition_id] = []
+            matches_by_league[competition_id].append(match)
+        
+        created_files = []
+        for competition_id, matches in matches_by_league.items():
+            league_name = self.league_map.get(competition_id, 'Unknown_League')
+            country = self.country_map.get(competition_id, 'Unknown_Country')
+            
+            safe_country = country.replace('/', '_').replace(' ', '_')
+            safe_league = league_name.replace('/', '_').replace(' ', '_')
+            
+            file_name = f"gpt_out_{safe_country}_{safe_league}_{format_date}.txt"
+            file_path = gpt_folder / file_name
+            
+            with open(file_path, 'w', encoding='utf-8') as f:
+                f.write("=" * 80 + "\n")
+                f.write(f"Country: {country} | League: {league_name}\n")
+                f.write(f"Date: {format_date}\n")
+                f.write("=" * 80 + "\n\n")
+                
+                for match in matches:
+                    gpt_es = match['gpt_int']['es']
+                    home_name = match.get('home_name', 'Home Team')
+                    away_name = match.get('away_name', 'Away Team')
+                    
+                    f.write("-" * 80 + "\n")
+                    f.write(f"Match: {home_name} vs {away_name}\n")
+                    f.write("-" * 80 + "\n\n")
+                    f.write(gpt_es)
+                    f.write("\n\n")
+            
+            created_files.append(file_name)
+            print(f"Debug: Archivo de GPT guardado: {file_path}")
+        
+        global_file_name = f"gpt_out_global_{format_date}.txt"
+        global_file_path = gpt_folder / global_file_name
+        
+        with open(global_file_path, 'w', encoding='utf-8') as f:
+            for match in json_data:
+                if 'gpt_int' not in match or not match['gpt_int'] or 'es' not in match['gpt_int']:
+                    continue
+                
+                gpt_es = match['gpt_int']['es']
+                home_name = match.get('home_name', 'Home Team')
+                away_name = match.get('away_name', 'Away Team')
+                competition_id = match.get('competition_id')
+                
+                league_name = self.league_map.get(competition_id, 'Unknown League') if competition_id else 'Unknown League'
+                country = self.country_map.get(competition_id, 'Unknown Country') if competition_id else 'Unknown Country'
+                
+                f.write("=" * 80 + "\n")
+                f.write(f"Country: {country} | League: {league_name}\n")
+                f.write(f"Match: {home_name} vs {away_name}\n")
+                f.write("=" * 80 + "\n\n")
+                f.write(gpt_es)
+                f.write("\n\n")
+        
+        print(f"Debug: Archivo global de GPT guardado: {global_file_path}")
+        print(f"Debug: Total de {len(created_files)} archivos de GPT por liga creados en: {gpt_folder}")
+        return gpt_folder
+    
     def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                          max_level: Optional[int] = None, 
                          separator: str = '_') -> pd.DataFrame:

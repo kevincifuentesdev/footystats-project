@@ -371,6 +371,9 @@ class FootystatsApp:
             self.update_status("Generando archivo de trends...")
             trends_path = builder.save_trends_txt(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
             
+            self.update_status("Generando archivos de GPT...")
+            gpt_path = builder.save_gpt_output(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
+            
             odds_potential_mapping = {
                 'odds_ft_over05': 'o05_potential',
                 'odds_ft_under05': 'u05_potential',

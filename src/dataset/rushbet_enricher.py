@@ -8,7 +8,8 @@ import re
 from difflib import SequenceMatcher
 
 from ..rushbet import RushbetService, RushbetMatch
-from ..utilities import helper
+from ..utilities import helper, config
+from ..connection.api_client import APIClient
 
 
 class RushbetEnricher:
@@ -59,12 +60,26 @@ class RushbetEnricher:
         "superligaen": "denmark",
         # Sweden
         "allsvenskan": "sweden",
+        # Norway
+        "eliteserien": "norway",
+        # Austria
+        "bundesliga": "austria",
         # USA
         "mls": "usa",
         # Australia
         "a-league": "australia",
         # Saudi Arabia
         "professional_league": "saudi_arabia",
+        # Switzerland
+        "super_league": "switzerland",
+        # Greece
+        "super_league": "greece",
+        # China
+        "chinese_super_league": "china",
+        # Russia
+        "premier_league": "russia",
+        # Japan
+        "j1_league": "japan",
         # South America
         "liga_betplay_dimayor": "colombia",
         "liga_profesional_argentina": "argentina",
@@ -79,6 +94,7 @@ class RushbetEnricher:
             verify_coverage: Si True, verifica cobertura de ligas al iniciar
         """
         self.rushbet_service = RushbetService()
+        self.api_client = APIClient()
         self._team_name_cache: Dict[str, str] = {}
         self._footystats_leagues_cache: Optional[List[Dict[str, Any]]] = None
         
@@ -326,13 +342,18 @@ class RushbetEnricher:
                 "super_lig",
                 "superligaen",
                 "allsvenskan",
+                "eliteserien",
                 "mls",
                 "a-league",
                 "professional_league",
-                # Switzerland and Greece both use 'super_league' termKey
-                # They are differentiated by country parameter
+                # Switzerland, Greece, Austria use specific country parameters
                 ("super_league", "switzerland"),
                 ("super_league", "greece"),
+                ("bundesliga", "austria"),
+                # Asia
+                ("chinese_super_league", "china"),
+                ("premier_league", "russia"),
+                ("j1_league", "japan"),
                 # South America
                 "liga_betplay_dimayor",
                 "liga_profesional_argentina",
@@ -361,36 +382,36 @@ class RushbetEnricher:
             return self._footystats_leagues_cache
         
         try:
-            import os
-            from dotenv import load_dotenv
+            response = self.api_client.get("league-list", params={"chosen_leagues_only": "true"})
+            data = helper.parsing_json(response)
             
-            load_dotenv()
-            
-            api_key = os.getenv("API_KEY")
-            if not api_key:
-                print("⚠️  FOOTYSTATS_API_KEY no encontrada en .env")
-                print("    Para habilitar verificación automática, agrega FOOTYSTATS_API_KEY a tu archivo .env")
+            if not data:
+                print(f"⚠️  Respuesta vacía de la API de FootyStats")
                 return []
             
-            url = "https://api.football-data-api.com/league-list"
-            params = {
-                "key": api_key,
-                "chosen_leagues_only": "true"
-            }
+            if "data" not in data:
+                print(f"⚠️  Respuesta sin campo 'data': {list(data.keys())}")
+                return []
             
-            # Usar requests ya disponible en el proyecto
-            import requests
-            response = requests.get(url, params=params, timeout=30.0)
-            response.raise_for_status()
-            
-            data = response.json()
             leagues = data.get("data", [])
+            
+            if not isinstance(leagues, list):
+                print(f"⚠️  El campo 'data' no es una lista: {type(leagues)}")
+                return []
+            
             self._footystats_leagues_cache = leagues
+            print(f"✅ {len(leagues)} ligas obtenidas de FootyStats")
             return leagues
             
+        except ValueError as e:
+            if "API_KEY" in str(e):
+                print(f"⚠️  No se encuentra la API_KEY en el archivo .env")
+                print(f"    Para habilitar verificación automática, configura API_KEY en tu archivo .env")
+            else:
+                print(f"⚠️  Error de validación: {e}")
+            return []
         except Exception as e:
-            print(f"⚠️  Error al obtener ligas de FootyStats: {e}")
-            print("    La verificación de cobertura no estará disponible")
+            print(f"⚠️  Error al obtener ligas de FootyStats: {type(e).__name__}: {e}")
             return []
 
     def get_footystats_competitive_leagues(self) -> List[Dict[str, Any]]:
@@ -402,11 +423,23 @@ class RushbetEnricher:
         """
         all_leagues = self.fetch_footystats_chosen_leagues()
         
+        if not all_leagues:
+            return []
+        
         competitive = []
+        excluded_keywords = [
+            "women", "u19", "u21", "u23", "youth", "friendly",
+            "cup", "copa", "coupe", "pokal", "coppa", "taça", "taca",
+            "primavera", "reina"
+        ]
+        
         for league in all_leagues:
-            # Solo ligas masculinas competitivas
-            if league.get("gender") == "M" and league.get("competition") == "yes":
-                competitive.append(league)
+            league_name = league.get("name", "").lower()
+            
+            if any(keyword in league_name for keyword in excluded_keywords):
+                continue
+            
+            competitive.append(league)
         
         return competitive
 
@@ -431,44 +464,88 @@ class RushbetEnricher:
         
         # Mapeo de nombres de FootyStats a termKeys de Rushbet
         fs_to_rushbet_map = {
+            # UEFA Competitions
             "UEFA Champions League": "champions_league",
+            "Europe UEFA Champions League": "champions_league",
             "UEFA Europa League": "europa_league",
+            "Europe UEFA Europa League": "europa_league",
             "UEFA Europa Conference League": "conference_league",
+            "Europe UEFA Europa Conference League": "conference_league",
+            # CONMEBOL
             "CONMEBOL Libertadores": "copa_libertadores",
             "CONMEBOL Sudamericana": "copa_sudamericana",
+            # Spain
             "Spain La Liga": "la_liga",
             "Spain Segunda Division": "la_liga_2",
+            "Spain Segunda División": "la_liga_2",
+            # England
             "England Premier League": "premier_league",
             "England Championship": "the_championship",
             "England League One": "league_one",
             "England League Two": "league_two",
+            "England EFL League One": "league_one",
+            "England EFL League Two": "league_two",
+            # Germany
             "Germany Bundesliga": "bundesliga",
             "Germany Bundesliga II": "2__bundesliga",
+            "Germany 2. Bundesliga": "2__bundesliga",
+            # Italy
             "Italy Serie A": "serie_a",
             "Italy Serie B": "serie_b",
+            # France
             "France Ligue 1": "ligue_1",
             "France Ligue 2": "ligue_2",
+            # Netherlands
             "Netherlands Eredivisie": "eredivisie",
             "Netherlands Eerste Divisie": "eerste_divisie",
+            # Portugal
             "Portugal Primeira Liga": "primeira_liga",
+            "Portugal Liga NOS": "primeira_liga",
             "Portugal Segunda Liga": "liga_2",
+            "Portugal LigaPro": "liga_2",
             "Portugal Liga Revelacao U23": "liga_revelacao_u23",
+            # Scotland
             "Scotland Premiership": "scottish_premiership",
             "Scotland Championship": "championship",
+            # Belgium
             "Belgium Pro League": "jupiler_pro_league",
             "Belgium Second Division": "challenger_pro_league",
+            # Poland
             "Poland Ekstraklasa": "ekstraklasa",
+            # Turkey
             "Turkey Super Lig": "super_lig",
+            "Turkey Süper Lig": "super_lig",
+            # Denmark
             "Denmark Superliga": "superligaen",
+            # Sweden
             "Sweden Allsvenskan": "allsvenskan",
+            # USA
             "USA Major League Soccer": "mls",
+            # Australia
             "Australia A-League": "a-league",
+            # Saudi Arabia
             "Saudi Arabia Pro League": "professional_league",
+            "Saudi Arabia Professional League": "professional_league",
+            # Switzerland
             "Switzerland Super League": "super_league",
+            # Greece
             "Greece Super League": "super_league",
+            # Austria
+            "Austria Bundesliga": "bundesliga",
+            # Colombia
             "Colombia Primera A": "liga_betplay_dimayor",
+            # Argentina
             "Argentina Liga Profesional": "liga_profesional_argentina",
+            # Brazil
             "Brazil Serie A": "brasileirao_serie_a",
+            # China
+            "China Chinese Super League": "chinese_super_league",
+            # Russia
+            "Russia Russian Premier League": "premier_league",
+            # Japan
+            "Japan J1 League": "j1_league",
+            # Norway
+            "Norway Eliteserien": "eliteserien",
         }
         
         covered = []

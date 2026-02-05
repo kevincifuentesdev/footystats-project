@@ -1,0 +1,1162 @@
+{
+    "success": true,
+    "pager": {
+        "current_page": 1,
+        "max_page": 1,
+        "results_per_page": 1,
+        "total_results": 1
+    },
+    "metadata": {
+        "request_limit": "3600",
+        "request_remaining": "2919",
+        "request_reset_message": "Request limit is refreshed every hour."
+    },
+    "data": {
+        "id": 8217128,
+        "homeID": 212,
+        "awayID": 221,
+        "season": "2025\/2026",
+        "status": "complete",
+        "roundID": 120126,
+        "game_week": 5,
+        "revised_game_week": -1,
+        "homeGoals": ["60", "80"],
+        "awayGoals": ["42", "88"],
+        "homeGoalCount": 2,
+        "awayGoalCount": 2,
+        "totalGoalCount": 4,
+        "team_a_corners": 4,
+        "team_b_corners": 6,
+        "totalCornerCount": 10,
+        "team_a_offsides": -1,
+        "team_b_offsides": -1,
+        "team_a_yellow_cards": 1,
+        "team_b_yellow_cards": 3,
+        "team_a_red_cards": 0,
+        "team_b_red_cards": 0,
+        "team_a_shotsOnTarget": 5,
+        "team_b_shotsOnTarget": 5,
+        "team_a_shotsOffTarget": 7,
+        "team_b_shotsOffTarget": 8,
+        "team_a_shots": 12,
+        "team_b_shots": 13,
+        "team_a_fouls": 13,
+        "team_b_fouls": 13,
+        "team_a_possession": 47,
+        "team_b_possession": 53,
+        "refereeID": null,
+        "coach_a_ID": null,
+        "coach_b_ID": null,
+        "stadium_name": "AESSEAL New York Stadium",
+        "stadium_location": "Don Street, Rotherham, South Yorkshire",
+        "team_a_cards_num": 1,
+        "team_b_cards_num": 3,
+        "odds_ft_1": 2.64,
+        "odds_ft_x": 3.02,
+        "odds_ft_2": 2.44,
+        "odds_ft_over05": 1.05,
+        "odds_ft_over15": 1.38,
+        "odds_ft_over25": 1.97,
+        "odds_ft_over35": 3.9,
+        "odds_ft_over45": 7.5,
+        "odds_ft_under05": 7.9,
+        "odds_ft_under15": 2.8,
+        "odds_ft_under25": 1.73,
+        "odds_ft_under35": 1.22,
+        "odds_ft_under45": 1.02,
+        "odds_btts_yes": 1.98,
+        "odds_btts_no": 1.8,
+        "odds_team_a_cs_yes": 3.2,
+        "odds_team_a_cs_no": 1.3,
+        "odds_team_b_cs_yes": 2.8,
+        "odds_team_b_cs_no": 1.38,
+        "odds_doublechance_1x": 1.33,
+        "odds_doublechance_12": 0,
+        "odds_doublechance_x2": 1.4,
+        "odds_1st_half_result_1": 3.55,
+        "odds_1st_half_result_x": 2,
+        "odds_1st_half_result_2": 3.05,
+        "odds_2nd_half_result_1": 3.2,
+        "odds_2nd_half_result_x": 2.2,
+        "odds_2nd_half_result_2": 2.9,
+        "odds_dnb_1": 0,
+        "odds_dnb_2": 0,
+        "odds_corners_over_75": 1.33,
+        "odds_corners_over_85": 1.57,
+        "odds_corners_over_95": 2.3,
+        "odds_corners_over_105": 2.55,
+        "odds_corners_over_115": 3.2,
+        "odds_corners_under_75": 3,
+        "odds_corners_under_85": 2.25,
+        "odds_corners_under_95": 1.79,
+        "odds_corners_under_105": 1.48,
+        "odds_corners_under_115": 1.3,
+        "odds_corners_1": 1.91,
+        "odds_corners_x": 8.3,
+        "odds_corners_2": 2.17,
+        "odds_team_to_score_first_1": 0,
+        "odds_team_to_score_first_x": 0,
+        "odds_team_to_score_first_2": 0,
+        "odds_win_to_nil_1": 4.8,
+        "odds_win_to_nil_2": 3.8,
+        "odds_1st_half_over05": 1.45,
+        "odds_1st_half_over15": 3,
+        "odds_1st_half_over25": 8.1,
+        "odds_1st_half_over35": 26,
+        "odds_1st_half_under05": 2.82,
+        "odds_1st_half_under15": 1.33,
+        "odds_1st_half_under25": 1.05,
+        "odds_1st_half_under35": 1.01,
+        "odds_2nd_half_over05": 1.3,
+        "odds_2nd_half_over15": 2.25,
+        "odds_2nd_half_over25": 5,
+        "odds_2nd_half_over35": 15,
+        "odds_2nd_half_under05": 3.3,
+        "odds_2nd_half_under15": 1.55,
+        "odds_2nd_half_under25": 1.14,
+        "odds_2nd_half_under35": 1.03,
+        "odds_btts_1st_half_yes": 0,
+        "odds_btts_1st_half_no": 0,
+        "odds_btts_2nd_half_yes": 0,
+        "odds_btts_2nd_half_no": 0,
+        "overallGoalCount": 4,
+        "ht_goals_team_a": 0,
+        "ht_goals_team_b": 1,
+        "goals_2hg_team_a": 2,
+        "goals_2hg_team_b": 1,
+        "GoalCount_2hg": 3,
+        "HTGoalCount": 1,
+        "date_unix": 1755948600,
+        "winningTeam": -1,
+        "no_home_away": 0,
+        "btts_potential": 50,
+        "btts_fhg_potential": 0,
+        "btts_2hg_potential": 0,
+        "goalTimingDisabled": 0,
+        "attendance": -1,
+        "corner_timings_recorded": 2,
+        "card_timings_recorded": 1,
+        "team_a_fh_corners": 0,
+        "team_b_fh_corners": 2,
+        "team_a_2h_corners": 4,
+        "team_b_2h_corners": 4,
+        "corner_fh_count": 2,
+        "corner_2h_count": 8,
+        "team_a_fh_cards": 1,
+        "team_b_fh_cards": 0,
+        "team_a_2h_cards": 0,
+        "team_b_2h_cards": 3,
+        "total_fh_cards": 1,
+        "total_2h_cards": 3,
+        "attacks_recorded": 1,
+        "team_a_dangerous_attacks": 68,
+        "team_b_dangerous_attacks": 51,
+        "team_a_attacks": 74,
+        "team_b_attacks": 101,
+        "team_a_xg": 1.59,
+        "team_b_xg": 1.54,
+        "total_xg": 3.14,
+        "team_a_penalties_won": 0,
+        "team_b_penalties_won": 0,
+        "team_a_penalty_goals": 0,
+        "team_b_penalty_goals": 0,
+        "team_a_penalty_missed": 0,
+        "team_b_penalty_missed": 0,
+        "pens_recorded": 1,
+        "goal_timings_recorded": 1,
+        "team_a_0_10_min_goals": 0,
+        "team_b_0_10_min_goals": 0,
+        "team_a_corners_0_10_min": 0,
+        "team_b_corners_0_10_min": 1,
+        "team_a_cards_0_10_min": 0,
+        "team_b_cards_0_10_min": 0,
+        "throwins_recorded": 1,
+        "team_a_throwins": 20,
+        "team_b_throwins": 20,
+        "freekicks_recorded": 1,
+        "team_a_freekicks": 13,
+        "team_b_freekicks": 13,
+        "goalkicks_recorded": 1,
+        "team_a_goalkicks": 11,
+        "team_b_goalkicks": 5,
+        "o45_potential": 0,
+        "o35_potential": 0,
+        "o25_potential": 50,
+        "o15_potential": 75,
+        "o05_potential": 100,
+        "o15HT_potential": 50,
+        "o05HT_potential": 100,
+        "o05_2H_potential": 75,
+        "o15_2H_potential": 0,
+        "corners_potential": 9.5,
+        "offsides_potential": 4,
+        "cards_potential": 5,
+        "avg_potential": 2.25,
+        "home_url": "\/clubs\/rotherham-united-fc-212",
+        "home_image": "teams\/england-rotherham-united-fc.png",
+        "home_name": "Rotherham United",
+        "away_url": "\/clubs\/wigan-athletic-fc-221",
+        "away_image": "teams\/england-wigan-athletic-fc.png",
+        "away_name": "Wigan Athletic",
+        "home_ppg": 1.43,
+        "away_ppg": 0.87,
+        "pre_match_home_ppg": 3,
+        "pre_match_away_ppg": 0,
+        "pre_match_teamA_overall_ppg": 1,
+        "pre_match_teamB_overall_ppg": 1.5,
+        "u45_potential": 100,
+        "u35_potential": 100,
+        "u25_potential": 50,
+        "u15_potential": 25,
+        "u05_potential": 0,
+        "corners_o85_potential": 75,
+        "corners_o95_potential": 25,
+        "corners_o105_potential": 25,
+        "team_a_xg_prematch": 1.3,
+        "team_b_xg_prematch": 0.81,
+        "total_xg_prematch": 2.11,
+        "match_url": "\/england\/rotherham-united-fc-vs-wigan-athletic-fc-h2h-stats#8217128",
+        "competition_id": 14934,
+        "matches_completed_minimum": 28,
+        "lineups": {
+            "team_a": [
+                { "player_id": 7572, "shirt_number": 1, "player_events": [] },
+                { "player_id": 8809, "shirt_number": 2, "player_events": [] },
+                {
+                    "player_id": 9277,
+                    "shirt_number": 4,
+                    "player_events": [
+                        { "event_type": "Yellow", "event_time": "29" }
+                    ]
+                },
+                {
+                    "player_id": 39537,
+                    "shirt_number": 5,
+                    "player_events": [
+                        { "event_type": "Goal", "event_time": "42" }
+                    ]
+                },
+                { "player_id": 4624, "shirt_number": 6, "player_events": [] },
+                { "player_id": 123340, "shirt_number": 7, "player_events": [] },
+                { "player_id": 7402, "shirt_number": 9, "player_events": [] },
+                {
+                    "player_id": 734650,
+                    "shirt_number": 14,
+                    "player_events": []
+                },
+                {
+                    "player_id": 734727,
+                    "shirt_number": 20,
+                    "player_events": [
+                        { "event_type": "Goal", "event_time": "80" }
+                    ]
+                },
+                {
+                    "player_id": 591243,
+                    "shirt_number": 22,
+                    "player_events": []
+                },
+                { "player_id": 734394, "shirt_number": 44, "player_events": [] }
+            ],
+            "team_b": [
+                { "player_id": 693475, "shirt_number": 1, "player_events": [] },
+                { "player_id": 7652, "shirt_number": 3, "player_events": [] },
+                { "player_id": 9351, "shirt_number": 4, "player_events": [] },
+                { "player_id": 39160, "shirt_number": 7, "player_events": [] },
+                {
+                    "player_id": 120185,
+                    "shirt_number": 8,
+                    "player_events": [
+                        { "event_type": "Yellow", "event_time": "66" }
+                    ]
+                },
+                { "player_id": 623746, "shirt_number": 9, "player_events": [] },
+                {
+                    "player_id": 189774,
+                    "shirt_number": 11,
+                    "player_events": [
+                        { "event_type": "Yellow", "event_time": "90+5" }
+                    ]
+                },
+                {
+                    "player_id": 806813,
+                    "shirt_number": 14,
+                    "player_events": []
+                },
+                { "player_id": 39399, "shirt_number": 15, "player_events": [] },
+                {
+                    "player_id": 120156,
+                    "shirt_number": 35,
+                    "player_events": [
+                        { "event_type": "Yellow", "event_time": "55" }
+                    ]
+                },
+                { "player_id": 690154, "shirt_number": 44, "player_events": [] }
+            ]
+        },
+        "bench": {
+            "team_a": [
+                {
+                    "player_in_id": 638628,
+                    "player_in_shirt_number": 11,
+                    "player_out_id": 734650,
+                    "player_out_time": "65'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 120367,
+                    "player_in_shirt_number": 13,
+                    "player_out_id": -1,
+                    "player_out_time": "-1",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 39228,
+                    "player_in_shirt_number": 16,
+                    "player_out_id": 734394,
+                    "player_out_time": "85'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 9151,
+                    "player_in_shirt_number": 17,
+                    "player_out_id": 9277,
+                    "player_out_time": "46'",
+                    "player_in_events": [
+                        { "event_type": "Goal", "event_time": "60" }
+                    ]
+                },
+                {
+                    "player_in_id": 923807,
+                    "player_in_shirt_number": 23,
+                    "player_out_id": 591243,
+                    "player_out_time": "85'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 603967,
+                    "player_in_shirt_number": 29,
+                    "player_out_id": 7402,
+                    "player_out_time": "46'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 746131,
+                    "player_in_shirt_number": 35,
+                    "player_out_id": -1,
+                    "player_out_time": "-1",
+                    "player_in_events": []
+                }
+            ],
+            "team_b": [
+                {
+                    "player_in_id": 39195,
+                    "player_in_shirt_number": 5,
+                    "player_out_id": 9351,
+                    "player_out_time": "84'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 184360,
+                    "player_in_shirt_number": 6,
+                    "player_out_id": 806813,
+                    "player_out_time": "53'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 9996,
+                    "player_in_shirt_number": 10,
+                    "player_out_id": 184360,
+                    "player_out_time": "84'",
+                    "player_in_events": [
+                        { "event_type": "Goal", "event_time": "88" }
+                    ]
+                },
+                {
+                    "player_in_id": 854334,
+                    "player_in_shirt_number": 12,
+                    "player_out_id": -1,
+                    "player_out_time": "-1",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 737573,
+                    "player_in_shirt_number": 16,
+                    "player_out_id": 120185,
+                    "player_out_time": "76'",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 10100,
+                    "player_in_shirt_number": 18,
+                    "player_out_id": -1,
+                    "player_out_time": "-1",
+                    "player_in_events": []
+                },
+                {
+                    "player_in_id": 843534,
+                    "player_in_shirt_number": 37,
+                    "player_out_id": 623746,
+                    "player_out_time": "84'",
+                    "player_in_events": []
+                }
+            ]
+        },
+        "team_a_goal_details": [
+            {
+                "player_id": 9151,
+                "time": "60",
+                "extra": null,
+                "assist_player_id": -1,
+                "type": "Right foot shot"
+            },
+            {
+                "player_id": 734727,
+                "time": "80",
+                "extra": null,
+                "assist_player_id": 4624,
+                "type": "Right foot shot"
+            }
+        ],
+        "team_b_goal_details": [
+            {
+                "player_id": 39537,
+                "time": "42",
+                "extra": "(OG)",
+                "assist_player_id": -1,
+                "type": "Own Goal"
+            },
+            {
+                "player_id": 9996,
+                "time": "88",
+                "extra": null,
+                "assist_player_id": 843534,
+                "type": "Header"
+            }
+        ],
+        "trends": null,
+        "homeGoals_timings": ["60", "80"],
+        "awayGoals_timings": ["42", "88"],
+        "team_a_card_details": [
+            { "player_id": 9277, "card_type": "Yellow", "time": "29" }
+        ],
+        "team_b_card_details": [
+            { "player_id": 120185, "card_type": "Yellow", "time": "66" },
+            { "player_id": 189774, "card_type": "Yellow", "time": "90+5" },
+            { "player_id": 120156, "card_type": "Yellow", "time": "55" }
+        ],
+        "h2h": {
+            "team_a_id": 212,
+            "team_b_id": 221,
+            "previous_matches_results": {
+                "team_a_win_home": 2,
+                "team_a_win_away": 1,
+                "team_b_win_home": 4,
+                "team_b_win_away": 4,
+                "draw": 4,
+                "team_a_wins": 3,
+                "team_b_wins": 8,
+                "totalMatches": 15,
+                "team_a_win_percent": 20,
+                "team_b_win_percent": 53
+            },
+            "betting_stats": {
+                "over05": 13,
+                "over15": 9,
+                "over25": 6,
+                "over35": 4,
+                "over45": 2,
+                "over55": 0,
+                "btts": 8,
+                "clubACS": 2,
+                "clubBCS": 7,
+                "over05Percentage": 87,
+                "over15Percentage": 60,
+                "over25Percentage": 40,
+                "over35Percentage": 27,
+                "over45Percentage": 13,
+                "over55Percentage": 0,
+                "bttsPercentage": 53,
+                "clubACSPercentage": 13,
+                "clubBCSPercentage": 47,
+                "avg_goals": 2.27,
+                "total_goals": 34
+            },
+            "previous_matches_ids": [
+                {
+                    "id": 7727394,
+                    "date_unix": 1745244000,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 1,
+                    "team_b_goals": 0
+                },
+                {
+                    "id": 7727111,
+                    "date_unix": 1735225200,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 0,
+                    "team_b_goals": 1
+                },
+                {
+                    "id": 2608681,
+                    "date_unix": 1683554400,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 0,
+                    "team_b_goals": 0
+                },
+                {
+                    "id": 2608269,
+                    "date_unix": 1664632800,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 0,
+                    "team_b_goals": 2
+                },
+                {
+                    "id": 1277900,
+                    "date_unix": 1645213500,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 1,
+                    "team_b_goals": 1
+                },
+                {
+                    "id": 1277514,
+                    "date_unix": 1628950200,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 1,
+                    "team_b_goals": 0
+                },
+                {
+                    "id": 453688,
+                    "date_unix": 1549724400,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 1,
+                    "team_b_goals": 1
+                },
+                {
+                    "id": 453390,
+                    "date_unix": 1535810400,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 1,
+                    "team_b_goals": 0
+                },
+                {
+                    "id": 469821,
+                    "date_unix": 1534272300,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 3,
+                    "team_b_goals": 1
+                },
+                {
+                    "id": 51291,
+                    "date_unix": 1523714400,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 0,
+                    "team_b_goals": 0
+                },
+                {
+                    "id": 51012,
+                    "date_unix": 1511622000,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 1,
+                    "team_b_goals": 3
+                },
+                {
+                    "id": 6729,
+                    "date_unix": 1491660000,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 3,
+                    "team_b_goals": 2
+                },
+                {
+                    "id": 6511,
+                    "date_unix": 1482764400,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 3,
+                    "team_b_goals": 2
+                },
+                {
+                    "id": 8471,
+                    "date_unix": 1426345200,
+                    "team_a_id": 212,
+                    "team_b_id": 221,
+                    "team_a_goals": 1,
+                    "team_b_goals": 2
+                },
+                {
+                    "id": 8291,
+                    "date_unix": 1419087600,
+                    "team_a_id": 221,
+                    "team_b_id": 212,
+                    "team_a_goals": 1,
+                    "team_b_goals": 2
+                }
+            ]
+        },
+        "tv_stations": [
+            "Bet365",
+            "Sky Ultra HD",
+            "SKY GO Extra",
+            "Sky Sports Main Event",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN SPORTS CONNECT",
+            "beIN Sports MAX 4",
+            "beIN Sports Connect New Zealand",
+            "Sport TV1",
+            "Sport TV Multiscreen",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "TOD",
+            "Sky Sports+"
+        ],
+        "gpt_en": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: incomplete.\n  Odds: Rotherham 2.90 | Draw 3.19 | Wigan 2.37\n\n  Key context\n  \n    Home edge: Rotherham at home win rate 67%; Wigan away win rate 20%.\n    xG snapshot: Rotherham home xG 1.48; Wigan away xG 1.25; head-to-head average xG around 1.95.\n    Goal timing: baseline shows goals in most matches; totals skew to low but not zero.\n    Goal caps: Under 3.5 goals has an average 100% prior, suggesting a tight affair this time as well.\n    BTTS: Yes 1.91 vs No 1.80 \u2014 near 50\/50 with a slight Yes tilt.\n    Corners: average around 9.5 per match; neither side dominates, though there\u2019s room for a dozen corners in a close game.\n  \n\n  Predictions\n  \n    Overall: tight, low-to-mid scoring. Likely 1-1 or 1-0, with a strong chance of staying under 3.5 goals.\n    Market read: Wigan slightly favored by odds, but home form and the 100% Under 3.5 history keep this balanced. Double Chance (Rotherham Win or Draw) offers safety at 1.33.\n  \n\n  Betting angles\n  \n    Primary: Double Chance \u2014 Rotherham Win or Draw (1.33).\n    Secondary: Under 3.5 goals (1.22).\n    Alternative: BTTS Yes (1.91) if you expect both sides to breach the defence.\n  \n",
+        "gpt_int": {
+            "es": "An\u00e1lisis r\u00e1pido de apuestas: Rotherham United vs Wigan Athletic (GW5, 2025\/2026)\nLugar: AESSEAL New York Stadium\n\nContexto clave\n- Rotherham en casa: 67% de victorias en casa (fuerte respaldo local). En ataque y defensa en casa, xG a favor 1.48 y xG en contra 1.54; su dominio no es brutal, pero es consistente.\n- Wigan como visitante: victorias fuera solo 20%, xG a favor 1.25 y en contra 1.14; muestran m\u00e1s vulnerabilidad lejos de casa.\n- Tendencias de goles: promedio hist\u00f3rico entre ambas defensas\/ofensivas es de 2.25 goles por partido. Over 1.5 se cumple en el 75% de los casos; Over 2.5, en torno al 50%.\n\nMercados y se\u00f1ales clave\n- Goles: Over 0.5 goles es casi seguro (1.06). Over 1.5 es muy probable (~75% hist\u00f3rico). Over 2.5 tiene valor relativo (2.25) frente al crecimiento de goles en este choque.\n- BTTS (ambos marcan): Yes en 1.91 vs No en 1.80. Con el promedio de BTTS ~50%, es una apuesta razonable que puede dar valor si agregas un pick de BTTS a tus combinadas.\n- Ganador \/ Doble oportunidad: Rotherham para ganar (2.90) es la opci\u00f3n m\u00e1s atractiva de victoria local. Doble oportunidad \u201cRotherham Win or Draw\u201d a 1.33 ofrece seguridad razonable ante el favoritismo local. Wigan fuera tiene n\u00fameros peores (20% win), por lo que el valor de victoria visitante es menor.\n- Corners: el promedio total de saques de esquina entre ambos equipos es 9.50. Over 7.5 corners se ofrece a 1.32 (alta probabilidad), y Over 9.5 a 1.91. Este tipo de partido, con presi\u00f3n local y transiciones, suele ir hacia varios saques, as\u00ed que el over de 9.5 puede ser una buena cobertura.\n- Clean sheets: Rotherham clean sheets Yes a 3.20, Wigan clean sheets Yes a 2.70. Si buscas un enfoque de \u201cambos marcan\u201d con odds moderados, BTTS puede compensar.\n\nPredicci\u00f3n t\u00e1ctica r\u00e1pida\n- Se espera un partido cerrado con Rotherham empujando en casa y Wigan buscando contraataques. Es razonable anticipar un partido con 2 o 3 goles y un volumen de saques de esquina razonable (por encima de 7.5, probablemente acerc\u00e1ndose a 9\u201311).\n\nConsejos de apuestas (resumen pr\u00e1ctico)\n- Apuesta principal: Rotherham United para ganar (2.90). Respalda el factor casa y el historial de rendimiento en casa.\n- Opci\u00f3n de seguridad: Doble oportunidad \u2013 Rotherham Win o Draw (1.33).\n- ValorBTTS: BTTS Yes (1.91) es una opci\u00f3n razonable para combinadas, dada la probabilidad de goles de ambos.\n- Corners: Over 7.5 corners (1.32) o Over 9.5 corners (1.91) si buscas un valor adicional en mercados de esquina.\n- Si te gustan patrones de marcador, podr\u00edas explorar una combinaci\u00f3n de BTTS Yes con Over 2.5 (ambas cuotas razonables) para cubrir dos escenarios de gol.\n\nNotas r\u00e1pidas\n- Este an\u00e1lisis se apoya en tendencias hist\u00f3ricas y las cuotas presentadas; cambios de alineaci\u00f3n o tempo de juego pueden alterar el resultado real. Mant\u00e9n disciplina de bankroll y utiliza combinadas para cubrir escenarios probables sin sobreexponerte.",
+            "pt": "An\u00e1lise r\u00e1pida de apostas: Rotherham United vs Wigan Athletic (Season 2025\/2026, Jogo 5, AESSEAL New York Stadium)\n\nContexto e condi\u00e7\u00f5es\n- Rotherham joga em casa e tem historicamente bom aproveitamento: 67% de vit\u00f3rias em casa e maior presen\u00e7a ofensiva nesse palco. Sua vantagem de ataque em casa \u00e9 destac\u00e1vel; defesa de casa apresenta n\u00fameros menos favor\u00e1veis que o ataque.\n- Wigan atua fora de casa com desempenho bem mais limitado: apenas 20% de vit\u00f3rias fora, o que eleva o peso da aposta a favor do lado da casa.\n- Expectativa de gols por jogo entre as equipes no hist\u00f3rico pr\u00f3ximo fica em torno de 2 (xG total ~1.95; xG m\u00e9dio de Rotherham em casa ~1.48\/1.54 sofrido contra). M\u00e9dia geral de gols por jogo entre as equipes \u00e9 de ~2.25.\n- Tend\u00eancia de gols: Over 1.5 \u00e9 muito prov\u00e1vel com base no hist\u00f3rico (m\u00e9dia de 75% para 2+ gols em jogos entre as equipes), enquanto Over 2.5 fica mais near de 50% na m\u00e9dia pr\u00e9-jogo.\n- BTTS (ambas as equipes marcam): m\u00e9dia hist\u00f3rica ~50%. Odds sugerem leve equil\u00edbrio entre BTTS Yes (1.91) e BTTS No (1.80).\n\nDados-chave para este confronto\n- Odds: Rotherham win 2.90; Draw 3.19; Wigan win 2.37. O favoritismo puro aparece invertido nas cota\u00e7\u00f5es, mas o contexto de casa favorece Rotherham.\n- Aposta segura (duplo resultado): Win or Draw (Rotherham) 1.33 - prote\u00e7\u00e3o boa para a escolha principal, diante do panorama de casa.\n- Gols: Over 1.5 1.38 \u2013 alta probabilidade de pelo menos dois gols; Under 2.5 1.62 \u2013 vi\u00e9s moderado para menos de 3 gols, alinhado com a m\u00e9dia de 2 gols por jogo.\n- BTTS: BTTS Yes 1.91 vs BTTS No 1.80 \u2013 pequena vantagem para No, mas o cen\u00e1rio de ataques de casa aumenta o risco de ambos marcarem.\n- Cantos: Over 9.5 corners 1.91 \u2013 prov\u00e1vel faixa de 9\u201310 cantos no jogo, alinhado \u00e0 m\u00e9dia de 9.50 cantos entre as equipes.\n\nSugest\u00f5es de apostas (diretas e objetivas)\n1) Aposta principal (mais segura): Duplo Chance \u2013 Rotherham United Win ou Draw a 1.33. Combina com o favoritismo de casa e com a solidez defensiva relativa de Wigan fora de casa. \n2) Gols (linha b\u00e1sica): Over 1.5 gols a 1.38. Alta probabilidade de pelo menos dois gols no confronto.\n3) BTTS (ambas as equipes marcam): BTTS No a 1.80. Se defender bem e explorar contragolpes, jogo pode terminar sem BTTS.\n4) Cantos: Over 9.5 cantos a 1.91. Fluxo de jogo geralmente gera volume de cantos perto dessa linha.\n5) Op\u00e7\u00e3o conservadora de gols: Under 2.5 gols a 1.62. Caso o jogo seja mais contido, essa linha tem valor pela m\u00e9dia hist\u00f3rica de 2 gols.\n\nNotas r\u00e1pidas para leitura r\u00e1pida\n- Favoritismo situacional: vantagem de casa favorece Rotherham, mas as cota\u00e7\u00f5es n\u00e3o refletem um dom\u00ednio claro; use o duplo chance para cobrir essa assimetria.\n- Expectativa de gols: 2 gols no total \u00e9 a linha mais prov\u00e1vel; Over 1.5 \u00e9 quase-friendly, enquanto Under 2.5 \u00e9 vi\u00e1vel para um jogo de flores mais contidas.\n- BTTS \u00e9 ponto de aten\u00e7\u00e3o: a m\u00e9dia \u00e9 50%, mas voc\u00ea tem uma op\u00e7\u00e3o ligeiramente mais barata para No; se esperar jogo com defesas acionadas, BTTS No pode ser \u00fatil.\n- Cantos: linha de 9.5 \u00e9 razo\u00e1vel; apostar em Over pode compensar varia\u00e7\u00f5es de dom\u00ednio.\n\nBoa leitura de jogo e boa aposta. Se quiser, posso adaptar as op\u00e7\u00f5es de acordo com seu perfil de risco (mais conservador, moderado ou agressivo) e o seu or\u00e7amento.",
+            "tr": "Rotherham United vs Wigan Athletic\nSezon: 2025\/2026, Hafta 5, Stadyum: AESSEAL New York Stadium\nMa\u00e7 durumu: \u00d6nizleme (status incomplete)\n\n\u00d6ne \u00e7\u0131kan analizler\n- Ev sahibi avantaj\u0131 g\u00fc\u00e7l\u00fc: Rotherham United evinde kazand\u0131 g\u00f6steriyor (%Win at home: 67%). Ev sahibinin h\u00fccum bask\u0131s\u0131 ve savunmas\u0131n\u0131 olumlu etkileyen xG verileri; evde at\u0131lan gol i\u00e7in ortalama xG about 1.48, kalesinde ise 1.54\u2019a kar\u015f\u0131l\u0131k g\u00f6rece dayan\u0131kl\u0131 bir g\u00f6r\u00fcnt\u00fc sergiliyor.\n- Deplasman zorlu\u011fu: Wigan Athletic\u2019in deplasmandaki galibiyet y\u00fczdesi d\u00fc\u015f\u00fck (yakla\u015f\u0131k %20) ve deplasmanda yenen ma\u00e7larda kay\u0131plar da y\u00fcksek. Deplasmanda kalesine gelen gol ve at\u0131lan gol ortalamalar\u0131 ise Wigan i\u00e7in n\u00f6tr\/orta-\u00fcst bir skor dinami\u011fine i\u015faret ediyor.\n- Gol olas\u0131l\u0131\u011f\u0131 ve BTTS: Kar\u015f\u0131la\u015fmada BTTS (both teams to score) olas\u0131l\u0131\u011f\u0131na ili\u015fkin ge\u00e7mi\u015f e\u011filimler yak\u0131n; BTTS Yes bahisinde 1.91 oran\u0131, BTTS No ise 1.80 oran\u0131nda. Ortalama BTTS oran\u0131 her iki tak\u0131m i\u00e7in yakla\u015f\u0131k %50 civar\u0131nda. Bu ma\u00e7 i\u00e7in de her iki tak\u0131m\u0131n gol bulma ihtimali makul g\u00f6r\u00fcl\u00fcyor.\n- Skor ve gol saatleri: \u0130lk yar\u0131da gol olma ihtimali y\u00fckselebilir; \u00f6nceki verilerde ilk yar\u0131da Over 0.5 gol oran\u0131 y\u00fcksek. Genel olarak ma\u00e7ta 2 gol veya daha fazlas\u0131 ihtimali orta seviyede de\u011ferlendirilebilir.\n- Gole yak\u0131n hedefler ve total gol: Bu ma\u00e7 i\u00e7in toplam gol ortalamas\u0131 (iki tak\u0131m a\u00e7\u0131s\u0131ndan) yakla\u015f\u0131k 2.25 olarak \u00f6ng\u00f6r\u00fcl\u00fcyor. Over 1.5 gol olas\u0131l\u0131\u011f\u0131 y\u00fcksek (yakla\u015f\u0131k %75 civar\u0131nda), Over 2.5 ma\u00e7 i\u00e7in ortalama de\u011fere yak\u0131n bir k\u0131r\u0131lma g\u00f6sterebilir. 2-3 gol aral\u0131\u011f\u0131 m\u00fcmk\u00fcn g\u00f6r\u00fcn\u00fcyor.\n- K\u00f6\u015feler ve m\u00fccadele: Ortalama k\u00f6\u015fe say\u0131s\u0131 ma\u00e7 ba\u015f\u0131na yakla\u015f\u0131k 9.50. \u00d6zellikle 8.5\u20139.5 k\u00f6\u015fe band\u0131nda bahisler cazip g\u00f6r\u00fcnebilir. Wigan, k\u00f6\u015fe say\u0131s\u0131 a\u00e7\u0131s\u0131ndan bazen daha belirgin \u00e7\u0131kabilirken, Rotherham\u2019un kendi k\u00f6\u015fe avantaj\u0131 da dikkate al\u0131nmal\u0131. G\u00fcncel ma\u00e7ta toplam k\u00f6\u015feler i\u00e7in Over 8.5 (1.42) ve Over 9.5 (1.91) se\u00e7enekleri mevcut.\n- Temizlik sayfalar\u0131 (clean sheets): Rotherham i\u00e7in temiz sayfa (clean sheet) olmas\u0131 olas\u0131l\u0131\u011f\u0131 bahis olarak 3.20 iken, Wigan i\u00e7in bu olas\u0131l\u0131k 2.70 civar\u0131nda. Ev sahibi i\u00e7in savunma g\u00fcvenli\u011fi baz\u0131 ma\u00e7larda daha iyi sonu\u00e7 verebiliyor, ancak her iki tak\u0131m i\u00e7in de temiz sayfa s\u00fcrpriz olarak d\u00fc\u015f\u00fcn\u00fclmemeli.\n\n\u0130statistiklerle kar\u015f\u0131la\u015ft\u0131rmal\u0131 notlar (FootyStats verisine g\u00f6re kar\u015f\u0131la\u015ft\u0131rmalar)\n- Rotherham\u2019un evdeki gole katk\u0131s\u0131 ve savunmas\u0131: Evde xG for ~1.48, xG against ~1.54. Bu ma\u00e7ta da benzer bir tempo beklenebilir; ev sahibi bask\u0131s\u0131n\u0131n s\u00fcrmesi muhtemel.\n- Wigan\u2019\u0131n deplasman performans\u0131: Deplasmanda kazanma oran\u0131 d\u00fc\u015f\u00fck (~20%), bu ma\u00e7 i\u00e7in savunma\/kontra kapma durumunda Rotherham\u2019a kar\u015f\u0131 avantaj sa\u011flayabilir.\n- Ortalama toplam gol: Kar\u015f\u0131la\u015fmalar i\u00e7in ortalama toplam gol 2.25 civar\u0131nda; bu ma\u00e7 i\u00e7in de yak\u0131n bir skor sette\u011fi olas\u0131.\n- \u0130lk yar\u0131 gol ihtimali: \u0130lk yar\u0131da gol olma ihtimali y\u00fcksek (100% ge\u00e7mi\u015fe g\u00f6re); bu, oyuncu bahislerinde h\u0131zl\u0131 bir gol aray\u0131\u015f\u0131n\u0131 destekler.\n- K\u00f6\u015fe sava\u015flar\u0131: Ortalama 9.5 k\u00f6\u015fe; bu ma\u00e7ta Over 8.5 k\u00f6\u015fe kesinlikle takip edilebilir.\n\n\u00d6nerilen bahis ve tahminler\n- Ana bahis: Rotherham United Win or Draw (Double Chance) \u2013 1.33\n  Neden: Ev sahibi avantaj\u0131 ve Wigan\u2019\u0131n deplasman performans\u0131n\u0131n zay\u0131fl\u0131\u011f\u0131 bu do\u011frudan \u00e7ifte avantaj\u0131 destekliyor.\n- BTTS (Her iki tak\u0131m da gol atar) \u2013 Yes \u2013 1.91\n  Neden: BTTS ortalamalar\u0131yla uyumlu, her iki taraf da gol bulma potansiyeline sahip olabilir.\n- Toplam gol (Over\/Under): Over 2.5 \u2013 2.25\n  Neden: Hem ev sahibinin bask\u0131s\u0131 hem de deplasman i\u00e7in Wigan\u2019\u0131n savunma\/kontra potansiyeliyle denk bir \u00fc\u00e7lem olu\u015fturabilir; 2+ gol ihtimali iyi g\u00f6r\u00fcn\u00fcyor.\n- K\u00f6\u015fe bahisleri: Over 8.5 K\u00f6\u015fe \u2013 1.42\n  Neden: Ortalama k\u00f6\u015fe say\u0131s\u0131 yak\u0131n; ma\u00e7ta k\u00f6\u015fe yo\u011funlu\u011fu beklenebilir. Daha riskli tercih olarak Over 9.5 (1.91) de de\u011ferlendirilebilir.\n\nNotlar\n- Ma\u00e7 durumu \u00f6n analizdir; ma\u00e7 \u00f6ncesi kadro belirsizlikleri ve oyun plan\u0131 de\u011fi\u015fiklikleri sonucu etkileyebilir.\n- Gol zamanlar\u0131 ve bireysel performanslar bug\u00fcn verilecek resmi kadro ile netle\u015fecektir; ancak ev sahibi avantaj\u0131 ve deplasman zorluklar\u0131 bu analizde \u00f6ne \u00e7\u0131k\u0131yor.\n- Oranlar ve bahis se\u00e7enekleri bahis veren kurulu\u015fa g\u00f6re de\u011fi\u015febilir; tercihlerinizi yaparken g\u00fcncel oranlar\u0131 kontrol edin.",
+            "de": "\n  Rotherham United vs. Wigan Athletic \u2013 AESSEAL New York Stadium, 2025\/26. Status: unvollst\u00e4ndig.\n  Quoten: Rotherham 2,90 | Unentschieden 3,19 | Wigan 2,37\n\n  Schl\u00fcsselkontext\n  \n    Heimvorteil: Rotherhams Heimsiegquote 67 %; Wigans Ausw\u00e4rtssiegquote 20 %.\n    xG-Schnappschuss: Rotherham Heim-xG 1,48; Wigan Ausw\u00e4rts-xG 1,25; durchschnittlicher xG-Vergleich etwa 1,95.\n    Torzeitpunkt: Die Basislinie zeigt Tore in den meisten Spielen; die Gesamtzahlen tendieren nach unten, sind aber nicht auf Null.\n    Torbegrenzung: Bei unter 3,5 Toren liegt der Durchschnitt bei 100 %, was auch dieses Mal auf eine knappe Angelegenheit schlie\u00dfen l\u00e4sst.\n    BTTS: Ja 1,91 vs. Nein 1,80 \u2013 fast 50\/50 mit einer leichten Tendenz zu Ja.\n    Ecken: Durchschnittlich etwa 9,5 pro Spiel; keine der beiden Seiten dominiert, obwohl in einem knappen Spiel Raum f\u00fcr ein Dutzend Ecken ist.\n  \n\n  Vorhersagen\n  \n    Insgesamt: knapp, niedrige bis mittlere Torquote. Wahrscheinlich 1:1 oder 1:0, mit einer guten Chance, unter 3,5 Toren zu bleiben.\n    Marktanalyse: Wigan ist den Quoten zufolge leicht favorisiert, aber die Heimform und die 100%ige Unter-3,5-Historie sorgen f\u00fcr ein ausgeglichenes Ergebnis. Doppelte Chance (Sieg oder Unentschieden bei Rotherham) bietet Sicherheit bei 1,33.\n  \n\n  Wettwinkel\n  \n    Prim\u00e4r: Doppelte Chance \u2013 Sieg oder Unentschieden von Rotherham (1,33).\n    Sekund\u00e4r: Unter 3,5 Tore (1,22).\n    Alternative: BTTS Ja (1,91), wenn Sie erwarten, dass beide Seiten die Verteidigung durchbrechen.\n  \n",
+            "fr": "\n  Rotherham United contre Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Statut&nbsp;: incomplet.\n  Cotes&nbsp;: Rotherham 2,90 | Nul 3,19 | Wigan 2,37\n\n  Contexte cl\u00e9\n  \n    Avantage \u00e0 domicile : Rotherham \u00e0 domicile avec un taux de victoire de 67 % ; Wigan \u00e0 l'ext\u00e9rieur avec un taux de victoire de 20 %.\n    Instantan\u00e9 xG : Rotherham \u00e0 domicile xG 1,48 ; Wigan \u00e0 l'ext\u00e9rieur xG 1,25 ; moyenne xG en face \u00e0 face autour de 1,95.\n    Moment des buts : la ligne de base montre des buts dans la plupart des matchs ; les totaux sont faibles mais pas nuls.\n    Nombre de buts marqu\u00e9s : Moins de 3,5 buts ont une moyenne de 100 %, ce qui sugg\u00e8re une rencontre serr\u00e9e cette fois-ci \u00e9galement.\n    BTTS : Oui 1,91 contre Non 1,80 \u2014 pr\u00e8s de 50\/50 avec une l\u00e9g\u00e8re inclinaison pour Oui.\n    Corners : en moyenne environ 9,5 par match ; aucune des deux \u00e9quipes ne domine, m\u00eame s'il y a de la place pour une douzaine de corners dans un match serr\u00e9.\n  \n\n  Pr\u00e9dictions\n  \n    Globalement&nbsp;: un score serr\u00e9, faible \u00e0 moyen. Probablement 1-1 ou 1-0, avec de fortes chances de rester sous la barre des 3,5 buts.\n    Analyse du march\u00e9&nbsp;: Wigan est l\u00e9g\u00e8rement favoris\u00e9 par les cotes, mais la forme \u00e0 domicile et le taux historique de 100&nbsp;% de moins de 3,5 maintiennent l'\u00e9quilibre. Double Chance (victoire ou match nul de Rotherham) offre une s\u00e9curit\u00e9 \u00e0 1,33.\n  \n\n  Angles de paris\n  \n    Primaire : Double chance \u2014 Rotherham gagne ou fait match nul (1,33).\n    Secondaire : Moins de 3,5 buts (1,22).\n    Alternative : BTTS Oui (1,91) si vous vous attendez \u00e0 ce que les deux parties franchissent la d\u00e9fense.\n  \n",
+            "jp": "\n  \u30ed\u30b6\u30e9\u30e0\u30fb\u30e6\u30ca\u30a4\u30c6\u30c3\u30c9\u5bfe\u30a6\u30a3\u30ac\u30f3\u30fb\u30a2\u30b9\u30ec\u30c6\u30a3\u30c3\u30af \u2014 AESSEAL\u30cb\u30e5\u30fc\u30e8\u30fc\u30af\u30fb\u30b9\u30bf\u30b8\u30a2\u30e0\u30012025\/26\u5e74\u3002\u72b6\u6cc1\uff1a\u672a\u5b8c\u4e86\u3002\n  \u30aa\u30c3\u30ba: \u30ed\u30b6\u30e9\u30e0 2.90 | \u5f15\u304d\u5206\u3051 3.19 | \u30a6\u30a3\u30ac\u30f3 2.37\n\n  \u91cd\u8981\u306a\u30b3\u30f3\u30c6\u30ad\u30b9\u30c8\n  \n    \u30db\u30fc\u30e0\u30a8\u30c3\u30b8\uff1a\u30ed\u30b6\u30e9\u30e0\u306e\u30db\u30fc\u30e0\u52dd\u7387 67%\u3001\u30a6\u30a3\u30ac\u30f3\u306e\u30a2\u30a6\u30a7\u30fc\u52dd\u7387 20%\u3002\n    xG\u30b9\u30ca\u30c3\u30d7\u30b7\u30e7\u30c3\u30c8: \u30ed\u30b6\u30e9\u30e0\u30db\u30fc\u30e0xG 1.48\u3001\u30a6\u30a3\u30ac\u30f3\u30a2\u30a6\u30a7\u30a4xG 1.25\u3001\u5bfe\u6226\u5e73\u5747xG\u7d041.95\u3002\n    \u30b4\u30fc\u30eb\u306e\u30bf\u30a4\u30df\u30f3\u30b0: \u30d9\u30fc\u30b9\u30e9\u30a4\u30f3\u3067\u306f\u307b\u3068\u3093\u3069\u306e\u8a66\u5408\u3067\u30b4\u30fc\u30eb\u304c\u793a\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u5408\u8a08\u306f\u4f4e\u304f\u504f\u3063\u3066\u3044\u307e\u3059\u304c\u3001\u30bc\u30ed\u3067\u306f\u3042\u308a\u307e\u305b\u3093\u3002\n    \u30b4\u30fc\u30eb\u30ad\u30e3\u30c3\u30d7: 3.5 \u30b4\u30fc\u30eb\u672a\u6e80\u306f\u5e73\u5747 100% \u306e\u4e8b\u524d\u78ba\u7387\u3067\u3042\u308a\u3001\u4eca\u56de\u3082\u63a5\u6226\u306b\u306a\u308b\u3053\u3068\u304c\u4e88\u60f3\u3055\u308c\u307e\u3059\u3002\n    BTTS: \u306f\u3044 1.91 \u5bfe \u3044\u3044\u3048 1.80 \u2014 \u308f\u305a\u304b\u306b\u306f\u3044\u304c\u512a\u52e2\u3067\u3059\u304c\u3001\u307b\u307c 50\/50 \u3067\u3059\u3002\n    \u30b3\u30fc\u30ca\u30fc\u30ad\u30c3\u30af: 1\u8a66\u5408\u3042\u305f\u308a\u5e73\u5747\u7d049.5\u56de\u3002\u3069\u3061\u3089\u306e\u30c1\u30fc\u30e0\u3082\u512a\u52e2\u3067\u306f\u306a\u3044\u304c\u3001\u63a5\u6226\u3067\u306f12\u56de\u307b\u3069\u306e\u30b3\u30fc\u30ca\u30fc\u30ad\u30c3\u30af\u304c\u751f\u307e\u308c\u308b\u53ef\u80fd\u6027\u304c\u3042\u308b\u3002\n  \n\n  \u4e88\u6e2c\n  \n    \u5168\u4f53\u7684\u306b\uff1a\u63a5\u6226\u3001\u5f97\u70b9\u306f\u4f4e\uff5e\u4e2d\u7a0b\u5ea6\u30021-1\u304b1-0\u306b\u306a\u308b\u53ef\u80fd\u6027\u304c\u9ad8\u304f\u30013.5\u70b9\u4ee5\u5185\u3067\u7d42\u308f\u308b\u53ef\u80fd\u6027\u304c\u9ad8\u3044\u3002\n    \u5e02\u5834\u306e\u898b\u901a\u3057\uff1a\u30aa\u30c3\u30ba\u3067\u306f\u30a6\u30a3\u30ac\u30f3\u304c\u308f\u305a\u304b\u306b\u6709\u5229\u3060\u304c\u3001\u30db\u30fc\u30e0\u3067\u306e\u6210\u7e3e\u3068\u30a2\u30f3\u30c0\u30fc3.5\u306e100%\u3068\u3044\u3046\u5b9f\u7e3e\u304c\u5747\u8861\u3092\u4fdd\u3064\u3002\u30c0\u30d6\u30eb\u30c1\u30e3\u30f3\u30b9\uff08\u30ed\u30b6\u30e9\u30e0\u306e\u52dd\u5229\u307e\u305f\u306f\u5f15\u304d\u5206\u3051\uff09\u306f1.33\u3067\u5b89\u5168\u570f\u3002\n  \n\n  \u8ced\u3051\u306e\u89d2\u5ea6\n  \n    \u30d7\u30e9\u30a4\u30de\u30ea\u30fc\uff1a\u30c0\u30d6\u30eb\u30c1\u30e3\u30f3\u30b9 - \u30ed\u30b6\u30e9\u30e0\u306e\u52dd\u5229\u307e\u305f\u306f\u5f15\u304d\u5206\u3051\uff081.33\uff09\u3002\n    \u30bb\u30ab\u30f3\u30c0\u30ea\u30fc\uff1a3.5\u30b4\u30fc\u30eb\u672a\u6e80\uff081.22\uff09\u3002\n    \u4ee3\u66ff\u6848: BTTS \u4e21\u30c1\u30fc\u30e0\u304c\u9632\u5fa1\u3092\u7a81\u7834\u3059\u308b\u3068\u4e88\u60f3\u3055\u308c\u308b\u5834\u5408\u306f Yes (1.91)\u3002\n  \n",
+            "it": "\n  Rotherham United contro Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Stato: incompleto.\n  Quote: Rotherham 2.90 | Pareggio 3.19 | Wigan 2.37\n\n  Contesto chiave\n  \n    Vantaggio in casa: percentuale di vittorie in casa del Rotherham 67%; percentuale di vittorie in trasferta del Wigan 20%.\n    Panoramica xG: xG in casa contro il Rotherham 1,48; xG in trasferta contro il Wigan 1,25; xG medio nei confronti diretti intorno a 1,95.\n    Tempi dei gol: la linea di base mostra i gol nella maggior parte delle partite; i totali sono bassi ma non pari a zero.\n    Goal caps: Under 3.5 gol ha una media del 100% precedente, il che suggerisce che anche questa volta sar\u00e0 una partita serrata.\n    BTTS: S\u00ec 1,91 contro No 1,80, quasi 50\/50 con una leggera inclinazione a favore del S\u00ec.\n    Calci d'angolo: in media circa 9,5 a partita; nessuna delle due squadre domina, anche se in una partita combattuta c'\u00e8 spazio per una dozzina di calci d'angolo.\n  \n\n  Previsioni\n  \n    Nel complesso: partita serrata, punteggio medio-basso. Probabile 1-1 o 1-0, con buone probabilit\u00e0 di rimanere sotto i 3,5 gol.\n    Lettura di mercato: il Wigan \u00e8 leggermente favorito dalle quote, ma la prestazione casalinga e la storia del 100% Under 3.5 mantengono la situazione in equilibrio. La doppia chance (Vittoria o Pareggio del Rotherham) offre sicurezza a 1,33.\n  \n\n  Angoli di scommessa\n  \n    Primaria: Doppia Chance \u2014 Vittoria o Pareggio del Rotherham (1.33).\n    Secondario: Meno di 3,5 gol (1,22).\n    Alternativa: BTTS S\u00ec (1.91) se si prevede che entrambe le parti violeranno la difesa.\n  \n",
+            "se": "\n  Rotherham United mot Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: ofullst\u00e4ndig.\n  Odds: Rotherham 2.90 | Oavgjort 3.19 | Wigan 2.37\n\n  Viktig kontext\n  \n    Hemmaf\u00f6rdel: Rotherhams hemmavinstprocent 67 %; Wigans bortavinstprocent 20 %.\n    xG-\u00f6gonblicksbild: Rotherham hemma xG 1,48; Wigan borta xG 1,25; genomsnittligt inb\u00f6rdes m\u00f6ten xG runt 1,95.\n    M\u00e5ltid: baslinjen visar m\u00e5l i de flesta matcher; totalsumman snedvrids mot l\u00e5gt men inte noll.\n    M\u00e5lgr\u00e4nser: Under 3,5 m\u00e5l har ett snitt p\u00e5 100 % tidigare, vilket tyder p\u00e5 en j\u00e4mn match \u00e4ven den h\u00e4r g\u00e5ngen.\n    BTTS: Ja 1,91 vs Nej 1,80 \u2014 n\u00e4ra 50\/50 med en liten Ja-lutning.\n    H\u00f6rnor: i genomsnitt cirka 9,5 per match; ingetdera laget dominerar, \u00e4ven om det finns plats f\u00f6r ett dussin h\u00f6rnor i en j\u00e4mn match.\n  \n\n  F\u00f6ruts\u00e4gelser\n  \n    Sammantaget: j\u00e4mnt, f\u00e5 till medelh\u00f6ga po\u00e4ng. Troligtvis 1-1 eller 1-0, med en stark chans att h\u00e5lla sig under 3,5 m\u00e5l.\n    Marknadstolkning: Wigan \u00e4r n\u00e5got gynnade av oddsen, men hemmaformen och historiken p\u00e5 100 % under 3,5 h\u00e5ller detta balanserat. Dubbelchans (Rotherham-vinst eller oavgjort) erbjuder s\u00e4kerhet till 1,33.\n  \n\n  Spelvinklar\n  \n    Prim\u00e4rt: Dubbelchans \u2014 Rotherham vinst eller oavgjort (1.33).\n    Sekund\u00e4rt: Under 3,5 m\u00e5l (1,22).\n    Alternativ: BTTS Ja (1,91) om du f\u00f6rv\u00e4ntar dig att b\u00e5da sidor ska bryta igenom f\u00f6rsvaret.\n  \n",
+            "ru": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Stav: nedokon\u010den\u00fd.\n  Kurzy: Rotherham 2,90 | Rem\u00edza 3,19 | Wigan 2,37\n\n  K\u013e\u00fa\u010dov\u00fd kontext\n  \n    Dom\u00e1ca v\u00fdhoda: Rotherham v\u00ed\u0165az\u00ed doma 67 %; Wigan v\u00ed\u0165az\u00ed vonku 20 %.\n    Preh\u013ead xG: Rotherham doma xG 1,48; Wigan vonku xG 1,25; priemer xG vo vz\u00e1jomn\u00fdch z\u00e1pasoch okolo 1,95.\n    Na\u010dasovanie g\u00f3lov: z\u00e1kladn\u00e1 l\u00ednia ukazuje g\u00f3ly vo v\u00e4\u010d\u0161ine z\u00e1pasov; celkov\u00e9 s\u00fa\u010dty sa vychy\u013euj\u00fa k n\u00edzkym, ale nie k nule.\n    G\u00f3lov\u00e9 limity: Menej ako 3,5 g\u00f3lu m\u00e1 priemer 100 %, \u010do nazna\u010duje tesn\u00fd z\u00e1pas aj tentoraz.\n    BTTS: \u00c1no 1,91 vs Nie 1,80 \u2014 takmer 50\/50 s miernym n\u00e1klonom k \u00c1no.\n    Rohy: priemerne okolo 9,5 na z\u00e1pas; ani jeden t\u00edm nedominuje, hoci v tesnom z\u00e1pase je priestor na tucet rohov.\n  \n\n  Predpovede\n  \n    Celkovo: tesn\u00fd, s n\u00edzkym a\u017e stredn\u00fdm sk\u00f3re. Pravdepodobn\u00fd v\u00fdsledok 1:1 alebo 1:0, s ve\u013ekou \u0161ancou na menej ako 3,5 g\u00f3lu.\n    Trhov\u00e9 inform\u00e1cie: Wigan mierne favorizovan\u00fd kurzami, ale dom\u00e1ca forma a 100% hist\u00f3ria z\u00e1pasov pod 3,5 udr\u017eiavaj\u00fa t\u00fato situ\u00e1ciu v rovnov\u00e1he. Dvojit\u00e1 \u0161anca (v\u00fdhra Rotherhamu alebo rem\u00edza) pon\u00faka istotu s kurzom 1,33.\n  \n\n  Uhly st\u00e1vok\n  \n    Prim\u00e1rne: Dvojit\u00e1 \u0161anca \u2014 v\u00fdhra alebo rem\u00edza Rotherhamu (1,33).\n    Sekund\u00e1rne: Menej ako 3,5 g\u00f3lu (1,22).\n    Alternat\u00edva: BTTS \u00c1no (1,91), ak o\u010dak\u00e1vate, \u017ee obe strany poru\u0161ia obranu.\n  \n",
+            "kr": "\n  \ub85c\ub354\ub7fc \uc720\ub098\uc774\ud2f0\ub4dc vs \uc704\uac74 \uc560\uc2ac\ub808\ud2f1 \u2014 AESSEAL \ub274\uc695 \uc2a4\ud0c0\ub514\uc6c0, 2025\/26. \uc0c1\ud0dc: \ubbf8\uc644\ub8cc.\n  \ubc30\ub2f9\ub960: \ub85c\ub354\ub7fc 2.90 | \ubb34\uc2b9\ubd80 3.19 | \uc704\uac74 2.37\n\n  \uc8fc\uc694 \ub9e5\ub77d\n  \n    \ud648\ud300 \uc6b0\uc704: \ub85c\ub354\ub7fc\uc758 \ud648 \uc2b9\ub960 67%; \uc704\uac74\uc758 \uc6d0\uc815 \uc2b9\ub960 20%.\n    xG \uc2a4\ub0c5\uc0f7: \ub85c\ub354\ub7fc \ud648 xG 1.48; \uc704\uac74 \uc6d0\uc815 xG 1.25; \uc0c1\ub300\uc804\uc801 \ud3c9\uade0 xG\ub294 1.95 \uc815\ub3c4.\n    \uace8 \ud0c0\uc774\ubc0d: \uae30\uc900\uc120\uc740 \ub300\ubd80\ubd84 \uacbd\uae30\uc5d0\uc11c \uace8\uc744 \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. \ucd1d \ub4dd\uc810\uc740 \ub0ae\uac8c \uce58\uc6b0\uccd0 \uc788\uc9c0\ub9cc 0\uc740 \uc544\ub2d9\ub2c8\ub2e4.\n    \uace8 \uc81c\ud55c: 3.5\uace8 \ubbf8\ub9cc\uc740 \uc774\uc804\uc5d0 \ud3c9\uade0 100%\uc758 \ud655\ub960\ub85c \uc774\ubc88\uc5d0\ub3c4 \uce58\uc5f4\ud55c \uacbd\uae30\uac00 \uc608\uc0c1\ub429\ub2c8\ub2e4.\n    BTTS: \ucc2c\uc131 1.91 \ub300 \ubc18\ub300 1.80 \u2014 \ucc2c\uc131\uc774 \uc57d\uac04 \uc6b0\uc138\ud558\ub098 50\/50\uc5d0 \uac00\uae5d\uc2b5\ub2c8\ub2e4.\n    \ucf54\ub108\ud0a5: \uacbd\uae30\ub2f9 \ud3c9\uade0 9.5\uac1c \uc815\ub3c4\uc785\ub2c8\ub2e4. \uc5b4\ub290 \ucabd\ub3c4 \uc6b0\uc704\ub97c \uc810\ud558\uc9c0 \ubabb\ud558\uc9c0\ub9cc, \uc811\uc804\uc774\ub77c\uba74 12\uac1c \uc815\ub3c4\uc758 \ucf54\ub108\ud0a5\uc774 \ud5c8\uc6a9\ub420 \uc218 \uc788\uc2b5\ub2c8\ub2e4.\n  \n\n  \uc608\uce21\n  \n    \uc804\ubc18\uc801\uc73c\ub85c: \ud0c0\uc774\ud2b8\ud558\uace0, \ub4dd\uc810\uc740 \uc911\uac04\uc5d0\uc11c \ub0ae\uc74c. 1-1 \ub610\ub294 1-0\uc73c\ub85c \ub05d\ub0a0 \uac00\ub2a5\uc131\uc774 \ub192\uc73c\uba70, 3.5\uace8 \uc774\ud558\ub85c \uc720\uc9c0\ub420 \uac00\ub2a5\uc131\uc774 \ub192\uc2b5\ub2c8\ub2e4.\n    \uc2dc\uc7a5 \ubd84\uc11d: \uc704\uac74\uc774 \ubc30\ub2f9\ub960\uc5d0\uc11c \uc57d\uac04 \uc6b0\uc138\ub97c \uc810\ud558\uace0 \uc788\uc9c0\ub9cc, \ud648 \uacbd\uae30 \uc131\uc801\uacfc 100% \uc5b8\ub354 3.5\uc758 \uc804\uc801\uc744 \uace0\ub824\ud558\uba74 \uade0\ud615\uc774 \uc720\uc9c0\ub429\ub2c8\ub2e4. \ub354\ube14 \ucc2c\uc2a4(\ub85c\ub354\ub7fc \uc2b9\/\ubb34\uc2b9\ubd80)\ub294 1.33\uc73c\ub85c \uc548\uc815\uc801\uc778 \ubc30\ub2f9\uc744 \uc81c\uacf5\ud569\ub2c8\ub2e4.\n  \n\n  \ubca0\ud305 \uac01\ub3c4\n  \n    1\ucc28: \ub354\ube14 \ucc2c\uc2a4 - \ub85c\ub354\ub7fc \uc2b9\ub9ac \ub610\ub294 \ubb34\uc2b9\ubd80(1.33).\n    2\ucc28: 3.5\uace8 \ubbf8\ub9cc(1.22).\n    \ub300\uc548: \uc591\uce21 \ubaa8\ub450 \ubc29\uc5b4\ub97c \ub6ab\uc744 \uac83\uc73c\ub85c \uc608\uc0c1\ub418\ub294 \uacbd\uc6b0 BTTS \uc608(1.91).\n  \n",
+            "nl": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: niet voltooid.\n  Kansen: Rotherham 2,90 | Gelijkspel 3,19 | Wigan 2,37\n\n  Belangrijke context\n  \n    Thuisvoordeel: Rotherham wint thuis 67%; Wigan wint uit 20%.\n    xG-momentopname: Rotherham thuis xG 1,48; Wigan uit xG 1,25; gemiddelde xG-uitslagen in onderlinge duels rond de 1,95.\n    Doelpuntentiming: de basislijn laat doelpunten zien in de meeste wedstrijden; de totalen zijn laag, maar niet nul.\n    Doelpuntenlimiet: Minder dan 3,5 doelpunten heeft een gemiddelde van 100% vooraf, wat erop duidt dat het ook deze keer spannend werd.\n    BTTS: Ja 1,91 vs. Nee 1,80 \u2014 bijna 50\/50 met een lichte Ja-neiging.\n    Hoekschoppen: gemiddeld 9,5 per wedstrijd. Geen van beide teams is dominant, maar in een spannende wedstrijd is er ruimte voor een tiental hoekschoppen.\n  \n\n  Voorspellingen\n  \n    Algemeen: krappe score, lage tot gemiddelde score. Waarschijnlijk 1-1 of 1-0, met een grote kans om onder de 3,5 doelpunten te blijven.\n    Marktanalyse: Wigan licht favoriet qua quoteringen, maar de thuisvorm en de 100% Under 3.5-geschiedenis houden dit in evenwicht. Dubbele kans (overwinning of gelijkspel bij Rotherham) biedt een safety met 1,33.\n  \n\n  Wedhoeken\n  \n    Primair: Dubbele kans \u2014 Rotherham wint of gelijkspel (1.33).\n    Secundair: Minder dan 3,5 doelpunten (1,22).\n    Alternatief: BTTS Ja (1,91) als u verwacht dat beide partijen de verdediging zullen doorbreken.\n  \n",
+            "dk": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: ufuldst\u00e6ndig.\n  Odds: Rotherham 2,90 | Uafgjort 3,19 | Wigan 2,37\n\n  N\u00f8glekontekst\n  \n    Hjemmebanefordel: Rotherhams sejrsrate p\u00e5 hjemmebane 67%; Wigans sejrsrate p\u00e5 udebane 20%.\n    xG-oversigt: Rotherham hjemme xG 1,48; Wigan ude xG 1,25; gennemsnitlig indbyrdes opg\u00f8r xG omkring 1,95.\n    M\u00e5ltiming: Baseline viser m\u00e5l i de fleste kampe; totaler sk\u00e6vt ned til lavt, men ikke nul.\n    M\u00e5lgr\u00e6nser: Under 3,5 m\u00e5l har et gennemsnit p\u00e5 100% f\u00f8r, hvilket ogs\u00e5 tyder p\u00e5 en t\u00e6t aff\u00e6re denne gang.\n    BTTS: Ja 1,91 vs Nej 1,80 \u2014 n\u00e6sten 50\/50 med en lille Ja-h\u00e6ldning.\n    Hj\u00f8rnespark: gennemsnit omkring 9,5 pr. kamp; ingen af \u200b\u200bholdene dominerer, selvom der er plads til et dusin hj\u00f8rnespark i en t\u00e6t kamp.\n  \n\n  Forudsigelser\n  \n    Samlet set: T\u00e6t, lav til middel scoring. Sandsynligvis 1-1 eller 1-0, med en god chance for at holde sig under 3,5 m\u00e5l.\n    Markedsl\u00e6sning: Wigan er en smule favoriseret af odds, men hjemmebaneformen og historikken med 100% under 3,5 holder dette balanceret. Dobbelt chance (Rotherham sejr eller uafgjort) tilbyder sikkerhed til 1,33.\n  \n\n  Spilvinkler\n  \n    Prim\u00e6r: Dobbelt chance \u2014 Rotherham vinder eller uafgjort (1.33).\n    Sekund\u00e6r: Under 3,5 m\u00e5l (1,22).\n    Alternativ: BTTS Ja (1,91) hvis du forventer, at begge sider bryder igennem forsvaret.\n  \n",
+            "no": "\n  Rotherham United mot Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: ufullstendig.\n  Odds: Rotherham 2,90 | Uavgjort 3,19 | Wigan 2,37\n\n  Viktig kontekst\n  \n    Hjemmefordel: Rotherham seiersrate p\u00e5 hjemmebane 67 %; Wigan seiersrate p\u00e5 bortebane 20 %.\n    xG-oversikt: Rotherham hjemme xG 1,48; Wigan borte xG 1,25; gjennomsnittlig innbyrdes oppgj\u00f8r xG rundt 1,95.\n    M\u00e5ltiming: Baseline viser m\u00e5l i de fleste kampene; totalene er lave, men ikke null.\n    M\u00e5lgrenser: Under 3,5 m\u00e5l har et gjennomsnitt p\u00e5 100 % tidligere, noe som tyder p\u00e5 en jevn aff\u00e6re ogs\u00e5 denne gangen.\n    BTTS: Ja 1,91 vs Nei 1,80 \u2014 nesten 50\/50 med en liten ja-tilt.\n    Cornere: gjennomsnittlig rundt 9,5 per kamp; ingen av lagene dominerer, men det er plass til et dusin cornere i en jevn kamp.\n  \n\n  Forutsigelser\n  \n    Totalt sett: jevnt, lav til middels scoring. Sannsynlig 1-1 eller 1-0, med stor sjanse for \u00e5 holde seg under 3,5 m\u00e5l.\n    Markedsanalyse: Wigan er litt favorisert av odds, men hjemmeformen og historikken med 100 % under 3,5 holder dette balansert. Dobbel sjanse (Rotherham-seier eller uavgjort) gir trygghet til 1,33.\n  \n\n  Spillvinkler\n  \n    Prim\u00e6r: Dobbel sjanse \u2014 Rotherham seier eller uavgjort (1.33).\n    Sekund\u00e6r: Under 3,5 m\u00e5l (1,22).\n    Alternativ: BTTS Ja (1,91) hvis du forventer at begge sider vil bryte gjennom forsvaret.\n  \n",
+            "cz": "\n  Rotherham United vs. Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Stav: nedokon\u010den\u00fd.\n  Kurzy: Rotherham 2,90 | Rem\u00edza 3,19 | Wigan 2,37\n\n  Kl\u00ed\u010dov\u00fd kontext\n  \n    Dom\u00e1c\u00ed v\u00fdhoda: Rotherham vyhr\u00e1v\u00e1 doma 67 %; Wigan vyhr\u00e1v\u00e1 venku 20 %.\n    Sn\u00edmek xG: Rotherham doma xG 1,48; Wigan venku xG 1,25; pr\u016fm\u011br xG ve vz\u00e1jemn\u00fdch z\u00e1pasech kolem 1,95.\n    Na\u010dasov\u00e1n\u00ed g\u00f3l\u016f: z\u00e1kladn\u00ed linie ukazuje g\u00f3ly ve v\u011bt\u0161in\u011b z\u00e1pas\u016f; celkov\u00e9 sou\u010dty se vychyluj\u00ed k n\u00edzk\u00fdm, ale ne k nule.\n    Limity g\u00f3l\u016f: M\u00e9n\u011b ne\u017e 3,5 g\u00f3lu m\u00e1 pr\u016fm\u011brnou \u00fasp\u011b\u0161nost 100 %, co\u017e nazna\u010duje i tentokr\u00e1t t\u011bsn\u00fd z\u00e1pas.\n    BTTS: Ano 1,91 vs Ne 1,80 \u2014 t\u00e9m\u011b\u0159 50\/50 s m\u00edrn\u00fdm n\u00e1klonem k Ano.\n    Rohy: pr\u016fm\u011brn\u011b kolem 9,5 na z\u00e1pas; ani jeden t\u00fdm nedominuje, i kdy\u017e v t\u011bsn\u00e9m z\u00e1pase je prostor pro tucet roh\u016f.\n  \n\n  P\u0159edpov\u011bdi\n  \n    Celkov\u011b: t\u011bsn\u00fd, s n\u00edzk\u00fdm a\u017e st\u0159edn\u00edm sk\u00f3re. Pravd\u011bpodobn\u00fd v\u00fdsledek 1:1 nebo 1:0, s velkou \u0161anc\u00ed na to, \u017ee se udr\u017e\u00edme pod 3,5 g\u00f3ly.\n    Tr\u017en\u00ed informace: Wigan je m\u00edrn\u011b favorizov\u00e1n kurzy, ale dom\u00e1c\u00ed forma a 100% historie s \u00fasp\u011b\u0161nost\u00ed z\u00e1pasu pod 3,5 udr\u017euj\u00ed tuto situaci v rovnov\u00e1ze. Dvojit\u00e1 \u0161ance (v\u00fdhra Rotherhamu nebo rem\u00edza) nab\u00edz\u00ed jistotu s kurzem 1,33.\n  \n\n  S\u00e1zkov\u00e9 \u00fahly\n  \n    Z\u00e1kladn\u00ed kurz: Dvojit\u00e1 \u0161ance \u2014 v\u00fdhra Rotherhamu nebo rem\u00edza (1,33).\n    Sekund\u00e1rn\u00ed: M\u00e9n\u011b ne\u017e 3,5 g\u00f3lu (1,22).\n    Alternativa: BTTS Ano (1,91), pokud o\u010dek\u00e1v\u00e1te, \u017ee ob\u011b strany naru\u0161\u00ed obranu.\n  \n",
+            "gr": "\n  \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc \u0393\u03b9\u03bf\u03c5\u03bd\u03ac\u03b9\u03c4\u03b5\u03bd\u03c4 \u03b5\u03bd\u03b1\u03bd\u03c4\u03af\u03bf\u03bd \u0393\u03bf\u03c5\u03af\u03b3\u03ba\u03b1\u03bd \u0391\u03b8\u03bb\u03ad\u03c4\u03b9\u03ba \u2014 AESSEAL New York Stadium, 2025\/26. \u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7: \u03b7\u03bc\u03b9\u03c4\u03b5\u03bb\u03ae\u03c2.\n  \u0391\u03c0\u03bf\u03b4\u03cc\u03c3\u03b5\u03b9\u03c2: \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc 2.90 | \u0399\u03c3\u03bf\u03c0\u03b1\u03bb\u03af\u03b1 3.19 | \u0393\u03bf\u03c5\u03af\u03b3\u03ba\u03b1\u03bd 2.37\n\n  \u0392\u03b1\u03c3\u03b9\u03ba\u03cc \u03c0\u03bb\u03b1\u03af\u03c3\u03b9\u03bf\n  \n    \u03a0\u03bb\u03b5\u03bf\u03bd\u03ad\u03ba\u03c4\u03b7\u03bc\u03b1 \u03b5\u03bd\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2: \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc \u03c0\u03bf\u03c3\u03bf\u03c3\u03c4\u03cc \u03bd\u03b9\u03ba\u03ce\u03bd \u03b5\u03bd\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2 67%\u00b7 \u0393\u03bf\u03c5\u03af\u03b3\u03ba\u03b1\u03bd \u03c0\u03bf\u03c3\u03bf\u03c3\u03c4\u03cc \u03bd\u03b9\u03ba\u03ce\u03bd \u03b5\u03ba\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2 20%.\n    \u03a3\u03c4\u03b9\u03b3\u03bc\u03b9\u03cc\u03c4\u03c5\u03c0\u03bf xG: \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc \u03b5\u03bd\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2 xG 1.48\u00b7 \u0393\u03bf\u03c5\u03af\u03b3\u03ba\u03b1\u03bd \u03b5\u03ba\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2 xG 1.25\u00b7 \u03bc\u03ad\u03c3\u03bf\u03c2 \u03cc\u03c1\u03bf\u03c2 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03c4\u03c9\u03bd \u03b4\u03cd\u03bf \u03bf\u03bc\u03ac\u03b4\u03c9\u03bd xG \u03c0\u03b5\u03c1\u03af\u03c0\u03bf\u03c5 1.95.\n    \u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03b5\u03c0\u03af\u03c4\u03b5\u03c5\u03be\u03b7\u03c2 \u03b3\u03ba\u03bf\u03bb: \u03b7 \u03b2\u03b1\u03c3\u03b9\u03ba\u03ae \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae \u03b4\u03b5\u03af\u03c7\u03bd\u03b5\u03b9 \u03b3\u03ba\u03bf\u03bb \u03c3\u03c4\u03bf\u03c5\u03c2 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03bf\u03c5\u03c2 \u03b1\u03b3\u03ce\u03bd\u03b5\u03c2. \u03a4\u03b1 \u03c3\u03cd\u03bd\u03bf\u03bb\u03b1 \u03ba\u03c5\u03bc\u03b1\u03af\u03bd\u03bf\u03bd\u03c4\u03b1\u03b9 \u03c0\u03c1\u03bf\u03c2 \u03c4\u03b1 \u03c7\u03b1\u03bc\u03b7\u03bb\u03ac \u03b1\u03bb\u03bb\u03ac \u03cc\u03c7\u03b9 \u03c3\u03c4\u03bf \u03bc\u03b7\u03b4\u03ad\u03bd.\n    \u038c\u03c1\u03b9\u03b1 \u03b3\u03ba\u03bf\u03bb: \u03a4\u03bf \u03ba\u03ac\u03c4\u03c9 \u03b1\u03c0\u03cc 3,5 \u03b3\u03ba\u03bf\u03bb \u03ad\u03c7\u03b5\u03b9 \u03bc\u03ad\u03c3\u03bf \u03cc\u03c1\u03bf 100% \u03c3\u03c4\u03bf \u03c0\u03b1\u03c1\u03b5\u03bb\u03b8\u03cc\u03bd, \u03b3\u03b5\u03b3\u03bf\u03bd\u03cc\u03c2 \u03c0\u03bf\u03c5 \u03c5\u03c0\u03bf\u03b4\u03b7\u03bb\u03ce\u03bd\u03b5\u03b9 \u03bc\u03b9\u03b1 \u03b4\u03cd\u03c3\u03ba\u03bf\u03bb\u03b7 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03ba\u03b1\u03b9 \u03b1\u03c5\u03c4\u03ae \u03c4\u03b7 \u03c6\u03bf\u03c1\u03ac.\n    BTTS: \u039d\u03b1\u03b9 1,91 \u03ad\u03bd\u03b1\u03bd\u03c4\u03b9 \u038c\u03c7\u03b9 1,80 \u2014 \u03ba\u03bf\u03bd\u03c4\u03ac \u03c3\u03c4\u03bf 50\/50 \u03bc\u03b5 \u03bc\u03b9\u03b1 \u03b5\u03bb\u03b1\u03c6\u03c1\u03b9\u03ac \u03ba\u03bb\u03af\u03c3\u03b7 \u039d\u03b1\u03b9.\n    \u039a\u03cc\u03c1\u03bd\u03b5\u03c1: \u03bc\u03ad\u03c3\u03bf\u03c2 \u03cc\u03c1\u03bf\u03c2 \u03c0\u03b5\u03c1\u03af\u03c0\u03bf\u03c5 9,5 \u03b1\u03bd\u03ac \u03b1\u03b3\u03ce\u03bd\u03b1. \u039a\u03b1\u03bc\u03af\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1 \u03b4\u03b5\u03bd \u03ba\u03c5\u03c1\u03b9\u03b1\u03c1\u03c7\u03b5\u03af, \u03b1\u03bd \u03ba\u03b1\u03b9 \u03c5\u03c0\u03ac\u03c1\u03c7\u03b5\u03b9 \u03c7\u03ce\u03c1\u03bf\u03c2 \u03b3\u03b9\u03b1 \u03b4\u03ce\u03b4\u03b5\u03ba\u03b1 \u03ba\u03cc\u03c1\u03bd\u03b5\u03c1 \u03c3\u03b5 \u03ad\u03bd\u03b1 \u03ba\u03bb\u03b5\u03b9\u03c3\u03c4\u03cc \u03c0\u03b1\u03b9\u03c7\u03bd\u03af\u03b4\u03b9.\n  \n\n  \u03a0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c8\u03b5\u03b9\u03c2\n  \n    \u03a3\u03c5\u03bd\u03bf\u03bb\u03b9\u03ba\u03ac: \u03ba\u03bb\u03b5\u03b9\u03c3\u03c4\u03cc \u03c3\u03ba\u03bf\u03c1\u03ac\u03c1\u03b9\u03c3\u03bc\u03b1, \u03bc\u03b5 \u03c7\u03b1\u03bc\u03b7\u03bb\u03cc \u03ad\u03c9\u03c2 \u03bc\u03b5\u03c3\u03b1\u03af\u03bf \u03c3\u03ba\u03bf\u03c1\u03ac\u03c1\u03b9\u03c3\u03bc\u03b1. \u03a0\u03b9\u03b8\u03b1\u03bd\u03cc 1-1 \u03ae 1-0, \u03bc\u03b5 \u03bc\u03b5\u03b3\u03ac\u03bb\u03b5\u03c2 \u03c0\u03b9\u03b8\u03b1\u03bd\u03cc\u03c4\u03b7\u03c4\u03b5\u03c2 \u03bd\u03b1 \u03c0\u03b1\u03c1\u03b1\u03bc\u03b5\u03af\u03bd\u03b5\u03b9 \u03ba\u03ac\u03c4\u03c9 \u03b1\u03c0\u03cc \u03c4\u03b1 3,5 \u03b3\u03ba\u03bf\u03bb.\n    \u0391\u03bd\u03ac\u03b3\u03bd\u03c9\u03c3\u03b7 \u03b1\u03b3\u03bf\u03c1\u03ac\u03c2: \u0397 \u0393\u03bf\u03c5\u03af\u03b3\u03ba\u03b1\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03bb\u03b1\u03c6\u03c1\u03ce\u03c2 \u03c6\u03b1\u03b2\u03bf\u03c1\u03af \u03bc\u03b5 \u03b2\u03ac\u03c3\u03b7 \u03c4\u03b9\u03c2 \u03b1\u03c0\u03bf\u03b4\u03cc\u03c3\u03b5\u03b9\u03c2, \u03b1\u03bb\u03bb\u03ac \u03b7 \u03b5\u03bd\u03c4\u03cc\u03c2 \u03ad\u03b4\u03c1\u03b1\u03c2 \u03c6\u03cc\u03c1\u03bc\u03b1 \u03ba\u03b1\u03b9 \u03c4\u03bf \u03b9\u03c3\u03c4\u03bf\u03c1\u03b9\u03ba\u03cc 100% Under 3.5 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03bf\u03cd\u03bd \u03c4\u03b7\u03bd \u03b9\u03c3\u03bf\u03c1\u03c1\u03bf\u03c0\u03af\u03b1. \u0397 \u0394\u03b9\u03c0\u03bb\u03ae \u0395\u03c5\u03ba\u03b1\u03b9\u03c1\u03af\u03b1 (\u039d\u03af\u03ba\u03b7 \u03ae \u0399\u03c3\u03bf\u03c0\u03b1\u03bb\u03af\u03b1 \u03c4\u03b7\u03c2 \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc) \u03c0\u03c1\u03bf\u03c3\u03c6\u03ad\u03c1\u03b5\u03b9 \u03b1\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1 \u03c3\u03c4\u03bf 1.33.\n  \n\n  \u0393\u03c9\u03bd\u03af\u03b5\u03c2 \u03c3\u03c4\u03bf\u03b9\u03c7\u03b7\u03bc\u03b1\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd\n  \n    \u039a\u03cd\u03c1\u03b9\u03b1: \u0394\u03b9\u03c0\u03bb\u03ae \u0395\u03c5\u03ba\u03b1\u03b9\u03c1\u03af\u03b1 \u2014 \u039d\u03af\u03ba\u03b7 \u03ae \u0399\u03c3\u03bf\u03c0\u03b1\u03bb\u03af\u03b1 \u03c4\u03b7\u03c2 \u03a1\u03cc\u03b4\u03b5\u03c1\u03b1\u03bc (1.33).\n    \u0394\u03b5\u03c5\u03c4\u03b5\u03c1\u03b5\u03cd\u03bf\u03c5\u03c3\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1: \u039a\u03ac\u03c4\u03c9 \u03b1\u03c0\u03cc 3,5 \u03b3\u03ba\u03bf\u03bb (1,22).\n    \u0395\u03bd\u03b1\u03bb\u03bb\u03b1\u03ba\u03c4\u03b9\u03ba\u03ae: BTTS \u039d\u03b1\u03b9 (1.91) \u03b1\u03bd \u03b1\u03bd\u03b1\u03bc\u03ad\u03bd\u03b5\u03c4\u03b5 \u03cc\u03c4\u03b9 \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03b4\u03cd\u03bf \u03c0\u03bb\u03b5\u03c5\u03c1\u03ad\u03c2 \u03b8\u03b1 \u03c0\u03b1\u03c1\u03b1\u03b2\u03b9\u03ac\u03c3\u03bf\u03c5\u03bd \u03c4\u03b7\u03bd \u03ac\u03bc\u03c5\u03bd\u03b1.\n  \n",
+            "pl": "\n  Rotherham United kontra Wigan Athletic \u2014 Stadion AESSEAL w Nowym Jorku, 2025\/26. Status: nieuko\u0144czony.\n  Kursy: Rotherham 2,90 | Remis 3,19 | Wigan 2,37\n\n  Kluczowy kontekst\n  \n    Przewaga gospodarzy: Rotherham wygrywa u siebie 67%, Wigan wygrywa na wyje\u017adzie 20%.\n    Podsumowanie xG: Rotherham xG u siebie 1,48; Wigan xG na wyje\u017adzie 1,25; \u015brednia xG w bezpo\u015brednich spotkaniach oko\u0142o 1,95.\n    Czas strzelenia gola: dane bazowe pokazuj\u0105 gole w wi\u0119kszo\u015bci mecz\u00f3w; wyniki s\u0105 zani\u017cone, ale nie zerowe.\n    Limit bramek: Poni\u017cej 3,5 bramki ma \u015bredni\u0105 100%, co sugeruje, \u017ce tym razem spotkanie b\u0119dzie wyr\u00f3wnane.\n    BTTS: Tak 1,91 vs Nie 1,80 \u2014 prawie 50\/50 z lekk\u0105 przewag\u0105 na Tak.\n    Rzuty ro\u017cne: \u015brednio oko\u0142o 9,5 na mecz; \u017cadna ze stron nie ma przewagi, cho\u0107 w zaci\u0119tym meczu jest miejsce na kilkana\u015bcie rzut\u00f3w ro\u017cnych.\n  \n\n  Prognozy\n  \n    Og\u00f3lnie: zaci\u0119ty mecz, niski lub \u015bredni wynik. Prawdopodobny wynik 1:1 lub 1:0, z du\u017c\u0105 szans\u0105 na wynik poni\u017cej 3,5 gola.\n    Kurs na Wigan: Wigan jest nieznacznie faworytem, ale forma u siebie i historia 100% poni\u017cej 3,5 utrzymuj\u0105 r\u00f3wnowag\u0119. Podw\u00f3jna szansa (wygrana lub remis Rotherham) daje bezpiecze\u0144stwo przy kursie 1,33.\n  \n\n  K\u0105ty zak\u0142ad\u00f3w\n  \n    Pierwszorz\u0119dna: Podw\u00f3jna szansa \u2014 wygrana lub remis Rotherham (1,33).\n    Drugorz\u0119dne: Poni\u017cej 3,5 goli (1,22).\n    Alternatywa: BTTS Tak (1.91), je\u015bli spodziewasz si\u0119, \u017ce obie strony prze\u0142ami\u0105 obron\u0119.\n  \n",
+            "ro": "\n  Rotherham United vs Wigan Athletic \u2014 Stadionul AESSEAL New York, 2025\/26. Status: incomplet.\n  Cote: Rotherham 2.90 | Egal 3.19 | Wigan 2.37\n\n  Context cheie\n  \n    Avantajul echipei gazd\u0103: rata de victorie pe teren propriu a echipei Rotherham este de 67%; rata de victorie \u00een deplasare a echipei Wigan este de 20%.\n    Instantaneu xG: Rotherham acas\u0103 xG 1,48; Wigan \u00een deplasare xG 1,25; media xG la meciurile directe \u00een jur de 1,95.\n    Momentul marcajului: valoarea de referin\u021b\u0103 arat\u0103 goluri \u00een majoritatea meciurilor; totalurile sunt mici, dar nu zero.\n    Limite de goluri: Sub 3,5 goluri, se \u00eenscrie o medie de 100% \u00een meciurile anterioare, ceea ce sugereaz\u0103 \u0219i de data aceasta o confruntare str\u00e2ns\u0103.\n    BTTS: Da 1,91 vs Nu 1,80 \u2014 aproape 50\/50 cu o u\u0219oar\u0103 \u00eenclina\u021bie pentru Da.\n    Cornere: o medie de aproximativ 9,5 pe meci; niciuna dintre echipe nu domin\u0103, de\u0219i exist\u0103 loc pentru o duzin\u0103 de cornere \u00eentr-un meci str\u00e2ns.\n  \n\n  Predic\u021bii\n  \n    Per total: scor str\u00e2ns, scor mediu spre mic. Probabil 1-1 sau 1-0, cu \u0219anse mari de a r\u0103m\u00e2ne sub 3,5 goluri.\n    Indicator de pia\u021b\u0103: Wigan u\u0219or favorizat\u0103 de cote, dar forma de acas\u0103 \u0219i istoricul de 100% sub 3,5 men\u021bin echilibrul. \u0218ans\u0103 dubl\u0103 (victorie sau egalitate Rotherham) ofer\u0103 siguran\u021b\u0103 la 1,33.\n  \n\n  Unghiuri de pariere\n  \n    Principal: \u0218ans\u0103 dubl\u0103 \u2014 Rotherham c\u00e2\u0219tig\u0103 sau egaleaz\u0103 (1.33).\n    Secundar: Sub 3,5 goluri (1,22).\n    Alternativ\u0103: BTTS Da (1,91) dac\u0103 v\u0103 a\u0219tepta\u021bi ca ambele p\u0103r\u021bi s\u0103 \u00eencalce ap\u0103rarea.\n  \n",
+            "id": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Status: belum selesai.\n  Peluang: Rotherham 2,90 | Seri 3,19 | Wigan 2,37\n\n  Konteks utama\n  \n    Keunggulan kandang: Rasio kemenangan kandang Rotherham 67%; rasio kemenangan tandang Wigan 20%.\n    Ringkasan xG: xG kandang Rotherham 1,48; xG tandang Wigan 1,25; rata-rata xG head-to-head sekitar 1,95.\n    Waktu gol: garis dasar menunjukkan gol di sebagian besar pertandingan; totalnya cenderung rendah tetapi tidak nol.\n    Batas gol: Di bawah 3,5 gol memiliki rata-rata sebelumnya 100%, yang menunjukkan pertandingan akan ketat kali ini juga.\n    BTTS: Ya 1,91 vs Tidak 1,80 \u2014 mendekati 50\/50 dengan sedikit kecenderungan Ya.\n    Tendangan sudut: rata-rata sekitar 9,5 per pertandingan; tidak ada pihak yang mendominasi, meskipun ada ruang untuk selusin tendangan sudut dalam pertandingan yang ketat.\n  \n\n  Prediksi\n  \n    Secara keseluruhan: skor ketat, rendah hingga menengah. Kemungkinan 1-1 atau 1-0, dengan peluang besar untuk tetap di bawah 3,5 gol.\n    Prediksi pasar: Wigan sedikit diunggulkan berdasarkan odds, tetapi performa kandang dan riwayat 100% Under 3,5 membuat taruhan ini tetap seimbang. Double Chance (Rotherham Menang atau Seri) menawarkan keamanan di 1,33.\n  \n\n  Sudut taruhan\n  \n    Utama: Peluang Ganda \u2014 Rotherham Menang atau Seri (1.33).\n    Sekunder: Di bawah 3,5 gol (1,22).\n    Alternatif: BTTS Ya (1.91) jika Anda memperkirakan kedua belah pihak akan menembus pertahanan.\n  \n",
+            "hr": "\n  Rotherham United protiv Wigan Athletica \u2014 AESSEAL New York Stadium, 2025.\/26. Status: nepotpun.\n  Kvote: Rotherham 2.90 | Nerije\u0161eno 3.19 | Wigan 2.37\n\n  Klju\u010dni kontekst\n  \n    Prednost doma\u0107eg tima: Rotherham kod ku\u0107e ima postotak pobjeda 67%; Wigan u gostima ima postotak pobjeda 20%.\n    Kratak pregled xG-a: Rotherham kod ku\u0107e xG 1.48; Wigan u gostima xG 1.25; prosjek xG-ova u me\u0111usobnim susretima oko 1.95.\n    Vrijeme postizanja golova: po\u010detna vrijednost pokazuje golove u ve\u0107ini utakmica; ukupni brojevi su niski, ali ne i nuli.\n    Gornja granica golova: Ispod 3,5 gola ima prosjek od 100%, \u0161to sugerira i ovaj put tijesnu utakmicu.\n    BTTS: Da 1,91 vs Ne 1,80 \u2014 blizu 50\/50 s blagim nagibom prema Da.\n    Korneri: u prosjeku oko 9,5 po utakmici; nijedna strana ne dominira, iako ima mjesta za dvanaest kornera u tijesnoj utakmici.\n  \n\n  Predvi\u0111anja\n  \n    Ukupno: tijesno, s niskim do srednjim brojem postignutih golova. Vjerojatno 1-1 ili 1-0, s velikom vjerojatno\u0161\u0107u da ostanemo ispod 3,5 gola.\n    Tr\u017ei\u0161na statistika: Wigan je blago favoriziran kvotama, ali doma\u0107a forma i povijest od 100% ispod 3.5 odr\u017eavaju ovu ravnote\u017eu. Dvostruka \u0161ansa (pobjeda Rotherhama ili nerije\u0161eno) nudi sigurnost s kvotom 1.33.\n  \n\n  Kutovi kla\u0111enja\n  \n    Primarno: Dvostruka \u0161ansa \u2014 pobjeda Rotherhama ili nerije\u0161eno (1.33).\n    Sekundarno: Ispod 3,5 golova (1,22).\n    Alternativa: BTTS Da (1.91) ako o\u010dekujete da \u0107e obje strane probiti obranu.\n  \n",
+            "th": "\n  Rotherham United \u0e1e\u0e1a Wigan Athletic \u2014 AESSEAL \u0e2a\u0e19\u0e32\u0e21\u0e01\u0e35\u0e2c\u0e32\u0e19\u0e34\u0e27\u0e22\u0e2d\u0e23\u0e4c\u0e01 \u0e24\u0e14\u0e39\u0e01\u0e32\u0e25 2025\/26 \u0e2a\u0e16\u0e32\u0e19\u0e30: \u0e44\u0e21\u0e48\u0e2a\u0e21\u0e1a\u0e39\u0e23\u0e13\u0e4c\n  \u0e2d\u0e31\u0e15\u0e23\u0e32\u0e15\u0e48\u0e2d\u0e23\u0e2d\u0e07: \u0e23\u0e47\u0e2d\u0e15\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e41\u0e2e\u0e21 2.90 | \u0e40\u0e2a\u0e21\u0e2d 3.19 | \u0e27\u0e35\u0e41\u0e01\u0e19 2.37\n\n  \u0e1a\u0e23\u0e34\u0e1a\u0e17\u0e2a\u0e33\u0e04\u0e31\u0e0d\n  \n    \u0e2d\u0e31\u0e15\u0e23\u0e32\u0e44\u0e14\u0e49\u0e40\u0e1b\u0e23\u0e35\u0e22\u0e1a\u0e40\u0e08\u0e49\u0e32\u0e1a\u0e49\u0e32\u0e19: \u0e23\u0e47\u0e2d\u0e15\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e41\u0e2e\u0e21\u0e0a\u0e19\u0e30\u0e43\u0e19\u0e1a\u0e49\u0e32\u0e19 67%; \u0e2d\u0e31\u0e15\u0e23\u0e32\u0e44\u0e14\u0e49\u0e40\u0e1b\u0e23\u0e35\u0e22\u0e1a\u0e17\u0e35\u0e21\u0e40\u0e22\u0e37\u0e2d\u0e19 \u0e27\u0e35\u0e41\u0e01\u0e19 20%\n    \u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21 xG: \u0e23\u0e47\u0e2d\u0e15\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e41\u0e2e\u0e21\u0e40\u0e25\u0e48\u0e19\u0e43\u0e19\u0e1a\u0e49\u0e32\u0e19 xG 1.48; \u0e27\u0e35\u0e41\u0e01\u0e19\u0e40\u0e25\u0e48\u0e19\u0e19\u0e2d\u0e01\u0e1a\u0e49\u0e32\u0e19 xG 1.25; \u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 xG \u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e1e\u0e1a\u0e01\u0e31\u0e19\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e17\u0e35\u0e21\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 1.95\n    \u0e08\u0e31\u0e07\u0e2b\u0e27\u0e30\u0e01\u0e32\u0e23\u0e17\u0e33\u0e1b\u0e23\u0e30\u0e15\u0e39: \u0e40\u0e2a\u0e49\u0e19\u0e10\u0e32\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e43\u0e19\u0e41\u0e21\u0e15\u0e0a\u0e4c\u0e2a\u0e48\u0e27\u0e19\u0e43\u0e2b\u0e0d\u0e48 \u0e42\u0e14\u0e22\u0e04\u0e30\u0e41\u0e19\u0e19\u0e23\u0e27\u0e21\u0e08\u0e30\u0e40\u0e1a\u0e35\u0e48\u0e22\u0e07\u0e40\u0e1a\u0e19\u0e44\u0e1b\u0e17\u0e32\u0e07\u0e15\u0e48\u0e33\u0e41\u0e15\u0e48\u0e44\u0e21\u0e48\u0e16\u0e36\u0e07\u0e28\u0e39\u0e19\u0e22\u0e4c\n    \u0e08\u0e33\u0e19\u0e27\u0e19\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e17\u0e35\u0e48\u0e17\u0e33\u0e44\u0e14\u0e49: \u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 3.5 \u0e1b\u0e23\u0e30\u0e15\u0e39\u0e21\u0e35\u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 100% \u0e01\u0e48\u0e2d\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49 \u0e0b\u0e36\u0e48\u0e07\u0e1a\u0e48\u0e07\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e40\u0e01\u0e21\u0e19\u0e35\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e17\u0e35\u0e48\u0e2a\u0e39\u0e2a\u0e35\u0e01\u0e31\u0e19\u0e21\u0e32\u0e01\n    BTTS: \u0e43\u0e0a\u0e48 1.91 \u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u0e44\u0e21\u0e48 1.80 \u2014 \u0e43\u0e01\u0e25\u0e49\u0e40\u0e04\u0e35\u0e22\u0e07 50\/50 \u0e42\u0e14\u0e22\u0e21\u0e35\u0e41\u0e19\u0e27\u0e42\u0e19\u0e49\u0e21\u0e44\u0e1b\u0e17\u0e32\u0e07\u0e43\u0e0a\u0e48\u0e40\u0e25\u0e47\u0e01\u0e19\u0e49\u0e2d\u0e22\n    \u0e40\u0e15\u0e30\u0e21\u0e38\u0e21: \u0e40\u0e09\u0e25\u0e35\u0e48\u0e22\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 9.5 \u0e04\u0e23\u0e31\u0e49\u0e07\u0e15\u0e48\u0e2d\u0e41\u0e21\u0e15\u0e0a\u0e4c \u0e44\u0e21\u0e48\u0e21\u0e35\u0e1d\u0e48\u0e32\u0e22\u0e43\u0e14\u0e04\u0e23\u0e2d\u0e07\u0e40\u0e01\u0e21\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e01\u0e27\u0e48\u0e32 \u0e41\u0e21\u0e49\u0e27\u0e48\u0e32\u0e08\u0e30\u0e21\u0e35\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e15\u0e30\u0e21\u0e38\u0e21\u0e01\u0e27\u0e48\u0e32\u0e2a\u0e34\u0e1a\u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e19\u0e40\u0e01\u0e21\u0e17\u0e35\u0e48\u0e2a\u0e39\u0e2a\u0e35\n  \n\n  \u0e01\u0e32\u0e23\u0e17\u0e33\u0e19\u0e32\u0e22\n  \n    \u0e42\u0e14\u0e22\u0e23\u0e27\u0e21: \u0e2a\u0e39\u0e2a\u0e35 \u0e17\u0e33\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e44\u0e14\u0e49\u0e19\u0e49\u0e2d\u0e22\u0e16\u0e36\u0e07\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07 \u0e21\u0e35\u0e42\u0e2d\u0e01\u0e32\u0e2a 1-1 \u0e2b\u0e23\u0e37\u0e2d 1-0 \u0e21\u0e35\u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e2a\u0e39\u0e07\u0e17\u0e35\u0e48\u0e08\u0e30\u0e23\u0e31\u0e01\u0e29\u0e32\u0e2a\u0e01\u0e2d\u0e23\u0e4c\u0e44\u0e27\u0e49\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 3.5 \u0e1b\u0e23\u0e30\u0e15\u0e39\n    \u0e23\u0e32\u0e04\u0e32\u0e15\u0e25\u0e32\u0e14: \u0e27\u0e35\u0e41\u0e01\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e1d\u0e48\u0e32\u0e22\u0e15\u0e48\u0e2d\u0e40\u0e25\u0e47\u0e01\u0e19\u0e49\u0e2d\u0e22\u0e08\u0e32\u0e01\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e15\u0e48\u0e2d\u0e23\u0e2d\u0e07 \u0e41\u0e15\u0e48\u0e1f\u0e2d\u0e23\u0e4c\u0e21\u0e01\u0e32\u0e23\u0e40\u0e25\u0e48\u0e19\u0e43\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e41\u0e25\u0e30\u0e2a\u0e16\u0e34\u0e15\u0e34 100% \u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 3.5 \u0e22\u0e31\u0e07\u0e04\u0e07\u0e23\u0e31\u0e01\u0e29\u0e32\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e21\u0e14\u0e38\u0e25\u0e44\u0e27\u0e49\u0e44\u0e14\u0e49 \u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e2a\u0e2d\u0e07\u0e15\u0e48\u0e2d (\u0e23\u0e2d\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e41\u0e2e\u0e21\u0e0a\u0e19\u0e30\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e2a\u0e21\u0e2d) \u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48 1.33\n  \n\n  \u0e21\u0e38\u0e21\u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e21\u0e1e\u0e31\u0e19\n  \n    \u0e2b\u0e25\u0e31\u0e01: \u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e2a\u0e2d\u0e07\u0e40\u0e17\u0e48\u0e32 \u2014 Rotherham \u0e0a\u0e19\u0e30\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e2a\u0e21\u0e2d (1.33)\n    \u0e23\u0e2d\u0e07: \u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 3.5 \u0e1b\u0e23\u0e30\u0e15\u0e39 (1.22)\n    \u0e17\u0e32\u0e07\u0e40\u0e25\u0e37\u0e2d\u0e01: BTTS \u0e43\u0e0a\u0e48 (1.91) \u0e2b\u0e32\u0e01\u0e04\u0e38\u0e13\u0e04\u0e32\u0e14\u0e2b\u0e27\u0e31\u0e07\u0e27\u0e48\u0e32\u0e17\u0e31\u0e49\u0e07\u0e2a\u0e2d\u0e07\u0e1d\u0e48\u0e32\u0e22\u0e08\u0e30\u0e1d\u0e48\u0e32\u0e41\u0e19\u0e27\u0e23\u0e31\u0e1a\u0e44\u0e14\u0e49\n  \n",
+            "fi": "\n  Rotherham United vs. Wigan Athletic \u2014 AESSEAL New York Stadium, 2025\/26. Tila: keskener\u00e4inen.\n  Kertoimet: Rotherham 2,90 | Tasapeli 3,19 | Wigan 2,37\n\n  Keskeinen konteksti\n  \n    Kotijoukkueen etumatka: Rotherhamin kotivoittoprosentti 67 %; Wiganin vierasvoittoprosentti 20 %.\n    xG-tilanne: Rotherham kotona xG 1,48; Wigan vieraissa xG 1,25; keskim\u00e4\u00e4r\u00e4iset xG:t noin 1,95.\n    Maaliaika: l\u00e4ht\u00f6tilanteessa maalit n\u00e4kyv\u00e4t useimmissa otteluissa; kokonaism\u00e4\u00e4r\u00e4t ovat vinossa matalan, mutta eiv\u00e4t nollan suuntaan.\n    Maalikatot: Alle 3,5 maalin keskim\u00e4\u00e4r\u00e4inen onnistumisprosentti on 100 %, mik\u00e4 viittaa tiukkaan otteluun my\u00f6s t\u00e4ll\u00e4 kertaa.\n    Lyhytkestoiset kertoimet: Kyll\u00e4 1,91 vs. Ei 1,80 \u2014 l\u00e4hell\u00e4 50\/50, hieman kyll\u00e4-viistossa.\n    Kulmapotkut: keskim\u00e4\u00e4rin noin 9,5 ottelua kohden; kumpikaan joukkue ei dominoi, vaikka tiukassa ottelussa on tilaa tusinalle kulmapotkua.\n  \n\n  Ennusteet\n  \n    Kokonaistilanne: tiukka, v\u00e4h\u00e4n tai keskitasoa maaleja. Todenn\u00e4k\u00f6isesti 1-1 tai 1-0, ja vahva mahdollisuus pysy\u00e4 alle 3,5 maalin.\n    Markkinoiden tulkinta: Wigan on hieman kertoimien suosiossa, mutta kotijoukkueen vire ja 100 % alle 3,5 prosentin historia pit\u00e4v\u00e4t tilanteen tasapainossa. Tuplamahdollisuus (Rotherhamin voitto tai tasapeli) tarjoaa turvallisuuden kertoimella 1,33.\n  \n\n  Vedonly\u00f6ntikulmat\n  \n    P\u00e4\u00e4veto: Tuplamahdollisuus \u2014 Rotherham voittaa tai tasapeli (1,33)\n    Takakentt\u00e4: Alle 3,5 maalia (1,22).\n    Vaihtoehto: BTTS Kyll\u00e4 (1,91), jos odotat molempien osapuolten murtavan puolustuksen.\n  \n",
+            "vn": "\n  Rotherham United vs Wigan Athletic \u2014 AESSEAL New York Stadion, 2025\/26. \u00c1llapot: befejezetlen.\n  Odds: Rotherham 2.90 | D\u00f6ntetlen 3.19 | Wigan 2.37\n\n  Kulcsfontoss\u00e1g\u00fa kontextus\n  \n    Hazai el\u0151ny: A Rotherham hazai gy\u0151zelmi ar\u00e1nya 67%, a Wigan idegenbeli gy\u0151zelmi ar\u00e1nya 20%.\n    xG pillanatk\u00e9p: Rotherham otthon xG 1,48; Wigan idegenben xG 1,25; az egym\u00e1s elleni \u00e1tlagos xG k\u00f6r\u00fclbel\u00fcl 1,95.\n    G\u00f3lszerz\u0151 id\u0151z\u00edt\u00e9se: az alapvonal a legt\u00f6bb m\u00e9rk\u0151z\u00e9sen g\u00f3lokat mutat; az \u00f6sszes\u00edtett sz\u00e1mok alacsonyak, de nem null\u00e1k.\n    G\u00f3lkorl\u00e1tok: 3,5 g\u00f3l alatt az \u00e1tlagos g\u00f3lszerz\u00e9si ar\u00e1ny 100%, ami ez\u00fattal is szoros m\u00e9rk\u0151z\u00e9sre utal.\n    Legjobb tippek: Igen 1,91 vs Nem 1,80 \u2014 k\u00f6zel 50\/50, enyhe igen eltol\u00e1s.\n    Sz\u00f6gletek: \u00e1tlagosan 9,5 meccsenk\u00e9nt; egyik csapat sem domin\u00e1l, b\u00e1r egy szoros meccsen tucatnyi sz\u00f6gletnek helye van.\n  \n\n  J\u00f3slatok\n  \n    \u00d6sszess\u00e9g\u00e9ben: szoros, alacsony vagy k\u00f6zepes g\u00f3lar\u00e1ny. Val\u00f3sz\u00edn\u0171leg 1-1 vagy 1-0, nagy es\u00e9ly van a 3,5 g\u00f3l alatt marad\u00e1sra.\n    Piaci olvas\u00e1s: A Wigan kiss\u00e9 favorit az oddsok szerint, de a hazai forma \u00e9s a 100%-os 3,5 alatti m\u00falt kiegyens\u00falyozottnak tartja ezt a helyzetet. A dupla es\u00e9ly (Rotherham gy\u0151zelem vagy d\u00f6ntetlen) 1,33-as szorz\u00f3val biztons\u00e1got ny\u00fajt.\n  \n\n  Fogad\u00e1si sz\u00f6gek\n  \n    Els\u0151dleges: Dupla es\u00e9ly \u2014 Rotherham gy\u0151zelem vagy d\u00f6ntetlen (1.33)\n    M\u00e1sodlagos: 3,5 g\u00f3l alatt (1,22).\n    Alternat\u00edva: BTTS Igen (1.91), ha arra sz\u00e1m\u00edtasz, hogy mindk\u00e9t f\u00e9l \u00e1tt\u00f6ri a v\u00e9delmet.\n  \n",
+            "zht": "\n  \u7f85\u745f\u52d2\u59c6\u806f\u968a vs \u7dad\u5ca1\u7af6\u6280\u968a\uff0dAESSEAL\u7d10\u7d04\u9ad4\u80b2\u5834\uff0c2025\/26\u8cfd\u5b63\u3002\u72c0\u614b\uff1a\u672a\u5b8c\u6210\u3002\n  \u8ce0\u7387\uff1a\u7f85\u745f\u52d2\u59c6 2.90 | \u5e73\u624b 3.19 | \u7dad\u5ca1 2.37\n\n  \u95dc\u9375\u80cc\u666f\n  \n    \u4e3b\u5834\u512a\u52e2\uff1a\u7f85\u745f\u52d2\u59c6\u4e3b\u5834\u52dd\u738767%\uff1b\u7dad\u5ca1\u5ba2\u5834\u52dd\u738720%\u3002\n    xG \u5feb\u7167\uff1a\u7f85\u745f\u52d2\u59c6\u4e3b\u5834 xG 1.48\uff1b\u7dad\u5ca1\u5ba2\u5834 xG 1.25\uff1b\u5c0d\u6230\u5e73\u5747 xG \u7d04\u70ba 1.95\u3002\n    \u9032\u7403\u6642\u6a5f\uff1a\u57fa\u7dda\u986f\u793a\u5927\u591a\u6578\u6bd4\u8cfd\u90fd\u6709\u9032\u7403\uff1b\u7e3d\u6578\u504f\u4f4e\u4f46\u4e0d\u70ba\u96f6\u3002\n    \u9032\u7403\u4e0a\u9650\uff1a\u4f4e\u65bc 3.5 \u500b\u9032\u7403\u4e4b\u524d\u5e73\u5747\u70ba 100%\uff0c\u9019\u8868\u660e\u9019\u6b21\u6bd4\u8cfd\u4e5f\u5f88\u6fc0\u70c8\u3002\n    BTTS\uff1a\u8d0a\u6210 1.91\uff0c\u53cd\u5c0d 1.80\uff0d\u63a5\u8fd1 50\/50\uff0c\u7565\u5fae\u50be\u5411\u8d0a\u6210\u3002\n    \u89d2\u7403\uff1a\u5e73\u5747\u6bcf\u5834 9.5 \u500b\u89d2\u7403\uff1b\u96d9\u65b9\u90fd\u6c92\u6709\u4f54\u64da\u512a\u52e2\uff0c\u4f46\u5728\u52e2\u5747\u529b\u6575\u7684\u6bd4\u8cfd\u4e2d\uff0c\u89d2\u7403\u6578\u53ef\u4ee5\u9054\u5230 12 \u500b\u3002\n  \n\n  \u9810\u6e2c\n  \n    \u6574\u9ad4\u800c\u8a00\uff1a\u6bd4\u5206\u81a0\u8457\uff0c\u9032\u7403\u6578\u4e2d\u4f4e\u3002\u6bd4\u6578\u53ef\u80fd\u70ba1-1\u62161-0\uff0c\u4e14\u5f88\u6709\u53ef\u80fd\u4fdd\u6301\u57283.5\u500b\u7403\u4ee5\u5167\u3002\n    \u5e02\u5834\u89e3\u8b80\uff1a\u7dad\u5ca1\u7565\u4f54\u512a\u52e2\uff0c\u4f46\u4e3b\u5834\u8868\u73fe\u548c100%\u4f4e\u65bc3.5\u7684\u6b77\u53f2\u52dd\u7387\u4f7f\u8ce0\u7387\u4fdd\u6301\u5e73\u8861\u3002\u96d9\u91cd\u6a5f\u6703\uff08\u7f85\u745f\u52d2\u59c6\u52dd\u6216\u5e73\uff09\u7684\u8ce0\u7387\u70ba1.33\uff0c\u63d0\u4f9b\u5b89\u5168\u4fdd\u969c\u3002\n  \n\n  \u6295\u6ce8\u89d2\u5ea6\n  \n    \u4e3b\u8981\uff1a\u96d9\u91cd\u6a5f\u6703\uff0d\u7f85\u745f\u52d2\u59c6\u52dd\u6216\u5e73\u624b\uff081.33\uff09\u3002\n    \u6b21\u8981\uff1a\u4f4e\u65bc 3.5 \u7403\uff081.22\uff09\u3002\n    \u66ff\u4ee3\u65b9\u6848\uff1aBTTS Yes\uff081.91\uff09\uff0c\u5982\u679c\u60a8\u9810\u671f\u96d9\u65b9\u90fd\u6703\u7a81\u7834\u9632\u79a6\u3002\n  \n",
+            "cn": "\n  \u7f57\u745f\u52d2\u59c6\u8054\u961f vs \u7ef4\u5188\u7ade\u6280\u961f\u2014\u2014AESSEAL\u7ebd\u7ea6\u4f53\u80b2\u573a\uff0c2025\/26\u8d5b\u5b63\u3002\u72b6\u6001\uff1a\u672a\u5b8c\u6210\u3002\n  \u8d54\u7387\uff1a\u7f57\u745f\u52d2\u59c6 2.90 | \u5e73\u5c40 3.19 | \u7ef4\u5188 2.37\n\n  \u5173\u952e\u80cc\u666f\n  \n    \u4e3b\u573a\u4f18\u52bf\uff1a\u7f57\u745f\u52d2\u59c6\u4e3b\u573a\u80dc\u738767%\uff1b\u7ef4\u5188\u5ba2\u573a\u80dc\u738720%\u3002\n    xG \u5feb\u7167\uff1a\u7f57\u745f\u52d2\u59c6\u4e3b\u573a xG 1.48\uff1b\u7ef4\u5188\u5ba2\u573a xG 1.25\uff1b\u5bf9\u6218\u5e73\u5747 xG \u7ea6\u4e3a 1.95\u3002\n    \u8fdb\u7403\u65f6\u673a\uff1a\u57fa\u7ebf\u663e\u793a\u5927\u591a\u6570\u6bd4\u8d5b\u90fd\u6709\u8fdb\u7403\uff1b\u603b\u6570\u504f\u4f4e\u4f46\u4e0d\u4e3a\u96f6\u3002\n    \u8fdb\u7403\u4e0a\u9650\uff1a\u4f4e\u4e8e 3.5 \u4e2a\u8fdb\u7403\u4e4b\u524d\u5e73\u5747\u4e3a 100%\uff0c\u8fd9\u8868\u660e\u8fd9\u6b21\u6bd4\u8d5b\u4e5f\u5f88\u6fc0\u70c8\u3002\n    BTTS\uff1a\u8d5e\u6210 1.91\uff0c\u53cd\u5bf9 1.80\u2014\u2014\u63a5\u8fd1 50\/50\uff0c\u7565\u5fae\u503e\u5411\u4e8e\u8d5e\u6210\u3002\n    \u89d2\u7403\uff1a\u5e73\u5747\u6bcf\u573a 9.5 \u4e2a\u89d2\u7403\uff1b\u53cc\u65b9\u90fd\u6ca1\u6709\u5360\u636e\u4f18\u52bf\uff0c\u4f46\u5728\u52bf\u5747\u529b\u654c\u7684\u6bd4\u8d5b\u4e2d\uff0c\u89d2\u7403\u6570\u53ef\u4ee5\u8fbe\u5230 12 \u4e2a\u3002\n  \n\n  \u9884\u6d4b\n  \n    \u603b\u4f53\u800c\u8a00\uff1a\u6bd4\u5206\u80f6\u7740\uff0c\u8fdb\u7403\u6570\u4e2d\u4f4e\u3002\u6bd4\u5206\u53ef\u80fd\u4e3a1-1\u62161-0\uff0c\u4e14\u5f88\u6709\u53ef\u80fd\u4fdd\u6301\u57283.5\u4e2a\u7403\u4ee5\u5185\u3002\n    \u5e02\u573a\u89e3\u8bfb\uff1a\u7ef4\u5188\u7565\u5360\u4f18\u52bf\uff0c\u4f46\u4e3b\u573a\u8868\u73b0\u548c100%\u4f4e\u4e8e3.5\u7684\u5386\u53f2\u80dc\u7387\u4f7f\u8d54\u7387\u4fdd\u6301\u5e73\u8861\u3002\u53cc\u91cd\u673a\u4f1a\uff08\u7f57\u745f\u52d2\u59c6\u80dc\u6216\u5e73\uff09\u7684\u8d54\u7387\u4e3a1.33\uff0c\u63d0\u4f9b\u5b89\u5168\u4fdd\u969c\u3002\n  \n\n  \u6295\u6ce8\u89d2\u5ea6\n  \n    \u4e3b\u8981\uff1a\u53cc\u91cd\u673a\u4f1a\u2014\u2014\u7f57\u745f\u52d2\u59c6\u80dc\u6216\u5e73\u5c40\uff081.33\uff09\u3002\n    \u6b21\u8981\uff1a\u4f4e\u4e8e 3.5 \u4e2a\u8fdb\u7403\uff081.22\uff09\u3002\n    \u66ff\u4ee3\u65b9\u6848\uff1aBTTS Yes\uff081.91\uff09\uff0c\u5982\u679c\u60a8\u9884\u8ba1\u53cc\u65b9\u90fd\u4f1a\u7a81\u7834\u9632\u5fa1\u3002\n  \n",
+            "bg": "\n  \u0420\u043e\u0434\u044a\u0440\u044a\u043c \u042e\u043d\u0430\u0439\u0442\u0435\u0434 \u0441\u0440\u0435\u0449\u0443 \u0423\u0438\u0433\u044a\u043d \u0410\u0442\u043b\u0435\u0442\u0438\u043a \u2014 AESSEAL New York Stadium, 2025\/26. \u0421\u0442\u0430\u0442\u0443\u0441: \u043d\u0435\u043f\u044a\u043b\u0435\u043d.\n  \u041a\u043e\u0435\u0444\u0438\u0446\u0438\u0435\u043d\u0442\u0438: \u0420\u043e\u0434\u044a\u0440\u044a\u043c 2.90 | \u0420\u0430\u0432\u0435\u043d\u0441\u0442\u0432\u043e 3.19 | \u0423\u0438\u0433\u044a\u043d 2.37\n\n  \u041a\u043b\u044e\u0447\u043e\u0432 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\n  \n    \u0414\u043e\u043c\u0430\u043a\u0438\u043d\u0441\u043a\u043e \u043f\u0440\u0435\u0434\u0438\u043c\u0441\u0442\u0432\u043e: \u041f\u0440\u043e\u0446\u0435\u043d\u0442 \u043d\u0430 \u043f\u043e\u0431\u0435\u0434\u0438 \u043d\u0430 \u0420\u043e\u0434\u044a\u0440\u044a\u043c \u0443 \u0434\u043e\u043c\u0430 67%; \u041f\u0440\u043e\u0446\u0435\u043d\u0442 \u043d\u0430 \u043f\u043e\u0431\u0435\u0434\u0438 \u043d\u0430 \u0423\u0438\u0433\u044a\u043d \u043a\u0430\u0442\u043e \u0433\u043e\u0441\u0442 20%.\n    \u041c\u043e\u043c\u0435\u043d\u0442\u043d\u0430 \u0441\u043d\u0438\u043c\u043a\u0430 \u043d\u0430 xG: \u0420\u043e\u0434\u044a\u0440\u044a\u043c \u0443 \u0434\u043e\u043c\u0430 xG 1.48; \u0423\u0438\u0433\u044a\u043d \u0433\u043e\u0441\u0442 xG 1.25; \u0441\u0440\u0435\u0434\u0435\u043d xG \u0432 \u0434\u0438\u0440\u0435\u043a\u0442\u043d\u0438\u0442\u0435 \u0441\u0440\u0435\u0449\u0438 \u043e\u043a\u043e\u043b\u043e 1.95.\n    \u0412\u0440\u0435\u043c\u0435 \u0437\u0430 \u0433\u043e\u043b: \u0431\u0430\u0437\u043e\u0432\u0430\u0442\u0430 \u043b\u0438\u043d\u0438\u044f \u043f\u043e\u043a\u0430\u0437\u0432\u0430 \u0433\u043e\u043b\u043e\u0432\u0435 \u0432 \u043f\u043e\u0432\u0435\u0447\u0435\u0442\u043e \u043c\u0430\u0447\u043e\u0432\u0435; \u043e\u0431\u0449\u0438\u0442\u0435 \u0440\u0435\u0437\u0443\u043b\u0442\u0430\u0442\u0438 \u0441\u0430 \u043d\u0438\u0441\u043a\u0438, \u043d\u043e \u043d\u0435 \u043d\u0443\u043b\u0435\u0432\u0438.\n    \u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u043d\u0430 \u0433\u043e\u043b\u043e\u0432\u0435: \u041f\u043e\u0434 3,5 \u0433\u043e\u043b\u0430 \u0438\u043c\u0430 \u0441\u0440\u0435\u0434\u043d\u043e 100% \u043f\u0440\u0435\u0434\u0438 \u0442\u043e\u0432\u0430, \u043a\u043e\u0435\u0442\u043e \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u0430\u0433\u0430 \u043e\u0441\u043f\u043e\u0440\u0432\u0430\u043d \u043c\u0430\u0447 \u0438 \u0442\u043e\u0437\u0438 \u043f\u044a\u0442.\n    BTTS: \u0414\u0430 1.91 \u0441\u0440\u0435\u0449\u0443 \u041d\u0435 1.80 \u2014 \u0431\u043b\u0438\u0437\u043e 50\/50 \u0441 \u043b\u0435\u043a \u043d\u0430\u043a\u043b\u043e\u043d \u043a\u044a\u043c \u0414\u0430.\n    \u041a\u043e\u0440\u043d\u0435\u0440\u0438: \u0441\u0440\u0435\u0434\u043d\u043e \u043e\u043a\u043e\u043b\u043e 9,5 \u043d\u0430 \u043c\u0430\u0447; \u043d\u0438\u0442\u043e \u0435\u0434\u0438\u043d \u043e\u0442\u0431\u043e\u0440 \u043d\u0435 \u0434\u043e\u043c\u0438\u043d\u0438\u0440\u0430, \u0432\u044a\u043f\u0440\u0435\u043a\u0438 \u0447\u0435 \u0438\u043c\u0430 \u043c\u044f\u0441\u0442\u043e \u0437\u0430 \u0434\u0443\u0437\u0438\u043d\u0430 \u043a\u043e\u0440\u043d\u0435\u0440\u0438 \u0432 \u043e\u0441\u043f\u043e\u0440\u0432\u0430\u043d \u043c\u0430\u0447.\n  \n\n  \u041f\u0440\u043e\u0433\u043d\u043e\u0437\u0438\n  \n    \u041a\u0430\u0442\u043e \u0446\u044f\u043b\u043e: \u043e\u0441\u043f\u043e\u0440\u0432\u0430\u043d \u0440\u0435\u0437\u0443\u043b\u0442\u0430\u0442, \u0441 \u043d\u0438\u0441\u044a\u043a \u0434\u043e \u0441\u0440\u0435\u0434\u0435\u043d \u0440\u0435\u0437\u0443\u043b\u0442\u0430\u0442. \u0412\u0435\u0440\u043e\u044f\u0442\u043d\u043e 1-1 \u0438\u043b\u0438 1-0, \u0441 \u0433\u043e\u043b\u044f\u043c\u0430 \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442 \u0434\u0430 \u043e\u0441\u0442\u0430\u043d\u0435\u043c \u043f\u043e\u0434 3,5 \u0433\u043e\u043b\u0430.\n    \u041f\u0430\u0437\u0430\u0440\u043d\u043e \u0447\u0435\u0442\u0435\u043d\u0435: \u0423\u0438\u0433\u044a\u043d \u0435 \u043b\u0435\u043a\u043e \u0444\u0430\u0432\u043e\u0440\u0438\u0437\u0438\u0440\u0430\u043d \u043e\u0442 \u043a\u043e\u0435\u0444\u0438\u0446\u0438\u0435\u043d\u0442\u0438\u0442\u0435, \u043d\u043e \u0434\u043e\u043c\u0430\u043a\u0438\u043d\u0441\u043a\u0430\u0442\u0430 \u0444\u043e\u0440\u043c\u0430 \u0438 \u0438\u0441\u0442\u043e\u0440\u0438\u044f\u0442\u0430 \u043e\u0442 100% \u043f\u043e\u0434 3.5 \u043f\u043e\u0434\u0434\u044a\u0440\u0436\u0430\u0442 \u0431\u0430\u043b\u0430\u043d\u0441\u0430. \u0414\u0432\u043e\u0435\u043d \u0448\u0430\u043d\u0441 (\u043f\u043e\u0431\u0435\u0434\u0430 \u0438\u043b\u0438 \u0440\u0430\u0432\u0435\u043d\u0441\u0442\u0432\u043e \u0437\u0430 \u0420\u043e\u0434\u044a\u0440\u044a\u043c) \u043f\u0440\u0435\u0434\u043b\u0430\u0433\u0430 \u0441\u0438\u0433\u0443\u0440\u043d\u043e\u0441\u0442 \u043d\u0430 1.33.\n  \n\n  \u042a\u0433\u043b\u0438 \u043d\u0430 \u0437\u0430\u043b\u0430\u0433\u0430\u043d\u0435\n  \n    \u041e\u0441\u043d\u043e\u0432\u043d\u043e: \u0414\u0432\u043e\u0435\u043d \u0448\u0430\u043d\u0441 \u2014 \u043f\u043e\u0431\u0435\u0434\u0430 \u0438\u043b\u0438 \u0440\u0430\u0432\u0435\u043d\u0441\u0442\u0432\u043e \u0437\u0430 \u0420\u043e\u0434\u044a\u0440\u044a\u043c (1.33).\n    \u0412\u0442\u043e\u0440\u0438\u0447\u043d\u0430 \u0437\u0430\u0449\u0438\u0442\u0430: \u041f\u043e\u0434 3.5 \u0433\u043e\u043b\u0430 (1.22).\n    \u0410\u043b\u0442\u0435\u0440\u043d\u0430\u0442\u0438\u0432\u0430: BTTS \u0414\u0430 (1.91), \u0430\u043a\u043e \u043e\u0447\u0430\u043a\u0432\u0430\u0442\u0435 \u0438 \u0434\u0432\u0435\u0442\u0435 \u0441\u0442\u0440\u0430\u043d\u0438 \u0434\u0430 \u043d\u0430\u0440\u0443\u0448\u0430\u0442 \u0437\u0430\u0449\u0438\u0442\u0430\u0442\u0430.\n  \n"
+        },
+        "odds_comparison": {
+            "FT Result": {
+                "Away": {
+                    "CloudBet": "2.28",
+                    "Ladbrokes": "2.30",
+                    "MansionBet": "2.25",
+                    "HKJC": "2.29",
+                    "Interwetten": "2.30",
+                    "188Bet": "2.34",
+                    "888Sport": "2.30",
+                    "Betfair": "2.20",
+                    "Unibet": "2.30",
+                    "10Bet": "2.30",
+                    "Betway": "2.38",
+                    "Sbo": "2.18",
+                    "1xbet": "2.36",
+                    "bwin": "2.30",
+                    "Pinnacle": "2.33",
+                    "MelBet": "2.36",
+                    "Dafabet": "2.40",
+                    "bet365": "2.25",
+                    "Betsson": "2.32",
+                    "WilliamHill": "2.30"
+                },
+                "Draw": {
+                    "CloudBet": "3.33",
+                    "Ladbrokes": "3.25",
+                    "MansionBet": "3.15",
+                    "HKJC": "2.97",
+                    "Interwetten": "3.10",
+                    "188Bet": "3.20",
+                    "888Sport": "3.10",
+                    "Betfair": "3.25",
+                    "Unibet": "3.40",
+                    "10Bet": "3.20",
+                    "Betway": "3.20",
+                    "Sbo": "2.98",
+                    "1xbet": "3.30",
+                    "bwin": "3.25",
+                    "Pinnacle": "3.37",
+                    "MelBet": "3.30",
+                    "Dafabet": "3.30",
+                    "bet365": "3.20",
+                    "Betsson": "3.25",
+                    "WilliamHill": "3.10"
+                },
+                "Home": {
+                    "CloudBet": "3.18",
+                    "Ladbrokes": "3.10",
+                    "MansionBet": "2.96",
+                    "HKJC": "2.78",
+                    "Interwetten": "2.95",
+                    "188Bet": "2.76",
+                    "888Sport": "3.00",
+                    "Betfair": "3.10",
+                    "Unibet": "2.85",
+                    "10Bet": "3.10",
+                    "Betway": "2.80",
+                    "Sbo": "2.98",
+                    "1xbet": "3.07",
+                    "bwin": "3.00",
+                    "Pinnacle": "3.19",
+                    "MelBet": "3.07",
+                    "Dafabet": "3.05",
+                    "bet365": "3.20",
+                    "Betsson": "2.98",
+                    "WilliamHill": "3.00"
+                }
+            },
+            "Corners": {
+                "Over 9.5": {
+                    "Pinnacle": "2.01",
+                    "Betway": "1.91",
+                    "1xbet": "1.96",
+                    "Unibet": "1.92",
+                    "10Bet": "1.91"
+                },
+                "Over 8.5": {
+                    "Pinnacle": "1.60",
+                    "Betway": "1.57",
+                    "1xbet": "1.59",
+                    "Unibet": "1.56"
+                },
+                "Under 8.5": {
+                    "Pinnacle": "2.27",
+                    "Betway": "2.25",
+                    "1xbet": "2.27",
+                    "Unibet": "2.25"
+                },
+                "Over 10.5": {
+                    "Pinnacle": "2.55",
+                    "Betway": "2.40",
+                    "1xbet": "2.46",
+                    "Unibet": "2.43"
+                },
+                "Under 9.5": {
+                    "Pinnacle": "1.80",
+                    "Betway": "1.80",
+                    "1xbet": "1.79",
+                    "Unibet": "1.77",
+                    "10Bet": "1.80"
+                },
+                "Under 10.5": {
+                    "Pinnacle": "1.48",
+                    "Betway": "1.50",
+                    "1xbet": "1.48",
+                    "Unibet": "1.48"
+                },
+                "Over 7.5": {
+                    "Betway": "1.33",
+                    "1xbet": "1.33",
+                    "Unibet": "1.33"
+                },
+                "Under 7.5": {
+                    "Betway": "3.00",
+                    "1xbet": "3.05",
+                    "Unibet": "3.00"
+                },
+                "Over 11.5": {
+                    "Betway": "3.20",
+                    "1xbet": "3.25",
+                    "Unibet": "3.20"
+                },
+                "Under 11.5": {
+                    "Betway": "1.30",
+                    "1xbet": "1.28",
+                    "Unibet": "1.29"
+                }
+            },
+            "Goals Over\/Under": {
+                "Over 3.5": {
+                    "Betway": "3.80",
+                    "888Sport": "4.00",
+                    "1xbet": "3.84",
+                    "10Bet": "4.00",
+                    "Unibet": "3.80",
+                    "Pinnacle": "4.21"
+                },
+                "Over 4.5": {
+                    "Betway": "7.50",
+                    "888Sport": "8.50",
+                    "1xbet": "7.60",
+                    "10Bet": "8.00",
+                    "Unibet": "7.50"
+                },
+                "Under 4.5": {
+                    "Betway": "1.06",
+                    "888Sport": "1.06",
+                    "1xbet": "1.03",
+                    "10Bet": "1.07",
+                    "Unibet": "1.08"
+                },
+                "Under 0.5": {
+                    "Betway": "8.00",
+                    "888Sport": "8.00",
+                    "1xbet": "8.00",
+                    "10Bet": "8.00"
+                },
+                "Under 1.5": {
+                    "Betway": "2.80",
+                    "888Sport": "2.80",
+                    "1xbet": "2.88",
+                    "10Bet": "2.95",
+                    "Unibet": "3.10",
+                    "Pinnacle": "3.00"
+                },
+                "Over 2.5": {
+                    "Betway": "2.10",
+                    "888Sport": "2.15",
+                    "1xbet": "2.18",
+                    "10Bet": "2.15",
+                    "Unibet": "2.10",
+                    "Pinnacle": "2.27",
+                    "bet365": "2.20"
+                },
+                "Over 1.5": {
+                    "Betway": "1.38",
+                    "888Sport": "1.36",
+                    "1xbet": "1.34",
+                    "10Bet": "1.38",
+                    "Unibet": "1.33",
+                    "Pinnacle": "1.40"
+                },
+                "Under 2.5": {
+                    "Betway": "1.65",
+                    "888Sport": "1.62",
+                    "1xbet": "1.68",
+                    "10Bet": "1.67",
+                    "Unibet": "1.70",
+                    "Pinnacle": "1.68",
+                    "bet365": "1.65"
+                },
+                "Under 3.5": {
+                    "Betway": "1.22",
+                    "888Sport": "1.20",
+                    "1xbet": "1.20",
+                    "10Bet": "1.22",
+                    "Unibet": "1.25",
+                    "Pinnacle": "1.24"
+                },
+                "Over 0.5": {
+                    "Betway": "1.05",
+                    "888Sport": "1.06",
+                    "1xbet": "1.02",
+                    "10Bet": "1.07"
+                }
+            },
+            "1st Half Goals": {
+                "Over 0.5": {
+                    "WilliamHill": "1.40",
+                    "1xbet": "1.42",
+                    "Pinnacle": "1.45",
+                    "Unibet": "1.41",
+                    "Betway": "1.48",
+                    "10Bet": "1.45"
+                },
+                "Over 2.5": {
+                    "WilliamHill": "8.00",
+                    "1xbet": "7.90",
+                    "Unibet": "7.00",
+                    "Betway": "8.00"
+                },
+                "Over 1.5": {
+                    "WilliamHill": "3.00",
+                    "1xbet": "3.04",
+                    "Pinnacle": "3.29",
+                    "Unibet": "2.95",
+                    "Betway": "3.00",
+                    "10Bet": "3.00"
+                },
+                "Under 1.5": {
+                    "WilliamHill": "1.36",
+                    "1xbet": "1.31",
+                    "Pinnacle": "1.33",
+                    "Unibet": "1.33",
+                    "Betway": "1.33",
+                    "10Bet": "1.33"
+                },
+                "Under 2.5": {
+                    "WilliamHill": "1.07",
+                    "1xbet": "1.02",
+                    "Unibet": "1.06",
+                    "Betway": "1.05"
+                },
+                "Under 0.5": {
+                    "WilliamHill": "2.75",
+                    "1xbet": "2.57",
+                    "Pinnacle": "2.72",
+                    "Unibet": "2.63",
+                    "Betway": "2.50",
+                    "10Bet": "2.55"
+                }
+            },
+            "2nd Half Goals": {
+                "Over 1.5": {
+                    "WilliamHill": "2.40",
+                    "1xbet": "2.30",
+                    "Betway": "2.38",
+                    "Unibet": "2.25"
+                },
+                "Under 1.5": {
+                    "WilliamHill": "1.53",
+                    "1xbet": "1.52",
+                    "Betway": "1.53",
+                    "Unibet": "1.56"
+                },
+                "Over 2.5": {
+                    "WilliamHill": "5.50",
+                    "1xbet": "5.20",
+                    "Betway": "5.25"
+                },
+                "Under 2.5": {
+                    "WilliamHill": "1.12",
+                    "1xbet": "1.10",
+                    "Betway": "1.12"
+                },
+                "Over 0.5": {
+                    "WilliamHill": "1.30",
+                    "1xbet": "1.26",
+                    "Betway": "1.30"
+                },
+                "Under 0.5": {
+                    "WilliamHill": "3.20",
+                    "1xbet": "3.34",
+                    "Betway": "3.20"
+                }
+            },
+            "Corners 1X2": {
+                "Home": {
+                    "Unibet": "1.93",
+                    "1xbet": "1.95",
+                    "WilliamHill": "1.91"
+                },
+                "Draw": {
+                    "Unibet": "7.50",
+                    "1xbet": "8.00",
+                    "WilliamHill": "8.00"
+                },
+                "Away": {
+                    "Unibet": "2.07",
+                    "1xbet": "2.17",
+                    "WilliamHill": "2.10"
+                }
+            },
+            "Both Teams To Score": {
+                "No": {
+                    "188Bet": "1.80",
+                    "bet365": "1.80",
+                    "Pinnacle": "1.85",
+                    "1xbet": "1.86",
+                    "Betway": "1.80",
+                    "WilliamHill": "1.83",
+                    "Unibet": "1.81",
+                    "888Sport": "1.83",
+                    "10Bet": "1.83"
+                },
+                "Yes": {
+                    "188Bet": "1.98",
+                    "bet365": "1.95",
+                    "Pinnacle": "1.98",
+                    "1xbet": "1.86",
+                    "Betway": "1.91",
+                    "WilliamHill": "1.91",
+                    "Unibet": "1.87",
+                    "888Sport": "1.91",
+                    "10Bet": "1.83"
+                }
+            },
+            "Second Half Result": {
+                "Home": {
+                    "Betway": "3.25",
+                    "bet365": "3.40",
+                    "10Bet": "3.25",
+                    "Unibet": "3.20",
+                    "888Sport": "3.40",
+                    "WilliamHill": "3.40",
+                    "1xbet": "3.46"
+                },
+                "Draw": {
+                    "Betway": "2.25",
+                    "bet365": "2.30",
+                    "10Bet": "2.30",
+                    "Unibet": "2.43",
+                    "888Sport": "2.20",
+                    "WilliamHill": "2.20",
+                    "1xbet": "2.34"
+                },
+                "Away": {
+                    "Betway": "2.88",
+                    "bet365": "2.62",
+                    "10Bet": "2.65",
+                    "Unibet": "2.75",
+                    "888Sport": "2.70",
+                    "WilliamHill": "2.70",
+                    "1xbet": "2.71"
+                }
+            },
+            "Half Time Result": {
+                "Home": {
+                    "bet365": "3.75",
+                    "1xbet": "3.86",
+                    "WilliamHill": "3.60",
+                    "Sbo": "3.36",
+                    "Betway": "3.60",
+                    "188Bet": "3.45",
+                    "10Bet": "3.60",
+                    "Unibet": "3.50",
+                    "Pinnacle": "3.85"
+                },
+                "Draw": {
+                    "bet365": "2.05",
+                    "1xbet": "2.03",
+                    "WilliamHill": "2.05",
+                    "Sbo": "1.97",
+                    "Betway": "2.00",
+                    "188Bet": "1.99",
+                    "10Bet": "2.00",
+                    "Unibet": "2.07",
+                    "Pinnacle": "2.13"
+                },
+                "Away": {
+                    "bet365": "3.00",
+                    "1xbet": "3.00",
+                    "WilliamHill": "2.90",
+                    "Sbo": "2.90",
+                    "Betway": "3.10",
+                    "188Bet": "3.05",
+                    "10Bet": "2.90",
+                    "Unibet": "2.90",
+                    "Pinnacle": "3.15"
+                }
+            },
+            "Both Teams to Score in 1st Half": {
+                "Yes": {
+                    "1xbet": "4.90",
+                    "Betway": "4.75",
+                    "WilliamHill": "4.80",
+                    "10Bet": "4.50",
+                    "bet365": "5.50",
+                    "Pinnacle": "5.25"
+                },
+                "No": {
+                    "1xbet": "1.15",
+                    "Betway": "1.15",
+                    "WilliamHill": "1.15",
+                    "10Bet": "1.17",
+                    "bet365": "1.14",
+                    "Pinnacle": "1.14"
+                }
+            },
+            "Both Teams to Score in 2nd Half": {
+                "Yes": {
+                    "Betway": "3.40",
+                    "WilliamHill": "3.60",
+                    "bet365": "3.75",
+                    "10Bet": "3.50",
+                    "1xbet": "3.55"
+                },
+                "No": {
+                    "Betway": "1.29",
+                    "WilliamHill": "1.25",
+                    "bet365": "1.25",
+                    "10Bet": "1.25",
+                    "1xbet": "1.26"
+                }
+            },
+            "Double Chance": {
+                "Draw\/Away": {
+                    "10Bet": "1.36",
+                    "1xbet": "1.37",
+                    "Betway": "1.40",
+                    "WilliamHill": "1.36",
+                    "Unibet": "1.36",
+                    "Pinnacle": "1.36",
+                    "Sbo": "1.30",
+                    "888Sport": "1.36"
+                },
+                "Home\/Away": {
+                    "10Bet": "1.28",
+                    "1xbet": "1.33",
+                    "Betway": "1.35",
+                    "WilliamHill": "1.35",
+                    "Unibet": "1.27",
+                    "Pinnacle": "1.33",
+                    "Sbo": "1.30",
+                    "888Sport": "1.33"
+                },
+                "Home\/Draw": {
+                    "10Bet": "1.57",
+                    "1xbet": "1.60",
+                    "Betway": "1.55",
+                    "WilliamHill": "1.55",
+                    "Unibet": "1.53",
+                    "Pinnacle": "1.62",
+                    "Sbo": "1.55",
+                    "888Sport": "1.53"
+                }
+            },
+            "Clean Sheet - Home": {
+                "Yes": { "Betway": "3.20" },
+                "No": { "Betway": "1.30" }
+            },
+            "Clean Sheet - Away": {
+                "Yes": { "Betway": "2.80" },
+                "No": { "Betway": "1.38" }
+            }
+        }
+    },
+    "message": "Usage of the API is bound to our Terms of Use : https:\/\/footystats.org\/api\/documentations\/terms-of-use-and-legal"
+}
