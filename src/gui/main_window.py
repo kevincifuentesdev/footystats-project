@@ -374,6 +374,9 @@ class FootystatsApp:
             self.update_status("Generando archivos de GPT...")
             gpt_path = builder.save_gpt_output(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
             
+            self.update_status("Generando archivos de fixture analysis...")
+            fixture_path = builder.save_fixture_analysis(valid_matches, USER_DATE, start_date=start_dt.date(), end_date=end_dt.date())
+            
             odds_potential_mapping = {
                 'odds_ft_over05': 'o05_potential',
                 'odds_ft_under05': 'u05_potential',
@@ -510,7 +513,7 @@ class FootystatsApp:
         
         details_label = ttk.Label(
             frame,
-            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• Dataset: {csv_path.name}\n• Trends: Carpeta 'Trends' con archivos por liga",
+            text=f"Total de partidos: {total_matches}\n\nArchivos generados:\n• Dataset: {csv_path.name}\n• Trends: Carpeta 'Trends' con archivos por liga\n• Fixture Analysis: Carpeta 'fixture_analysis' con archivos por liga",
             font=('Arial', 10),
             justify=tk.CENTER
         )

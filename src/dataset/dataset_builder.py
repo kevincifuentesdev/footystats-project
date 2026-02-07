@@ -1,5 +1,6 @@
 from ..utilities import helper
 from ..connection import api_request
+from ..fixture_analysis.generator import generate_fixture_analysis_from_dict
 from typing import Dict, List, Optional, Union, Any
 from pathlib import Path
 from datetime import date, datetime
@@ -323,6 +324,120 @@ class DatasetBuilder:
         print(f"Debug: Archivo global de GPT guardado: {global_file_path}")
         print(f"Debug: Total de {len(created_files)} archivos de GPT por liga creados en: {gpt_folder}")
         return gpt_folder
+    
+    def save_fixture_analysis(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]],
+                              date: Union[date, datetime, str],
+                              start_date: Optional[Union[date, datetime, str]] = None,
+                              end_date: Optional[Union[date, datetime, str]] = None) -> Path:
+        """Guarda el análisis de fixture en archivos de texto separados por liga.
+
+        Args:
+            json_data: Datos JSON con información de partidos (lista de dicts)
+            date: Fecha para el nombre del archivo (usado solo si start_date y end_date son None)
+            start_date: Fecha de inicio del rango (opcional)
+            end_date: Fecha de fin del rango (opcional)
+
+        Returns:
+            Path al directorio fixture_analysis donde se guardaron los archivos
+
+        Raises:
+            ValueError: Si no se ha configurado la carpeta de datasets
+        """
+        if self.dataset_folder is None:
+            raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
+
+        if isinstance(json_data, dict):
+            json_data = [json_data]
+
+        fixture_folder = self.dataset_folder / "fixture_analysis"
+        fixture_folder.mkdir(parents=True, exist_ok=True)
+
+        format_date = helper.date_formatting(date)
+
+        matches_by_league: Dict[int, List[Dict[str, Any]]] = {}
+        for match in json_data:
+            if "h2h" not in match or not match["h2h"]:
+                continue
+
+            competition_id = match.get("competition_id")
+            if competition_id is None:
+                continue
+
+            if competition_id not in matches_by_league:
+                matches_by_league[competition_id] = []
+            matches_by_league[competition_id].append(match)
+
+        created_files: List[str] = []
+        for competition_id, matches in matches_by_league.items():
+            league_name = self.league_map.get(competition_id, "Unknown_League")
+            country = self.country_map.get(competition_id, "Unknown_Country")
+
+            safe_country = country.replace("/", "_").replace(" ", "_")
+            safe_league = league_name.replace("/", "_").replace(" ", "_")
+
+            file_name = f"{safe_country}_{safe_league}_fixture_analysis_{format_date}.txt"
+            file_path = fixture_folder / file_name
+
+            with open(file_path, "w", encoding="utf-8") as f:
+                f.write("=" * 80 + "\n")
+                f.write(f"Country: {country} | League: {league_name}\n")
+                f.write(f"Date: {format_date}\n")
+                f.write("=" * 80 + "\n\n")
+
+                for match in matches:
+                    home_name = match.get("home_name", "Home Team")
+                    away_name = match.get("away_name", "Away Team")
+
+                    f.write("-" * 80 + "\n")
+                    f.write(f"Match: {home_name} vs {away_name}\n")
+                    f.write("-" * 80 + "\n\n")
+
+                    try:
+                        analysis = generate_fixture_analysis_from_dict(
+                            match, league_name=league_name
+                        )
+                        f.write(analysis)
+                    except Exception as e:
+                        f.write(f"[Error generando análisis: {e}]")
+
+                    f.write("\n\n")
+
+            created_files.append(file_name)
+            print(f"Debug: Archivo de fixture analysis guardado: {file_path}")
+
+        global_file_name = f"fixture_analysis_global_{format_date}.txt"
+        global_file_path = fixture_folder / global_file_name
+
+        with open(global_file_path, "w", encoding="utf-8") as f:
+            for match in json_data:
+                if "h2h" not in match or not match["h2h"]:
+                    continue
+
+                home_name = match.get("home_name", "Home Team")
+                away_name = match.get("away_name", "Away Team")
+                competition_id = match.get("competition_id")
+
+                league_name = self.league_map.get(competition_id, "Unknown League") if competition_id else "Unknown League"
+                country = self.country_map.get(competition_id, "Unknown Country") if competition_id else "Unknown Country"
+
+                f.write("=" * 80 + "\n")
+                f.write(f"Country: {country} | League: {league_name}\n")
+                f.write(f"Match: {home_name} vs {away_name}\n")
+                f.write("=" * 80 + "\n\n")
+
+                try:
+                    analysis = generate_fixture_analysis_from_dict(
+                        match, league_name=league_name
+                    )
+                    f.write(analysis)
+                except Exception as e:
+                    f.write(f"[Error generando análisis: {e}]")
+
+                f.write("\n\n")
+
+        print(f"Debug: Archivo global de fixture analysis guardado: {global_file_path}")
+        print(f"Debug: Total de {len(created_files)} archivos de fixture analysis por liga creados en: {fixture_folder}")
+        return fixture_folder
     
     def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                          max_level: Optional[int] = None, 
