@@ -15,6 +15,71 @@ from ..connection.api_client import APIClient
 class RushbetEnricher:
     """Enriquece datos de FootyStats con cuotas de Rushbet."""
 
+    TEAM_NAME_ALIASES: Dict[str, str] = {
+        # ========== AUTOMATICALLY GENERATED (from generate_team_aliases.py) ==========
+        "1. fc heidenheim 1846": "1. fc heidenheim",
+        "ac milan": "ac milán",
+        "acf fiorentina": "fiorentina",
+        "adelaide united women": "adelaide united (f)",
+        "alanyaspor": "antalyaspor",
+        "athletic club bilbao": "athletic bilbao",
+        "bayer 04 leverkusen": "bayer leverkusen",
+        "borussia vfl mönchengladbach": "borussia mönchengladbach",
+        "canberra united fc women": "canberra united (f)",
+        "crystal palace fc": "crystal palace",
+        "fc barcelona women": "fc barcelona (f)",
+        "fc lorient": "lorient",
+        "fc nantes": "nantes",
+        "gaziantep fk": "gaziantep b.b.",
+        "gençlerbirliği": "gençlerbirliği sk",
+        "hellas verona fc": "hellas verona",
+        "i̇stanbul başakşehir fk": "i̇stanbul başakşehir",
+        "juventus fc": "juventus",
+        "kasimpasa": "kasımpaşa",
+        "le havre ac": "le havre",
+        "manchester city fc": "manchester city",
+        "manchester united fc": "manchester united",
+        "melbourne victory women": "melbourne victory (f)",
+        "newcastle united fc": "newcastle united",
+        "nottingham forest fc": "nottingham forest",
+        "paris fc": "parís fc",
+        "real avilés cf": "real madrid (f)",
+        "real madrid cf": "real madrid",
+        "real madrid femenino": "real madrid (f)",
+        "real sociedad women": "real sociedad (f)",
+        "sevilla fc": "sevilla",
+        "sv werder bremen": "werder bremen",
+        "toulouse fc": "toulouse",
+        "tsg 1899 hoffenheim": "tsg hoffenheim",
+        "us cremonese": "cremonese",
+        "valencia cf": "valencia",
+        "villarreal cf": "villarreal",
+        "wellington phoenix fc women": "wellington phoenix fc (f)",
+        "western sydney wanderers women": "western sydney wanderers (f)",
+        
+        # ========== MANUAL ADDITIONS - Copa de la Reina (Spain Women) ==========
+        # Levante Las Planas / Badalona (club relocated and renamed)
+        "badalona w": "levante las planas",
+        "badalona": "levante las planas",
+        "fc levante las planas (f)": "levante las planas",
+        "levante las planas (f)": "levante las planas",
+        "fc levante las planas": "levante las planas",
+        "levante badalona": "levante las planas",
+        
+        # ========== MANUAL ADDITIONS - French D1 Feminine ==========
+        "paris women": "paris fc (f)",
+        "psg women": "paris sg (f)",
+        "dijon women": "dijon (f)",
+        "nantes w": "nantes (f)",
+        
+        # ========== MANUAL ADDITIONS - Austria Bundesliga ==========
+        "wattens": "wsg swarovski tirol",
+        "wsg tirol": "wsg swarovski tirol",
+        
+        # ========== MANUAL ADDITIONS - Greece Super League ==========
+        "kifisia": "kifisias",
+    }
+
     LEAGUE_COUNTRY_MAP: Dict[str, Optional[str]] = {
         # International tournaments
         "champions_league": None,
@@ -22,16 +87,49 @@ class RushbetEnricher:
         "europa_league": None,
         "copa_libertadores": None,
         "copa_sudamericana": None,
+        "concacaf_champions_cup": None,
+        "world_cup_2026": None,
+        "world_cup_qualification_play_off": None,
+        # Cup competitions - Spain
+        "copa_del_rey": "spain",
+        "copa_de_la_reina__w_": "spain",
+        # Cup competitions - England
+        "fa_cup": "england",
+        "efl_cup": "england",
+        # Cup competitions - Germany
+        "dfb_pokal": "germany",
+        # Cup competitions - Italy
+        "coppa_italia": "italy",
+        # Cup competitions - France
+        "coupe_de_france": "france",
+        # Cup competitions - Netherlands
+        "knvb_beker": "netherlands",
+        # Cup competitions - Portugal
+        "taca_de_portugal": "portugal",
+        # Cup competitions - Scotland
+        "scottish_cup": "scotland",
+        # Cup competitions - Belgium
+        "beker_van_belgie": "belgium",
+        # Cup competitions - Denmark
+        "dbu_pokalen": "denmark",
+        # Cup competitions - Turkey
+        "turkiye_kupasi": "turkey",
+        # Cup competitions - South America
+        "copa_argentina": "argentina",
+        "copa_chile": "chile",
+        "copa_do_brasil": "brazil",
+        "supercopa_do_brasil__w_": "brazil",
+        "copa_conecta": None,
+        # Cup competitions - Middle East
+        "king_of_bahrain_cup": "bahrain",
         # Spain
         "la_liga": "spain",
         "la_liga_2": "spain",
-        # England
-        "premier_league": "england",
+        # England (premier_league also exists for Russia - use explicit tuples)
         "the_championship": "england",
         "league_one": "england",
         "league_two": "england",
-        # Germany
-        "bundesliga": "germany",
+        # Germany (bundesliga also exists for Austria - use explicit tuples)
         "2__bundesliga": "germany",
         # Italy
         "serie_a": "italy",
@@ -62,28 +160,23 @@ class RushbetEnricher:
         "allsvenskan": "sweden",
         # Norway
         "eliteserien": "norway",
-        # Austria
-        "bundesliga": "austria",
         # USA
         "mls": "usa",
         # Australia
         "a-league": "australia",
+        "a-league__w_": "australia",
         # Saudi Arabia
         "professional_league": "saudi_arabia",
-        # Switzerland
-        "super_league": "switzerland",
-        # Greece
-        "super_league": "greece",
-        # China
-        "chinese_super_league": "china",
-        # Russia
-        "premier_league": "russia",
-        # Japan
-        "j1_league": "japan",
+
         # South America
         "liga_betplay_dimayor": "colombia",
         "liga_profesional_argentina": "argentina",
         "brasileirao_serie_a": "brazil",
+        # Women's competitions
+        "champions_league__w_": None,
+        "copa_de_la_reina__w_": "spain",
+        "division_1__w_": "france",
+        "bundesliga__w_": "germany",
     }
 
     def __init__(self, verify_coverage: bool = True) -> None:
@@ -104,6 +197,7 @@ class RushbetEnricher:
     def normalize_team_name(self, team_name: str) -> str:
         """
         Normaliza nombres de equipos para comparación.
+        Primero verifica si existe un alias conocido.
 
         Args:
             team_name: Nombre del equipo
@@ -118,22 +212,32 @@ class RushbetEnricher:
         normalized = re.sub(r'\s+', ' ', normalized)
         normalized = re.sub(r'[^\w\s]', '', normalized)
 
+        # Check for known aliases BEFORE other replacements
+        if normalized in self.TEAM_NAME_ALIASES:
+            normalized = self.TEAM_NAME_ALIASES[normalized]
+            self._team_name_cache[team_name] = normalized
+            return normalized
+
         common_replacements = {
-            'fc': '',
-            'cf': '',
-            'cd': '',
-            'sd': '',
-            'real': '',
-            'club': '',
-            'deportivo': '',
-            'athletic': 'atletico',
-            'athletico': 'atletico',
+            r'\bfc\b': '',
+            r'\bcf\b': '',
+            r'\bcd\b': '',
+            r'\bsd\b': '',
+            r'\breal\b': '',
+            r'\bclub\b': '',
+            r'\bdeportivo\b': '',
+            r'\bathletic\b': 'atletico',
+            r'\bathletico\b': 'atletico',
         }
 
-        for old, new in common_replacements.items():
-            normalized = normalized.replace(old, new)
+        for pattern, new in common_replacements.items():
+            normalized = re.sub(pattern, new, normalized)
 
         normalized = ' '.join(normalized.split())
+
+        # Check aliases again after normalization
+        if normalized in self.TEAM_NAME_ALIASES:
+            normalized = self.TEAM_NAME_ALIASES[normalized]
 
         self._team_name_cache[team_name] = normalized
         return normalized
@@ -315,49 +419,87 @@ class RushbetEnricher:
                 "europa_league",
                 "copa_libertadores",
                 "copa_sudamericana",
-                # Top European leagues
-                "la_liga",
-                "la_liga_2",
-                "premier_league",
-                "the_championship",
-                "league_one",
-                "league_two",
-                "bundesliga",
-                "2__bundesliga",
-                "serie_a",
-                "serie_b",
-                "ligue_1",
-                "ligue_2",
-                "eredivisie",
-                "eerste_divisie",
-                "primeira_liga",
-                "liga_2",
-                "liga_revelacao_u23",
-                "scottish_premiership",
-                "championship",
-                "jupiler_pro_league",
-                "challenger_pro_league",
-                "ekstraklasa",
-                # Other major leagues
-                "super_lig",
-                "superligaen",
-                "allsvenskan",
-                "eliteserien",
-                "mls",
-                "a-league",
-                "professional_league",
-                # Switzerland, Greece, Austria use specific country parameters
+                "concacaf_champions_cup",
+                # Cup competitions
+                "copa_del_rey",
+                "fa_cup",
+                "efl_cup",
+                "dfb_pokal",
+                "coppa_italia",
+                "coupe_de_france",
+                "knvb_beker",
+                "taca_de_portugal",
+                "scottish_cup",
+                "beker_van_belgie",
+                "dbu_pokalen",
+                "copa_argentina",
+                "copa_chile",
+                "copa_do_brasil",
+                "turkiye_kupasi",
+                # Top European leagues - Spain
+                ("la_liga", "spain"),
+                ("la_liga_2", "spain"),
+                # England
+                ("premier_league", "england"),
+                ("the_championship", "england"),
+                ("league_one", "england"),
+                ("league_two", "england"),
+                # Germany
+                ("bundesliga", "germany"),
+                ("2__bundesliga", "germany"),
+                # Italy
+                ("serie_a", "italy"),
+                ("serie_b", "italy"),
+                # France
+                ("ligue_1", "france"),
+                ("ligue_2", "france"),
+                # Netherlands
+                ("eredivisie", "netherlands"),
+                ("eerste_divisie", "netherlands"),
+                # Portugal
+                ("primeira_liga", "portugal"),
+                ("liga_2", "portugal"),
+                ("liga_revelacao_u23", "portugal"),
+                # Scotland
+                ("scottish_premiership", "scotland"),
+                ("championship", "scotland"),
+                # Belgium
+                ("jupiler_pro_league", "belgium"),
+                ("challenger_pro_league", "belgium"),
+                # Poland
+                ("ekstraklasa", "poland"),
+                # Turkey
+                ("super_lig", "turkey"),
+                # Denmark
+                ("superligaen", "denmark"),
+                # Sweden
+                ("allsvenskan", "sweden"),
+                # Norway
+                ("eliteserien", "norway"),
+                # USA
+                ("mls", "usa"),
+                # Australia
+                ("a-league", "australia"),
+                ("a-league__w_", "australia"),
+                # Saudi Arabia
+                ("professional_league", "saudi_arabia"),
+                # Switzerland
                 ("super_league", "switzerland"),
+                # Greece
                 ("super_league", "greece"),
+                # Austria
                 ("bundesliga", "austria"),
-                # Asia
-                ("chinese_super_league", "china"),
+                # Russia
                 ("premier_league", "russia"),
-                ("j1_league", "japan"),
                 # South America
                 "liga_betplay_dimayor",
                 "liga_profesional_argentina",
                 "brasileirao_serie_a",
+                # Women's competitions
+                "champions_league__w_",
+                "copa_de_la_reina__w_",
+                ("division_1__w_", "france"),
+                ("bundesliga__w_", "germany"),
             ]
             
             result: List[tuple[str, Optional[str]]] = []
@@ -416,10 +558,11 @@ class RushbetEnricher:
 
     def get_footystats_competitive_leagues(self) -> List[Dict[str, Any]]:
         """
-        Filtra solo las ligas competitivas masculinas de FootyStats.
+        Filtra solo las ligas competitivas de FootyStats (excluye youth y friendly).
+        NOTA: Ahora incluye copas y competiciones femeninas que están en Rushbet.
         
         Returns:
-            Lista de ligas competitivas masculinas
+            Lista de ligas competitivas
         """
         all_leagues = self.fetch_footystats_chosen_leagues()
         
@@ -428,9 +571,8 @@ class RushbetEnricher:
         
         competitive = []
         excluded_keywords = [
-            "women", "u19", "u21", "u23", "youth", "friendly",
-            "cup", "copa", "coupe", "pokal", "coppa", "taça", "taca",
-            "primavera", "reina"
+            "u19", "u21", "u23", "youth", "friendly",
+            "primavera", "reserves", "u18"
         ]
         
         for league in all_leagues:
@@ -474,6 +616,48 @@ class RushbetEnricher:
             # CONMEBOL
             "CONMEBOL Libertadores": "copa_libertadores",
             "CONMEBOL Sudamericana": "copa_sudamericana",
+            # CONCACAF
+            "CONCACAF Champions Cup": "concacaf_champions_cup",
+            # Cup Competitions - Spain
+            "Spain Copa Del Rey": "copa_del_rey",
+            "Spain Copa del Rey": "copa_del_rey",
+            "Spain Copa De La Reina": "copa_de_la_reina__w_",
+            "Spain Copa de la Reina": "copa_de_la_reina__w_",
+            # Cup Competitions - England
+            "England FA Cup": "fa_cup",
+            "England EFL Cup": "efl_cup",
+            "England League Cup": "efl_cup",
+            "England Carabao Cup": "efl_cup",
+            # Cup Competitions - Germany
+            "Germany DFB Pokal": "dfb_pokal",
+            # Cup Competitions - Italy
+            "Italy Coppa Italia": "coppa_italia",
+            # Cup Competitions - France
+            "France Coupe De France": "coupe_de_france",
+            "France Coupe de France": "coupe_de_france",
+            # Cup Competitions - Netherlands
+            "Netherlands KNVB Beker": "knvb_beker",
+            # Cup Competitions - Portugal
+            "Portugal Taça De Portugal": "taca_de_portugal",
+            "Portugal Taça de Portugal": "taca_de_portugal",
+            "Portugal Taca de Portugal": "taca_de_portugal",
+            # Cup Competitions - Scotland
+            "Scotland FA Cup": "scottish_cup",
+            "Scotland Scottish Cup": "scottish_cup",
+            # Cup Competitions - Belgium
+            "Belgium Belgian Cup": "beker_van_belgie",
+            "Belgium Croky Cup": "beker_van_belgie",
+            # Cup Competitions - Denmark
+            "Denmark DBU Pokalen": "dbu_pokalen",
+            # Cup Competitions - South America
+            "Argentina Copa Argentina": "copa_argentina",
+            "Chile Copa Chile": "copa_chile",
+            "Brazil Copa Do Brasil": "copa_do_brasil",
+            "Brazil Copa do Brasil": "copa_do_brasil",
+            # Cup Competitions - Turkey
+            "Turkey Turkish Cup": "turkiye_kupasi",
+            "Turkey Türkiye Kupası": "turkiye_kupasi",
+            "Turkey Turkiye Kupasi": "turkiye_kupasi",
             # Spain
             "Spain La Liga": "la_liga",
             "Spain Segunda Division": "la_liga_2",
@@ -523,6 +707,8 @@ class RushbetEnricher:
             "USA Major League Soccer": "mls",
             # Australia
             "Australia A-League": "a-league",
+            "Australia A-League Women": "a-league__w_",
+            "Australia A-League (W)": "a-league__w_",
             # Saudi Arabia
             "Saudi Arabia Pro League": "professional_league",
             "Saudi Arabia Professional League": "professional_league",
@@ -538,14 +724,17 @@ class RushbetEnricher:
             "Argentina Liga Profesional": "liga_profesional_argentina",
             # Brazil
             "Brazil Serie A": "brasileirao_serie_a",
-            # China
-            "China Chinese Super League": "chinese_super_league",
             # Russia
             "Russia Russian Premier League": "premier_league",
-            # Japan
-            "Japan J1 League": "j1_league",
             # Norway
             "Norway Eliteserien": "eliteserien",
+            # Women's competitions
+            "France Feminine Division 1": "division_1__w_",
+            "Germany Frauen Bundesliga": "bundesliga__w_",
+            "Europe UEFA Women's Champions League": "champions_league__w_",
+            "UEFA Women's Champions League": "champions_league__w_",
+            # Cup competitions - additional name variants
+            "Netherlands KNVB Cup": "knvb_beker",
         }
         
         covered = []

@@ -202,14 +202,14 @@ class RushbetService:
 
         async def fetch_with_semaphore(
             session: aiohttp.ClientSession, term_key: str, country_name: Optional[str]
-        ) -> tuple[str, List[RushbetMatch]]:
+        ) -> tuple[str, Optional[str], List[RushbetMatch]]:
             async with sem:
                 try:
                     matches = await self.async_fetch_league_matches(session, term_key, country_name)
-                    return (term_key, matches)
+                    return (term_key, country_name, matches)
                 except Exception as e:
                     print(f"Error obteniendo partidos de {term_key}: {e}")
-                    return (term_key, [])
+                    return (term_key, country_name, [])
 
         connector = aiohttp.TCPConnector(
             limit=max_concurrent,
@@ -226,9 +226,12 @@ class RushbetService:
             for item in results:
                 if isinstance(item, Exception):
                     continue
-                if isinstance(item, tuple) and len(item) == 2:
-                    term_key, matches = item
-                    result_dict[term_key] = matches
+                if isinstance(item, tuple) and len(item) == 3:
+                    term_key, _country, matches = item
+                    if term_key in result_dict:
+                        result_dict[term_key].extend(matches)
+                    else:
+                        result_dict[term_key] = matches
 
             return result_dict
 

@@ -1,10 +1,24 @@
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from typing import Any
 from datetime import datetime
 from tkcalendar import DateEntry
 import asyncio
 from pathlib import Path
 import sys
+
+_original_on_focus_out_cal = DateEntry._on_focus_out_cal  # type: ignore[attr-defined]
+
+
+def _safe_on_focus_out_cal(self: DateEntry, event: Any) -> None:
+    """Wrap DateEntry._on_focus_out_cal to suppress KeyError bug."""
+    try:
+        _original_on_focus_out_cal(self, event)
+    except KeyError:
+        pass
+
+
+DateEntry._on_focus_out_cal = _safe_on_focus_out_cal  # type: ignore[attr-defined]
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from .graphic_window import run_wizard
