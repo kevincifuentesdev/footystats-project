@@ -16,7 +16,6 @@ class RushbetEnricher:
     """Enriquece datos de FootyStats con cuotas de Rushbet."""
 
     TEAM_NAME_ALIASES: Dict[str, str] = {
-        # ========== AUTOMATICALLY GENERATED (from generate_team_aliases.py) ==========
         "1. fc heidenheim 1846": "1. fc heidenheim",
         "ac milan": "ac milán",
         "acf fiorentina": "fiorentina",
@@ -57,8 +56,6 @@ class RushbetEnricher:
         "wellington phoenix fc women": "wellington phoenix fc (f)",
         "western sydney wanderers women": "western sydney wanderers (f)",
         
-        # ========== MANUAL ADDITIONS - Copa de la Reina (Spain Women) ==========
-        # Levante Las Planas / Badalona (club relocated and renamed)
         "badalona w": "levante las planas",
         "badalona": "levante las planas",
         "fc levante las planas (f)": "levante las planas",
@@ -66,17 +63,14 @@ class RushbetEnricher:
         "fc levante las planas": "levante las planas",
         "levante badalona": "levante las planas",
         
-        # ========== MANUAL ADDITIONS - French D1 Feminine ==========
         "paris women": "paris fc (f)",
         "psg women": "paris sg (f)",
         "dijon women": "dijon (f)",
         "nantes w": "nantes (f)",
         
-        # ========== MANUAL ADDITIONS - Austria Bundesliga ==========
         "wattens": "wsg swarovski tirol",
         "wsg tirol": "wsg swarovski tirol",
         
-        # ========== MANUAL ADDITIONS - Greece Super League ==========
         "kifisia": "kifisias",
     }
 

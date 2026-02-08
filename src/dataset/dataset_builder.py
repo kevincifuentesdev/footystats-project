@@ -298,7 +298,7 @@ class DatasetBuilder:
             created_files.append(file_name)
             print(f"Debug: Archivo de GPT guardado: {file_path}")
         
-        global_file_name = f"gpt_out_global_{format_date}.txt"
+        global_file_name = f"summary_global_{format_date}.txt"
         global_file_path = gpt_folder / global_file_name
         
         with open(global_file_path, 'w', encoding='utf-8') as f:
