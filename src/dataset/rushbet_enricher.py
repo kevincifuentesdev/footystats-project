@@ -335,6 +335,8 @@ class RushbetEnricher:
             "u05HT_RB": None,
             "o05_2H_RB": None,
             "u05_2H_RB": None,
+            "btts_fhg_RB": None,
+            "btts_2hg_RB": None,
         }
 
         over_under_05 = match.get_over_under_odds(0.5)
@@ -389,6 +391,14 @@ class RushbetEnricher:
         if half2_ou_05:
             odds["o05_2H_RB"] = half2_ou_05.get("over")
             odds["u05_2H_RB"] = half2_ou_05.get("under")
+
+        btts_1st_half = match.get_btts_1st_half_odds()
+        if btts_1st_half:
+            odds["btts_fhg_RB"] = btts_1st_half.get("yes")
+
+        btts_2nd_half = match.get_btts_2nd_half_odds()
+        if btts_2nd_half:
+            odds["btts_2hg_RB"] = btts_2nd_half.get("yes")
 
         return odds
 
@@ -878,6 +888,8 @@ class RushbetEnricher:
                     "u05HT_RB": None,
                     "o05_2H_RB": None,
                     "u05_2H_RB": None,
+                    "btts_fhg_RB": None,
+                    "btts_2hg_RB": None,
                 }
                 enriched_match.update(default_odds)
 

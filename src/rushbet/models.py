@@ -140,6 +140,14 @@ class RushbetBetOffer:
         """Verifica si es una apuesta de ambos equipos marcan (BTTS)."""
         return self.criterion_english_label == "Both Teams To Score"
 
+    def is_btts_1st_half(self) -> bool:
+        """Verifica si es una apuesta de BTTS en la primera parte."""
+        return self.criterion_english_label == "Both Teams To Score - 1st Half"
+
+    def is_btts_2nd_half(self) -> bool:
+        """Verifica si es una apuesta de BTTS en la segunda parte."""
+        return self.criterion_english_label == "Both Teams To Score - 2nd Half"
+
     def get_line_value(self) -> Optional[float]:
         """Obtiene el valor de la línea (para Over/Under)."""
         if self.outcomes and self.outcomes[0].line is not None:
@@ -242,6 +250,32 @@ class RushbetMatch:
         """Obtiene las cuotas de ambos equipos marcan."""
         for bo in self.bet_offers:
             if bo.is_btts():
+                result: Dict[str, float] = {}
+                for outcome in bo.outcomes:
+                    if outcome.outcome_type == "OT_YES":
+                        result["yes"] = outcome.decimal_odds
+                    elif outcome.outcome_type == "OT_NO":
+                        result["no"] = outcome.decimal_odds
+                return result if result else None
+        return None
+
+    def get_btts_1st_half_odds(self) -> Optional[Dict[str, float]]:
+        """Obtiene las cuotas de ambos equipos marcan en la primera parte."""
+        for bo in self.bet_offers:
+            if bo.is_btts_1st_half():
+                result: Dict[str, float] = {}
+                for outcome in bo.outcomes:
+                    if outcome.outcome_type == "OT_YES":
+                        result["yes"] = outcome.decimal_odds
+                    elif outcome.outcome_type == "OT_NO":
+                        result["no"] = outcome.decimal_odds
+                return result if result else None
+        return None
+
+    def get_btts_2nd_half_odds(self) -> Optional[Dict[str, float]]:
+        """Obtiene las cuotas de ambos equipos marcan en la segunda parte."""
+        for bo in self.bet_offers:
+            if bo.is_btts_2nd_half():
                 result: Dict[str, float] = {}
                 for outcome in bo.outcomes:
                     if outcome.outcome_type == "OT_YES":

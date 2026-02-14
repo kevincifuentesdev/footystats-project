@@ -439,6 +439,44 @@ class DatasetBuilder:
         print(f"Debug: Total de {len(created_files)} archivos de fixture analysis por liga creados en: {fixture_folder}")
         return fixture_folder
     
+    def enrich_btts_halftime_odds(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+        """Extrae odds BTTS por mitad desde odds_comparison y sobrescribe los campos que vienen en cero.
+
+        Para cada partido, calcula el promedio de odds de 'Both Teams to Score in 1st Half' > 'Yes'
+        y 'Both Teams to Score in 2nd Half' > 'Yes' desde odds_comparison, y los asigna a
+        odds_btts_1st_half_yes y odds_btts_2nd_half_yes respectivamente.
+
+        Args:
+            json_data: Datos JSON con información de partidos
+
+        Returns:
+            Lista de dicts con odds BTTS por mitad actualizados
+        """
+        if isinstance(json_data, dict):
+            json_data = [json_data]
+
+        for match in json_data:
+            odds_comparison = match.get('odds_comparison', {})
+            if not odds_comparison or not isinstance(odds_comparison, dict):
+                continue
+
+            btts_1st_half = odds_comparison.get('Both Teams to Score in 1st Half', {})
+            btts_1st_yes = btts_1st_half.get('Yes', {})
+            if btts_1st_yes and isinstance(btts_1st_yes, dict):
+                values = [float(v) for v in btts_1st_yes.values() if float(v) > 0]
+                if values:
+                    match['odds_btts_1st_half_yes'] = round(sum(values) / len(values), 2)
+
+            btts_2nd_half = odds_comparison.get('Both Teams to Score in 2nd Half', {})
+            btts_2nd_yes = btts_2nd_half.get('Yes', {})
+            if btts_2nd_yes and isinstance(btts_2nd_yes, dict):
+                values = [float(v) for v in btts_2nd_yes.values() if float(v) > 0]
+                if values:
+                    match['odds_btts_2nd_half_yes'] = round(sum(values) / len(values), 2)
+
+        print(f"Debug: BTTS halftime odds enriquecidos desde odds_comparison para {len(json_data)} partidos")
+        return json_data
+
     def flatten_json_data(self, json_data: Union[Dict[str, Any], List[Dict[str, Any]]], 
                          max_level: Optional[int] = None, 
                          separator: str = '_') -> pd.DataFrame:
@@ -648,6 +686,8 @@ class DatasetBuilder:
         """
         if self.dataset_folder is None:
             raise ValueError("Debe configurar la carpeta de datasets con set_dataset_folder() primero")
+        
+        json_data = self.enrich_btts_halftime_odds(json_data)
         
         flattened_df = self.flatten_json_data(json_data, max_level=max_level)
         
