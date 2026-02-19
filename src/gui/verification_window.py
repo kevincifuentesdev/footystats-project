@@ -247,8 +247,13 @@ class VerificationWindow:
             
             self.market_vars.clear()
             
+            default_checked = {
+                "o25", "u25", "o15", "u35", "btts",
+                "o05HT", "o05_2H", "corners_o85", "corners_o95",
+            }
+
             for i, market in enumerate(available_markets):
-                var = tk.BooleanVar()
+                var = tk.BooleanVar(value=market in default_checked)
                 self.market_vars[market] = var
                 
                 checkbox = ttk.Checkbutton(

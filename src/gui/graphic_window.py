@@ -836,6 +836,18 @@ def run_wizard(parent=None) -> Optional[UiResult]:
     nb = ttk.Notebook(f3)
     nb.pack(fill="both", expand=True)
 
+    default_checked_markets = {
+        "Más de 2.5 goles (FT)",
+        "Menos de 2.5 goles (FT)",
+        "Más de 1.5 goles (FT)",
+        "Menos de 3.5 goles (FT)",
+        "Ambos marcan (Sí)",
+        "Más de 0.5 goles (1T)",
+        "Más de 0.5 goles (2T)",
+        "Más de 8.5 córners (FT)",
+        "Más de 9.5 córners (FT)",
+    }
+
     group_vars: Dict[str, List[Tuple[str, tk.BooleanVar]]] = {}
 
     for group_name, markets in MARKET_GROUPS.items():
@@ -855,7 +867,7 @@ def run_wizard(parent=None) -> Optional[UiResult]:
 
         vars_list: List[Tuple[str, tk.BooleanVar]] = []
         for mname in markets.keys():
-            v = tk.BooleanVar(value=False)
+            v = tk.BooleanVar(value=mname in default_checked_markets)
             ttk.Checkbutton(inner, text=mname, variable=v).pack(anchor="w", pady=4)
             vars_list.append((mname, v))
 
